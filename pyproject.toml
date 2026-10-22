@@ -1,7 +1,34 @@
 [project]
 name = "mfi-precheck"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI pre-check agent for microfinance borrower files (synthetic data only)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "anthropic>=2.1.0",
+    "jinja2>=3.1.6",
+    "numpy>=2.5.4",
+    "pillow>=13.0.0",
+    "playwright>=1.64.0",
+    "pydantic>=2.14.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["rules", "agent", "eval"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

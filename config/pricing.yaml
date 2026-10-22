@@ -1,0 +1,25 @@
+# Per-model token prices used to compute ₹ cost per run.
+# Fill in from Anthropic's current pricing page: https://www.anthropic.com/pricing
+# Never hardcode prices in code; everything reads from this file.
+
+as_of: null            # date prices were copied, e.g. 2026-10-22
+source: https://www.anthropic.com/pricing
+currency: USD
+unit: per_million_tokens
+
+models:
+  claude-haiku-5-5:
+    input: null
+    output: null
+    cache_write: null
+    cache_read: null
+  claude-sonnet-5-5:
+    input: null
+    output: null
+    cache_write: null
+    cache_read: null
+
+fx:
+  usd_inr: null        # INR per USD
+  as_of: null
+  source: null

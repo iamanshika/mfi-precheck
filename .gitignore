@@ -8,4 +8,25 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Test / coverage artefacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Run logs: keep only curated samples
+runs/*
+!runs/samples/
+
+# Web (Next.js / Vercel)
+node_modules/
+web/.next/
+web/.vercel/
+
+# OS
+.DS_Store
