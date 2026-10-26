@@ -1,0 +1,98 @@
+{
+  "file_id": "SYN-F073",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 72
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-13",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "normalisation_only",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 10800,
+      "shown_value": 10800,
+      "note": "obligations ₹5,493.33/month = 50.9% of income; with the ×4/×2 shortcut 48.6%"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Pramila Pradhan",
+      "dob": "1973-05-16",
+      "address": "H.No. 18, Ward 5, Village Rajkanika, District Kendrapara, Odisha 754272",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pramila Pradhan",
+      "dob": "1973-05-16",
+      "id_number": "SYN-94723523"
+    },
+    "address_proof": {
+      "name": "Pramila Pradhan",
+      "address": "H.No. 18, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+    },
+    "passbook": {
+      "account_holder": "Pramila Pradhan",
+      "monthly_inflows": [
+        10410,
+        11050,
+        14330
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 10800,
+      "members": [
+        {
+          "name": "Pramila Pradhan",
+          "relation": "Self",
+          "age": 53,
+          "occupation": "small farming",
+          "monthly_income": 10800
+        },
+        {
+          "name": "Pradeep Kumar Pradhan",
+          "relation": "Spouse",
+          "age": 60,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sasmita Pradhan",
+          "relation": "Parent",
+          "age": 82,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "730",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

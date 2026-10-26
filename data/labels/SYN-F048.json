@@ -1,0 +1,81 @@
+{
+  "file_id": "SYN-F048",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 47
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-15",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Lakshmi Hosamani",
+      "dob": "1996-01-16",
+      "address": "H.No. 188, Ward 14, Village Raybag, District Belagavi, Karnataka 591035",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Lakshmi Hosamani",
+      "dob": "1996-01-16",
+      "id_number": "SYN-41956524"
+    },
+    "address_proof": {
+      "name": "Lakshmi Hosamani",
+      "address": "H.No. 188, Ward 14, Vill- Raybag, Dist- Belagavi, Karnataka - 591035"
+    },
+    "passbook": {
+      "account_holder": "Lakshmi Hosamani",
+      "monthly_inflows": [
+        11260,
+        11750,
+        9510
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11600,
+      "members": [
+        {
+          "name": "Lakshmi Hosamani",
+          "relation": "Self",
+          "age": 30,
+          "occupation": "daily wage labour",
+          "monthly_income": 10700
+        },
+        {
+          "name": "Nagaraj Hosamani",
+          "relation": "Spouse",
+          "age": 37,
+          "occupation": "daily wage labour",
+          "monthly_income": 900
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "850",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

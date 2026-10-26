@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hw, amount, signature_box with context %}
+{% block style %}
+  .hdr { text-align: center; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 12px; }
+  .hdr h1 { font-size: 19px; letter-spacing: 0.5px; }
+  .hdr h2 { font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .hdr .sub { font-size: 10.5px; color: #444; margin-top: 3px; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; }
+  .sec { border: 1px solid #444; margin-bottom: 12px; }
+  .sec h3 { background: #e9e9e9; font-size: 12.5px; padding: 4px 8px; border-bottom: 1px solid #444; }
+  .row { display: flex; align-items: flex-end; padding: 7px 10px 5px; border-bottom: 1px solid #ddd; min-height: 38px; }
+  .row:last-child { border-bottom: none; }
+  .row .lbl { width: 210px; flex: none; }
+  .row .val { flex: 1; border-bottom: 1px dotted #666; padding: 0 6px 1px; min-height: 24px; }
+  .two { display: flex; }
+  .two > .row { flex: 1; }
+  .two > .row + .row { border-left: 1px solid #ddd; }
+  .two .row .lbl { width: 130px; }
+  .photo { width: 92px; height: 112px; border: 1px solid #555; float: right; margin: -4px 0 6px 12px;
+           display: flex; align-items: center; justify-content: center; font-size: 10px; color: #777; text-align: center; }
+  .decl { font-size: 11.5px; line-height: 1.55; padding: 8px 10px; }
+  .sigs { display: flex; justify-content: space-between; padding: 6px 14px 10px; }
+  .sigbox { width: 210px; height: 96px; border: 1px solid #555; position: relative;
+            display: flex; align-items: center; justify-content: center; }
+  .sigcap { position: absolute; bottom: -17px; left: 0; right: 0; text-align: center; font-size: 10.5px; color: #333; }
+  .sig { font-size: 24px; }
+  .row.addr { margin-right: 104px; }
+  .hw.wrap { white-space: normal; line-height: 1.35; }
+  .office { font-size: 10.5px; color: #444; border-top: 1px dashed #888; margin-top: 26px; padding-top: 6px; }
+{% endblock %}
+{% block content %}
+<div class="hdr">
+  <h1>{{ lender }}</h1>
+  <h2>{{ t("app_title") }}</h2>
+  <div class="sub">{{ t("app_sub") }}</div>
+</div>
+<div class="meta">
+  <div>{{ t("branch") }}: {{ hw(branch) }}</div>
+  <div>{{ t("form_no") }}: <b>{{ form_no }}</b></div>
+  <div>{{ t("date") }}: {{ hw(app_date) }}</div>
+</div>
+
+<div class="sec">
+  <h3>{{ t("sec_applicant") }}</h3>
+  <div class="photo">
+    <svg viewBox="0 0 92 112" width="90" height="110">
+      <rect width="92" height="112" fill="#d9d9d4"/>
+      <circle cx="46" cy="42" r="20" fill="#9c9c95"/>
+      <path d="M10 112 C 14 78, 78 78, 82 112 Z" fill="#9c9c95"/>
+    </svg>
+  </div>
+  <div class="row"><div class="lbl">{{ t("name") }}</div><div class="val">{{ hw(applicant_name) }}</div></div>
+  <div class="row"><div class="lbl">{{ t("dob") }}</div><div class="val">{{ hw(dob) }}</div></div>
+  <div class="row addr"><div class="lbl">{{ t("address") }}</div><div class="val">{{ hw(address, "wrap") }}</div></div>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("mobile") }}</div><div class="val">{{ hw(mobile) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("occupation") }}</div><div class="val">{{ hw(occupation) }}</div></div>
+  </div>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("id_type") }}</div><div class="val">{{ hw(id_type) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("id_no") }}</div><div class="val">{{ hw(id_number) }}</div></div>
+  </div>
+  <div class="row"><div class="lbl">{{ t("nominee") }}</div><div class="val">{{ hw(nominee) }}</div></div>
+</div>
+
+<div class="sec">
+  <h3>{{ t("sec_loan") }}</h3>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("amount") }}</div><div class="val">₹ {{ amount("loan_amount", loan_amount) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("tenure") }}</div><div class="val">{{ hw(tenure) }}</div></div>
+  </div>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("frequency") }}</div><div class="val">{{ hw(frequency) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("purpose") }}</div><div class="val">{{ hw(purpose) }}</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3>{{ t("sec_bank") }}</h3>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("bank") }}</div><div class="val">{{ hw(bank) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("account_no") }}</div><div class="val">{{ hw(account_no) }}</div></div>
+  </div>
+  <div class="two">
+    <div class="row"><div class="lbl">{{ t("hh_size") }}</div><div class="val">{{ hw(hh_size) }}</div></div>
+    <div class="row"><div class="lbl">{{ t("earners") }}</div><div class="val">{{ hw(earners) }}</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <h3>{{ t("sec_decl") }}</h3>
+  <div class="decl">{{ t("decl_text") }}</div>
+  <div class="sigs">
+    {{ signature_box(signature, sign_text, t("sig_applicant"), sign_class) }}
+    {{ signature_box("sign", officer_sign, t("sig_officer")) }}
+  </div>
+</div>
+<div class="office">{{ t("office_use") }}</div>
+{% endblock %}

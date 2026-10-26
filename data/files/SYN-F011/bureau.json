@@ -1,0 +1,13 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic NBFC Consumer Loan",
+      "lender_type": "retail",
+      "outstanding": "13410",
+      "instalment": "2870",
+      "frequency": "monthly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-10-06"
+}

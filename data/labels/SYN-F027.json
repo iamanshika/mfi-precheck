@@ -1,0 +1,130 @@
+{
+  "file_id": "SYN-F027",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 26
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-03",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        22170,
+        25260,
+        25810,
+        25200
+      ],
+      "shown_value": [
+        22170,
+        25260,
+        25810,
+        25200
+      ],
+      "note": "passbook inflows ≈ 158% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sindhu Varghese",
+      "dob": "1996-03-04",
+      "address": "H.No. 3, Ward 3, Village Alathur, District Palakkad, Kerala 678059",
+      "loan_amount": 90000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sindhu Varghese",
+      "dob": "1996-03-04",
+      "id_number": "SYN-60859535"
+    },
+    "address_proof": {
+      "name": "Sindhu Varghese",
+      "address": "H.No. 3, Ward 3, Vill- Alathur, Dist- Palakkad, Kerala - 678059"
+    },
+    "passbook": {
+      "account_holder": "Sindhu Varghese",
+      "monthly_inflows": [
+        22170,
+        25260,
+        25810,
+        25200
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 15600,
+      "members": [
+        {
+          "name": "Sindhu Varghese",
+          "relation": "Self",
+          "age": 30,
+          "occupation": "kirana shop",
+          "monthly_income": 6700
+        },
+        {
+          "name": "Thomas Varghese",
+          "relation": "Spouse",
+          "age": 28,
+          "occupation": "beauty parlour",
+          "monthly_income": 6200
+        },
+        {
+          "name": "Mary Varghese",
+          "relation": "Sibling",
+          "age": 26,
+          "occupation": "goat rearing",
+          "monthly_income": 2700
+        },
+        {
+          "name": "Biju Varghese",
+          "relation": "Child",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bindu Varghese",
+          "relation": "Child",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Shiny Varghese",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "90000",
+    "instalment": "4780",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

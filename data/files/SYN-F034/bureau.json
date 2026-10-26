@@ -1,0 +1,13 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic MFI G",
+      "lender_type": "microfinance",
+      "outstanding": "22810",
+      "instalment": "760",
+      "frequency": "fortnightly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-10-12"
+}

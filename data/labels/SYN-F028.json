@@ -1,0 +1,112 @@
+{
+  "file_id": "SYN-F028",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 27
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-09",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 210000,
+      "shown_value": 210000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,10,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Dipankar Kalita",
+      "dob": "1985-06-03",
+      "address": "H.No. 122, Ward 4, Village Raha, District Nagaon, Assam 782248",
+      "loan_amount": 45000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Dipankar Kalita",
+      "dob": "1985-06-03",
+      "id_number": "SYN-71331823"
+    },
+    "address_proof": {
+      "name": "Dipankar Kalita",
+      "address": "H.No. 122, Ward 4, Vill- Raha, Dist- Nagaon, Assam - 782248"
+    },
+    "passbook": {
+      "account_holder": "Dipankar Kalita",
+      "monthly_inflows": [
+        24450,
+        22750,
+        23810
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 22600,
+      "members": [
+        {
+          "name": "Dipankar Kalita",
+          "relation": "Self",
+          "age": 41,
+          "occupation": "vegetable vending",
+          "monthly_income": 6300
+        },
+        {
+          "name": "Hemanta Kalita",
+          "relation": "Spouse",
+          "age": 47,
+          "occupation": "tea stall",
+          "monthly_income": 16300
+        },
+        {
+          "name": "Anjali Kalita",
+          "relation": "Parent",
+          "age": 64,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bhaben Kalita",
+          "relation": "Parent",
+          "age": 65,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Junmoni Kalita",
+          "relation": "Parent-in-law",
+          "age": 74,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "45000",
+    "instalment": "540",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "file_id": "SYN-F109",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 108
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Jaswinder Kaur",
+      "shown_value": "Paramjit Kaur",
+      "note": "a different person's name"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Jaswinder Kaur",
+      "dob": "1981-06-29",
+      "address": "H.No. 95, Ward 9, Village Rampura Phul, District Bathinda, Punjab 151282",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Jaswinder Kaur",
+      "dob": "1981-06-29",
+      "id_number": "SYN-98468662"
+    },
+    "address_proof": {
+      "name": "Jaswinder Kaur",
+      "address": "H.No. 95, Ward 9, Vill- Rampura Phul, Dist- Bathinda, Punjab - 151282"
+    },
+    "passbook": {
+      "account_holder": "Paramjit Kaur",
+      "monthly_inflows": [
+        9980,
+        10530,
+        7940
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11700,
+      "members": [
+        {
+          "name": "Jaswinder Kaur",
+          "relation": "Self",
+          "age": 45,
+          "occupation": "beauty parlour",
+          "monthly_income": 3100
+        },
+        {
+          "name": "Gurpreet Singh",
+          "relation": "Spouse",
+          "age": 47,
+          "occupation": "beauty parlour",
+          "monthly_income": 8600
+        },
+        {
+          "name": "Kuldeep Singh",
+          "relation": "Parent",
+          "age": 71,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Manjit Kaur",
+          "relation": "Parent",
+          "age": 72,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "910",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

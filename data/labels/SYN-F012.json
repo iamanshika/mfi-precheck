@@ -1,0 +1,112 @@
+{
+  "file_id": "SYN-F012",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 11
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-22",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 60000,
+      "shown_value": 63000,
+      "note": "digit '0' overwritten as '3' (60,000 → 63,000)"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rekha Mondal",
+      "dob": "2004-06-20",
+      "address": "H.No. 189, Ward 9, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 63000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rekha Mondal",
+      "dob": "2004-06-20",
+      "id_number": "SYN-10714370"
+    },
+    "address_proof": {
+      "name": "Rekha Mondal",
+      "address": "H.No. 189, Ward 9, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+    },
+    "passbook": {
+      "account_holder": "Rekha Mondal",
+      "monthly_inflows": [
+        7530,
+        8480,
+        7440
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7700,
+      "members": [
+        {
+          "name": "Rekha Mondal",
+          "relation": "Self",
+          "age": 22,
+          "occupation": "goat rearing",
+          "monthly_income": 3700
+        },
+        {
+          "name": "Biswajit Mondal",
+          "relation": "Spouse",
+          "age": 21,
+          "occupation": "beauty parlour",
+          "monthly_income": 4000
+        },
+        {
+          "name": "Subrata Mondal",
+          "relation": "Parent",
+          "age": 47,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mousumi Mondal",
+          "relation": "Parent-in-law",
+          "age": 45,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Tapan Mondal",
+          "relation": "Child",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "3170",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

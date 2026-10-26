@@ -1,0 +1,106 @@
+{
+  "file_id": "SYN-F063",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 62
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-17",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D3",
+      "variant": "age_out_of_policy",
+      "doc": "identity",
+      "field": "dob",
+      "true_value": "1965-01-27",
+      "shown_value": "1965-01-27",
+      "note": "age 61 on the application date"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Kamla Regar",
+      "dob": "1965-01-27",
+      "address": "H.No. 80, Ward 8, Village Gopalpura, District Bhilwara, Rajasthan 311249",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kamla Regar",
+      "dob": "1965-01-27",
+      "id_number": "SYN-65278084"
+    },
+    "address_proof": {
+      "name": "Kamla Regar",
+      "address": "H.No. 80, Ward 8, Vill- Gopalpura, Dist- Bhilwara, Rajasthan - 311249"
+    },
+    "passbook": {
+      "account_holder": "Kamla Regar",
+      "monthly_inflows": [
+        9940,
+        8680,
+        8590,
+        8640
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9000,
+      "members": [
+        {
+          "name": "Kamla Regar",
+          "relation": "Self",
+          "age": 61,
+          "occupation": "construction work",
+          "monthly_income": 4300
+        },
+        {
+          "name": "Hemraj Regar",
+          "relation": "Spouse",
+          "age": 65,
+          "occupation": "construction work",
+          "monthly_income": 4700
+        },
+        {
+          "name": "Manju Regar",
+          "relation": "Child",
+          "age": 30,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mohan Regar",
+          "relation": "Child",
+          "age": 29,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "1980",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": false,
+    "P2": true
+  }
+}

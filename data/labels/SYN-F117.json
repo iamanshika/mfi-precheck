@@ -1,0 +1,102 @@
+{
+  "file_id": "SYN-F117",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 116
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-10-01",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "मंगल कुजूर",
+      "dob": "1988-06-07",
+      "address": "मकान नं. 219, वार्ड 7, ग्राम कुरुमगढ़, जिला गुमला, झारखंड 835026",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Mangal Kujur",
+      "dob": "1988-06-07",
+      "id_number": "SYN-83616166"
+    },
+    "address_proof": {
+      "name": "Mangal Kujur",
+      "address": "H.No. 219, Ward 7, Vill- Kurumgarh, Dist- Gumla, Jharkhand - 835026"
+    },
+    "passbook": {
+      "account_holder": "Mangal Kujur",
+      "monthly_inflows": [
+        16360,
+        15080,
+        15720
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 14200,
+      "members": [
+        {
+          "name": "मंगल कुजूर",
+          "relation": "स्वयं",
+          "age": 38,
+          "occupation": "सब्ज़ी बिक्री",
+          "monthly_income": 2400
+        },
+        {
+          "name": "बसंती कुजूर",
+          "relation": "जीवनसाथी",
+          "age": 36,
+          "occupation": "सब्ज़ी बिक्री",
+          "monthly_income": 7400
+        },
+        {
+          "name": "एतवा कुजूर",
+          "relation": "माता-पिता",
+          "age": 70,
+          "occupation": "किराना दुकान",
+          "monthly_income": 4400
+        },
+        {
+          "name": "सोमरा कुजूर",
+          "relation": "सास-ससुर",
+          "age": 58,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सोमारी कुजूर",
+          "relation": "सास-ससुर",
+          "age": 61,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "1700",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

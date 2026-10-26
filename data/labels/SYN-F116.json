@@ -1,0 +1,89 @@
+{
+  "file_id": "SYN-F116",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 115
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-12",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Mamta Nishad",
+      "dob": "1995-01-14",
+      "address": "H.No. 18, Ward 4, Village Chandpur, District Bahraich, Uttar Pradesh 271122",
+      "loan_amount": 65000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Mamta Nishad",
+      "dob": "1995-01-14",
+      "id_number": "SYN-98859402"
+    },
+    "address_proof": {
+      "name": "Mamta Nishad",
+      "address": "H.No. 18, Ward 4, Vill- Chandpur, Dist- Bahraich, Uttar Pradesh - 271122"
+    },
+    "passbook": {
+      "account_holder": "Mamta Nishad",
+      "monthly_inflows": [
+        6260,
+        6880,
+        6390,
+        7100
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7200,
+      "members": [
+        {
+          "name": "Mamta Nishad",
+          "relation": "Self",
+          "age": 31,
+          "occupation": "agricultural labour",
+          "monthly_income": 2800
+        },
+        {
+          "name": "Suresh Kumar Nishad",
+          "relation": "Spouse",
+          "age": 37,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 1100
+        },
+        {
+          "name": "Rakesh Nishad",
+          "relation": "Parent-in-law",
+          "age": 59,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 3300
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "65000",
+    "instalment": "3440",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

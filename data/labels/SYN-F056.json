@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F056",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 55
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-21",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Gopal Kushwaha",
+      "shown_value": "Gopal K.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "गोपाल कुशवाहा",
+      "dob": "1980-01-30",
+      "address": "मकान नं. 199, वार्ड 12, ग्राम पथरिया, जिला दमोह, मध्य प्रदेश 470081",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Gopal Kushwaha",
+      "dob": "1980-01-30",
+      "id_number": "SYN-31309208"
+    },
+    "address_proof": {
+      "name": "Gopal Kushwaha",
+      "address": "H.No. 199, Ward 12, Vill- Patharia, Dist- Damoh, Madhya Pradesh - 470081"
+    },
+    "passbook": {
+      "account_holder": "Gopal K.",
+      "monthly_inflows": [
+        21800,
+        19330,
+        20370
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 24200,
+      "members": [
+        {
+          "name": "गोपाल कुशवाहा",
+          "relation": "स्वयं",
+          "age": 46,
+          "occupation": "किराना दुकान",
+          "monthly_income": 11600
+        },
+        {
+          "name": "लक्ष्मी कुशवाहा",
+          "relation": "जीवनसाथी",
+          "age": 46,
+          "occupation": "चाय की दुकान",
+          "monthly_income": 1700
+        },
+        {
+          "name": "ज्योति कुशवाहा",
+          "relation": "संतान",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मुकेश कुशवाहा",
+          "relation": "संतान",
+          "age": 21,
+          "occupation": "बकरी पालन",
+          "monthly_income": 10900
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "4970",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

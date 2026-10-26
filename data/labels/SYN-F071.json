@@ -1,0 +1,88 @@
+{
+  "file_id": "SYN-F071",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 70
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-21",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "पप्पू महतो",
+      "dob": "1989-02-14",
+      "address": "मकान नं. 28, वार्ड 7, ग्राम चांदपुर, जिला गया, बिहार 823025",
+      "loan_amount": 25000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pappu Mahto",
+      "dob": "1989-02-14",
+      "id_number": "SYN-42691975"
+    },
+    "address_proof": {
+      "name": "Pappu Mahto",
+      "address": "H.No. 28, Ward 7, Vill- Chandpur, Dist- Gaya, Bihar - 823025"
+    },
+    "passbook": {
+      "account_holder": "Pappu Mahto",
+      "monthly_inflows": [
+        5990,
+        6550,
+        6120
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 6800,
+      "members": [
+        {
+          "name": "पप्पू महतो",
+          "relation": "स्वयं",
+          "age": 37,
+          "occupation": "सिलाई",
+          "monthly_income": 6800
+        },
+        {
+          "name": "रिंकू महतो",
+          "relation": "जीवनसाथी",
+          "age": 31,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "किरण महतो",
+          "relation": "संतान",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "610",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

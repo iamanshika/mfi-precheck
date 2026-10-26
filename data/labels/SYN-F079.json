@@ -1,0 +1,98 @@
+{
+  "file_id": "SYN-F079",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 78
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-02",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant signature box left empty"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Kuldeep Singh",
+      "dob": "1984-03-11",
+      "address": "H.No. 9, Ward 11, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+      "loan_amount": 85000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Kuldeep Singh",
+      "dob": "1984-03-11",
+      "id_number": "SYN-87341862"
+    },
+    "address_proof": {
+      "name": "Kuldeep Singh",
+      "address": "H.No. 9, Ward 11, Vill- Talwandi Sabo, Dist- Bathinda, Punjab - 151288"
+    },
+    "passbook": {
+      "account_holder": "Kuldeep Singh",
+      "monthly_inflows": [
+        20610,
+        20110,
+        21940
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 24600,
+      "members": [
+        {
+          "name": "Kuldeep Singh",
+          "relation": "Self",
+          "age": 42,
+          "occupation": "small farming",
+          "monthly_income": 24600
+        },
+        {
+          "name": "Paramjit Kaur",
+          "relation": "Spouse",
+          "age": 36,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Manjit Kaur",
+          "relation": "Parent-in-law",
+          "age": 67,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "85000",
+    "instalment": "5690",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F110",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 109
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-21",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "S. Pandiammal",
+      "dob": "1969-08-04",
+      "address": "H.No. 90, Ward 4, Village Polur, District Tiruvannamalai, Tamil Nadu 606165",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "S. Pandiammal",
+      "dob": "1969-08-04",
+      "id_number": "SYN-57447144"
+    },
+    "address_proof": {
+      "name": "S. Pandiammal",
+      "address": "H.No. 90, Ward 4, Vill- Polur, Dist- Tiruvannamalai, Tamil Nadu - 606165"
+    },
+    "passbook": {
+      "account_holder": "S. Pandiammal",
+      "monthly_inflows": [
+        10460,
+        10970,
+        11480,
+        10380,
+        10150
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11000,
+      "members": [
+        {
+          "name": "S. Pandiammal",
+          "relation": "Self",
+          "age": 57,
+          "occupation": "vegetable vending",
+          "monthly_income": 11000
+        },
+        {
+          "name": "S. Kavitha",
+          "relation": "Child",
+          "age": 19,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "S. Muthulakshmi",
+          "relation": "Child",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "S. Selvi",
+          "relation": "Child",
+          "age": 20,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "S. Murugan",
+          "relation": "Child",
+          "age": 37,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "2360",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

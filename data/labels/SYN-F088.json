@@ -1,0 +1,120 @@
+{
+  "file_id": "SYN-F088",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 87
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-01",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Subrata Mondal",
+      "shown_value": "Subrata M.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Subrata Mondal",
+      "shown_value": "Subrata M.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Subrata Mondal",
+      "dob": "1976-08-30",
+      "address": "H.No. 80, Ward 6, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Subrata M.",
+      "dob": "1976-08-30",
+      "id_number": "SYN-23014943"
+    },
+    "address_proof": {
+      "name": "Subrata Mondal",
+      "address": "H.No. 80, Ward 6, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+    },
+    "passbook": {
+      "account_holder": "Subrata M.",
+      "monthly_inflows": [
+        9700,
+        10620,
+        11340,
+        9550
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11600,
+      "members": [
+        {
+          "name": "Subrata Mondal",
+          "relation": "Self",
+          "age": 50,
+          "occupation": "dairy farming",
+          "monthly_income": 3300
+        },
+        {
+          "name": "Rupali Mondal",
+          "relation": "Spouse",
+          "age": 45,
+          "occupation": "dairy farming",
+          "monthly_income": 6600
+        },
+        {
+          "name": "Tapan Mondal",
+          "relation": "Parent-in-law",
+          "age": 76,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mousumi Mondal",
+          "relation": "Parent-in-law",
+          "age": 83,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Biswajit Mondal",
+          "relation": "Sibling",
+          "age": 57,
+          "occupation": "small farming",
+          "monthly_income": 1700
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "910",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

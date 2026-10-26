@@ -1,0 +1,101 @@
+{
+  "file_id": "SYN-F005",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 4
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-14",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 4,
+      "shown_value": 4,
+      "note": "4 microfinance lenders including this one; added Synthetic MFI B, Synthetic MFI K, Synthetic MFI D"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Gollapalli Kavitha",
+      "dob": "1980-08-22",
+      "address": "H.No. 225, Ward 4, Village Kandukur, District Prakasam, Andhra Pradesh 523254",
+      "loan_amount": 65000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Gollapalli Kavitha",
+      "dob": "1980-08-22",
+      "id_number": "SYN-91202107"
+    },
+    "address_proof": {
+      "name": "Gollapalli Kavitha",
+      "address": "H.No. 225, Ward 4, Vill- Kandukur, Dist- Prakasam, Andhra Pradesh - 523254"
+    },
+    "passbook": {
+      "account_holder": "Gollapalli Kavitha",
+      "monthly_inflows": [
+        22450,
+        23740,
+        21480,
+        23620,
+        23630,
+        22270
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 21200,
+      "members": [
+        {
+          "name": "Gollapalli Kavitha",
+          "relation": "Self",
+          "age": 46,
+          "occupation": "agricultural labour",
+          "monthly_income": 3000
+        },
+        {
+          "name": "Gollapalli Venkatesh",
+          "relation": "Spouse",
+          "age": 44,
+          "occupation": "goat rearing",
+          "monthly_income": 18200
+        },
+        {
+          "name": "Gollapalli Sujatha",
+          "relation": "Parent",
+          "age": 76,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "65000",
+    "instalment": "4370",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

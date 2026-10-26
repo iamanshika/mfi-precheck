@@ -1,0 +1,100 @@
+{
+  "file_id": "SYN-F049",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 48
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-05",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant thumb impression box left empty"
+    },
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 33500,
+      "shown_value": 33500,
+      "note": "annual ₹4,02,000 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "राधा अहिरवार",
+      "dob": "1998-04-29",
+      "address": "मकान नं. 87, वार्ड 12, ग्राम बंडा, जिला सागर, मध्य प्रदेश 470243",
+      "loan_amount": 40000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Radha Ahirwar",
+      "dob": "1998-04-29",
+      "id_number": "SYN-71933962"
+    },
+    "address_proof": {
+      "name": "Radha Ahirwar",
+      "address": "H.No. 87, Ward 12, Vill- Banda, Dist- Sagar, Madhya Pradesh - 470243"
+    },
+    "passbook": {
+      "account_holder": "Radha Ahirwar",
+      "monthly_inflows": [
+        38550,
+        35610,
+        36020
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 33500,
+      "members": [
+        {
+          "name": "राधा अहिरवार",
+          "relation": "स्वयं",
+          "age": 28,
+          "occupation": "छोटी खेती",
+          "monthly_income": 33500
+        },
+        {
+          "name": "गोपाल अहिरवार",
+          "relation": "जीवनसाथी",
+          "age": 33,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "2110",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

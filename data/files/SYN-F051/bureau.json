@@ -1,0 +1,21 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic MFI K",
+      "lender_type": "microfinance",
+      "outstanding": "24790",
+      "instalment": "460",
+      "frequency": "weekly",
+      "secured": false
+    },
+    {
+      "lender": "Synthetic Bank Personal Loan",
+      "lender_type": "retail",
+      "outstanding": "153210",
+      "instalment": "4900",
+      "frequency": "monthly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-10-20"
+}

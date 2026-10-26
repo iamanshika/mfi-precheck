@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F029",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 28
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-21",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Pasupuleti Srinivas",
+      "shown_value": "Pasupuleti Ramu",
+      "note": "a different person's name"
+    },
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 32200,
+      "shown_value": 32200,
+      "note": "annual ₹3,86,400 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Pasupuleti Srinivas",
+      "dob": "1974-08-05",
+      "address": "H.No. 157, Ward 2, Village Darsi, District Prakasam, Andhra Pradesh 523212",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pasupuleti Srinivas",
+      "dob": "1974-08-05",
+      "id_number": "SYN-25439545"
+    },
+    "address_proof": {
+      "name": "Pasupuleti Ramu",
+      "address": "H.No. 157, Ward 2, Vill- Darsi, Dist- Prakasam, Andhra Pradesh - 523212"
+    },
+    "passbook": {
+      "account_holder": "Pasupuleti Srinivas",
+      "monthly_inflows": [
+        23950,
+        27890,
+        25950
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 32200,
+      "members": [
+        {
+          "name": "Pasupuleti Srinivas",
+          "relation": "Self",
+          "age": 52,
+          "occupation": "agricultural labour",
+          "monthly_income": 32200
+        },
+        {
+          "name": "Pasupuleti Sujatha",
+          "relation": "Child",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pasupuleti Lakshmi",
+          "relation": "Child",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pasupuleti Venkatesh",
+          "relation": "Child",
+          "age": 23,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pasupuleti Ramu",
+          "relation": "Child",
+          "age": 32,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "1440",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

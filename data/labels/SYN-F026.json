@@ -1,0 +1,108 @@
+{
+  "file_id": "SYN-F026",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 25
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-02",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 13100,
+      "shown_value": 19100,
+      "note": "digit '3' overwritten as '9' (13,100 → 19,100)"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "एतवा तिर्की",
+      "dob": "1979-02-16",
+      "address": "मकान नं. 88, वार्ड 8, ग्राम मुरहू, जिला खूंटी, झारखंड 835298",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Etwa Tirkey",
+      "dob": "1979-02-16",
+      "id_number": "SYN-81630157"
+    },
+    "address_proof": {
+      "name": "Etwa Tirkey",
+      "address": "H.No. 88, Ward 8, Vill- Murhu, Dist- Khunti, Jharkhand - 835298"
+    },
+    "passbook": {
+      "account_holder": "Etwa Tirkey",
+      "monthly_inflows": [
+        13700,
+        14840,
+        15530,
+        14100,
+        14280,
+        14560
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 19100,
+      "members": [
+        {
+          "name": "एतवा तिर्की",
+          "relation": "स्वयं",
+          "age": 47,
+          "occupation": "किराना दुकान",
+          "monthly_income": 13100
+        },
+        {
+          "name": "बसंती तिर्की",
+          "relation": "जीवनसाथी",
+          "age": 54,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सोमरा तिर्की",
+          "relation": "माता-पिता",
+          "age": 77,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "फूलमनी तिर्की",
+          "relation": "माता-पिता",
+          "age": 79,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "1700",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

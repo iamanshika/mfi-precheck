@@ -1,0 +1,112 @@
+{
+  "file_id": "SYN-F077",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 76
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-17",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 26300,
+      "shown_value": 26300,
+      "note": "annual ₹3,15,600 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Paramjit Kaur",
+      "dob": "1995-06-17",
+      "address": "H.No. 23, Ward 5, Village Rampura Phul, District Bathinda, Punjab 151282",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Paramjit Kaur",
+      "dob": "1995-06-17",
+      "id_number": "SYN-95719087"
+    },
+    "address_proof": {
+      "name": "Paramjit Kaur",
+      "address": "H.No. 23, Ward 5, Vill- Rampura Phul, Dist- Bathinda, Punjab - 151282"
+    },
+    "passbook": {
+      "account_holder": "Paramjit Kaur",
+      "monthly_inflows": [
+        23720,
+        20020,
+        24680
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 26300,
+      "members": [
+        {
+          "name": "Paramjit Kaur",
+          "relation": "Self",
+          "age": 31,
+          "occupation": "tea stall",
+          "monthly_income": 26300
+        },
+        {
+          "name": "Kuldeep Singh",
+          "relation": "Spouse",
+          "age": 32,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Gurpreet Singh",
+          "relation": "Child",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Jaswinder Kaur",
+          "relation": "Sibling",
+          "age": 23,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Baljit Singh",
+          "relation": "Child",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "2950",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

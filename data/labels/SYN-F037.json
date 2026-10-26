@@ -1,0 +1,129 @@
+{
+  "file_id": "SYN-F037",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 36
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-01",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant thumb impression box left empty"
+    },
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        4220,
+        3830,
+        3870
+      ],
+      "shown_value": [
+        4220,
+        3830,
+        3870
+      ],
+      "note": "passbook inflows ≈ 58% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रमेश कुमार",
+      "dob": "1989-12-15",
+      "address": "मकान नं. 201, वार्ड 9, ग्राम सोनबरसा, जिला गया, बिहार 823146",
+      "loan_amount": 65000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Ramesh Kumar",
+      "dob": "1989-12-15",
+      "id_number": "SYN-53070854"
+    },
+    "address_proof": {
+      "name": "Ramesh Kumar",
+      "address": "H.No. 201, Ward 9, Vill- Sonbarsa, Dist- Gaya, Bihar - 823146"
+    },
+    "passbook": {
+      "account_holder": "Ramesh Kumar",
+      "monthly_inflows": [
+        4220,
+        3830,
+        3870
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 6900,
+      "members": [
+        {
+          "name": "रमेश कुमार",
+          "relation": "स्वयं",
+          "age": 36,
+          "occupation": "ब्यूटी पार्लर",
+          "monthly_income": 6900
+        },
+        {
+          "name": "संगीता महतो",
+          "relation": "जीवनसाथी",
+          "age": 38,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "रिंकू कुमारी",
+          "relation": "माता-पिता",
+          "age": 65,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "उमेश महतो",
+          "relation": "संतान",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सुनीता महतो",
+          "relation": "संतान",
+          "age": 15,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "65000",
+    "instalment": "790",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

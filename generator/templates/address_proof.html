@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block style %}
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px double #333; padding-bottom: 10px; }
+  .hdr .co { font-size: 20px; font-weight: 700; color: #1f4e79; }
+  .hdr .tag { font-size: 11px; color: #444; }
+  .hdr .bill { text-align: right; font-size: 15px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 14px; border: 1px solid #555; }
+  .grid > div { padding: 7px 10px; border-bottom: 1px solid #ccc; font-size: 12.5px; }
+  .grid .k { color: #555; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .grid .v { font-weight: 600; margin-top: 1px; }
+  .full { grid-column: 1 / span 2; }
+  table.ch { margin-top: 16px; }
+  table.ch th, table.ch td { border: 1px solid #555; padding: 6px 9px; font-size: 12.5px; }
+  table.ch th { background: #eaeef3; text-align: left; }
+  table.ch td.n { text-align: right; }
+  .due { margin-top: 16px; font-size: 14px; font-weight: 700; text-align: right; }
+  .small { margin-top: 18px; font-size: 10.5px; color: #555; line-height: 1.5; }
+  .stamp { position: absolute; right: 70px; bottom: 120px; border: 2px solid rgba(30,80,150,0.55); color: rgba(30,80,150,0.6);
+           padding: 6px 14px; font-weight: 700; transform: rotate(-9deg); font-size: 14px; border-radius: 6px; }
+{% endblock %}
+{% block content %}
+<div class="hdr">
+  <div><div class="co">Synthetic Power Distribution Co. Ltd.</div>
+       <div class="tag">Rural Supply Division · {{ district }} Circle</div></div>
+  <div class="bill">ELECTRICITY BILL<div style="font-size:11px;font-weight:400">Bill date: {{ bill_date }}</div></div>
+</div>
+<div class="grid">
+  <div class="full"><div class="k">Consumer name</div><div class="v">{{ name }}</div></div>
+  <div class="full"><div class="k">Supply address</div><div class="v">{{ address }}</div></div>
+  <div><div class="k">Consumer no.</div><div class="v">{{ consumer_no }}</div></div>
+  <div><div class="k">Meter no.</div><div class="v">{{ meter_no }}</div></div>
+  <div><div class="k">Category</div><div class="v">Domestic (Rural) LT-1</div></div>
+  <div><div class="k">Billing period</div><div class="v">{{ period }}</div></div>
+</div>
+<table class="ch">
+  <tr><th>Particulars</th><th style="width:140px">Units / Rate</th><th style="width:120px">Amount (₹)</th></tr>
+  <tr><td>Energy charges</td><td class="n">{{ units }} kWh</td><td class="n">{{ energy }}</td></tr>
+  <tr><td>Fixed charges</td><td class="n">—</td><td class="n">{{ fixed }}</td></tr>
+  <tr><td>Electricity duty</td><td class="n">—</td><td class="n">{{ duty }}</td></tr>
+  <tr><td><b>Total payable</b></td><td></td><td class="n"><b>{{ total }}</b></td></tr>
+</table>
+<div class="due">Pay by {{ due_date }}: ₹ {{ total }}</div>
+<div class="small">This bill is valid as proof of address for the supply address shown above.
+Synthetic test document: the company, consumer and amounts are fictitious.</div>
+{% if paid_on %}<div class="stamp">PAID · {{ paid_on }}</div>{% endif %}
+{% endblock %}

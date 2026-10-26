@@ -1,0 +1,103 @@
+{
+  "file_id": "SYN-F055",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 54
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-10-10",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "पूजा प्रसाद",
+      "dob": "1999-07-14",
+      "address": "मकान नं. 196, वार्ड 2, ग्राम सोनबरसा, जिला गया, बिहार 823146",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pooja Prasad",
+      "dob": "1999-07-14",
+      "id_number": "SYN-39330473"
+    },
+    "address_proof": {
+      "name": "Pooja Prasad",
+      "address": "H.No. 196, Ward 2, Vill- Sonbarsa, Dist- Gaya, Bihar - 823146"
+    },
+    "passbook": {
+      "account_holder": "Pooja Prasad",
+      "monthly_inflows": [
+        9310,
+        7750,
+        7550,
+        7820
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7800,
+      "members": [
+        {
+          "name": "पूजा प्रसाद",
+          "relation": "स्वयं",
+          "age": 27,
+          "occupation": "सिलाई",
+          "monthly_income": 3600
+        },
+        {
+          "name": "उमेश प्रसाद",
+          "relation": "जीवनसाथी",
+          "age": 28,
+          "occupation": "ऑटो रिक्शा चालक",
+          "monthly_income": 4200
+        },
+        {
+          "name": "मनोज प्रसाद",
+          "relation": "संतान",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "रमेश प्रसाद",
+          "relation": "संतान",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "किरण प्रसाद",
+          "relation": "संतान",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "530",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

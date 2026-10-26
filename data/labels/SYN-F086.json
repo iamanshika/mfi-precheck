@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F086",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 85
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-29",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "बसंती देवी",
+      "dob": "1996-12-16",
+      "address": "मकान नं. 237, वार्ड 2, ग्राम टोटो, जिला गुमला, झारखंड 835044",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Basanti Devi",
+      "dob": "1996-12-16",
+      "id_number": "SYN-88297791"
+    },
+    "address_proof": {
+      "name": "Basanti Devi",
+      "address": "H.No. 237, Ward 2, Vill- Toto, Dist- Gumla, Jharkhand - 835044"
+    },
+    "passbook": {
+      "account_holder": "Basanti Devi",
+      "monthly_inflows": [
+        17960,
+        18390,
+        18900,
+        16060,
+        19250
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 18200,
+      "members": [
+        {
+          "name": "बसंती देवी",
+          "relation": "स्वयं",
+          "age": 29,
+          "occupation": "चाय की दुकान",
+          "monthly_income": 12100
+        },
+        {
+          "name": "सोमरा कुजूर",
+          "relation": "जीवनसाथी",
+          "age": 36,
+          "occupation": "छोटी खेती",
+          "monthly_income": 6100
+        },
+        {
+          "name": "सुकमती देवी",
+          "relation": "माता-पिता",
+          "age": 58,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "एतवा मुंडा",
+          "relation": "माता-पिता",
+          "age": 51,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सोमारी कुजूर",
+          "relation": "सास-ससुर",
+          "age": 59,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "920",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

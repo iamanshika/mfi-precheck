@@ -1,0 +1,124 @@
+{
+  "file_id": "SYN-F010",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 9
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Santosh Shinde",
+      "shown_value": "Rahul Shinde",
+      "note": "a different person's name"
+    },
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 29500,
+      "shown_value": 29500,
+      "note": "annual ₹3,54,000 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Santosh Shinde",
+      "dob": "1986-04-09",
+      "address": "H.No. 190, Ward 10, Village Barshi, District Solapur, Maharashtra 413267",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rahul Shinde",
+      "dob": "1986-04-09",
+      "id_number": "SYN-79536771"
+    },
+    "address_proof": {
+      "name": "Santosh Shinde",
+      "address": "H.No. 190, Ward 10, Vill- Barshi, Dist- Solapur, Maharashtra - 413267"
+    },
+    "passbook": {
+      "account_holder": "Santosh Shinde",
+      "monthly_inflows": [
+        31370,
+        33210,
+        31830,
+        31680,
+        31000,
+        28650
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 29500,
+      "members": [
+        {
+          "name": "Santosh Shinde",
+          "relation": "Self",
+          "age": 40,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 7900
+        },
+        {
+          "name": "Sunanda Shinde",
+          "relation": "Spouse",
+          "age": 41,
+          "occupation": "construction work",
+          "monthly_income": 21600
+        },
+        {
+          "name": "Rahul Shinde",
+          "relation": "Parent-in-law",
+          "age": 67,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Asha Shinde",
+          "relation": "Child",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sangita Shinde",
+          "relation": "Sibling",
+          "age": 46,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "720",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

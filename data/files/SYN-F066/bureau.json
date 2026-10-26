@@ -1,0 +1,21 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic MFI K",
+      "lender_type": "microfinance",
+      "outstanding": "18160",
+      "instalment": "650",
+      "frequency": "weekly",
+      "secured": false
+    },
+    {
+      "lender": "Synthetic NBFC Consumer Loan",
+      "lender_type": "retail",
+      "outstanding": "13250",
+      "instalment": "1340",
+      "frequency": "monthly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-10-22"
+}

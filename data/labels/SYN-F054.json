@@ -1,0 +1,110 @@
+{
+  "file_id": "SYN-F054",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 53
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-11",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "संतोष रेगर",
+      "dob": "2001-08-11",
+      "address": "मकान नं. 28, वार्ड 11, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026",
+      "loan_amount": 90000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Santosh Regar",
+      "dob": "2001-08-11",
+      "id_number": "SYN-52200931"
+    },
+    "address_proof": {
+      "name": "Santosh Regar",
+      "address": "H.No. 28, Ward 11, Vill- Dhani Kalan, Dist- Tonk, Rajasthan - 304026"
+    },
+    "passbook": {
+      "account_holder": "Santosh Regar",
+      "monthly_inflows": [
+        11450,
+        11490,
+        10780,
+        10410
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 13700,
+      "members": [
+        {
+          "name": "संतोष रेगर",
+          "relation": "स्वयं",
+          "age": 25,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 9300
+        },
+        {
+          "name": "हेमराज रेगर",
+          "relation": "जीवनसाथी",
+          "age": 30,
+          "occupation": "दुग्ध पालन",
+          "monthly_income": 4400
+        },
+        {
+          "name": "कैलाश रेगर",
+          "relation": "माता-पिता",
+          "age": 53,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "कमला रेगर",
+          "relation": "माता-पिता",
+          "age": 50,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहन रेगर",
+          "relation": "संतान",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मंजू रेगर",
+          "relation": "भाई-बहन",
+          "age": 18,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "90000",
+    "instalment": "1100",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "file_id": "SYN-F106",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 105
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-19",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant signature box left empty"
+    },
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 90, Ward 11, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251",
+      "shown_value": "H.No. 90, Ward 11, Vill- Lalgola, Dist- Murshidabad, West Bengal - 742032",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Mousumi Das",
+      "dob": "1986-02-20",
+      "address": "H.No. 90, Ward 11, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 45000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Mousumi Das",
+      "dob": "1986-02-20",
+      "id_number": "SYN-86032473"
+    },
+    "address_proof": {
+      "name": "Mousumi Das",
+      "address": "H.No. 90, Ward 11, Vill- Lalgola, Dist- Murshidabad, West Bengal - 742032"
+    },
+    "passbook": {
+      "account_holder": "Mousumi Das",
+      "monthly_inflows": [
+        11400,
+        12040,
+        10260,
+        11110
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 13200,
+      "members": [
+        {
+          "name": "Mousumi Das",
+          "relation": "Self",
+          "age": 40,
+          "occupation": "tea stall",
+          "monthly_income": 13200
+        },
+        {
+          "name": "Shampa Das",
+          "relation": "Child",
+          "age": 11,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "45000",
+    "instalment": "1090",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic MFI C",
+      "lender_type": "microfinance",
+      "outstanding": "63640",
+      "instalment": "900",
+      "frequency": "weekly",
+      "secured": false
+    },
+    {
+      "lender": "Synthetic Gold Loan Co",
+      "lender_type": "retail",
+      "outstanding": "23000",
+      "instalment": "280",
+      "frequency": "monthly",
+      "secured": true
+    }
+  ],
+  "pulled_on": "2026-10-10"
+}

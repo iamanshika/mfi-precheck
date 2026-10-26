@@ -1,0 +1,131 @@
+{
+  "file_id": "SYN-F119",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 118
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-03",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 32900,
+      "shown_value": 32900,
+      "note": "annual ₹3,94,800 > ₹3,00,000"
+    },
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 50000,
+      "shown_value": 59000,
+      "note": "digit '0' overwritten as '9' (50,000 → 59,000)"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Hetal Solanki",
+      "dob": "2004-09-20",
+      "address": "H.No. 130, Ward 10, Village Tharad, District Banaskantha, Gujarat 385075",
+      "loan_amount": 59000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Hetal Solanki",
+      "dob": "2004-09-20",
+      "id_number": "SYN-67996318"
+    },
+    "address_proof": {
+      "name": "Hetal Solanki",
+      "address": "H.No. 130, Ward 10, Vill- Tharad, Dist- Banaskantha, Gujarat - 385075"
+    },
+    "passbook": {
+      "account_holder": "Hetal Solanki",
+      "monthly_inflows": [
+        30810,
+        32030,
+        29860,
+        33250,
+        33480,
+        33060
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 32900,
+      "members": [
+        {
+          "name": "Hetal Solanki",
+          "relation": "Self",
+          "age": 22,
+          "occupation": "construction work",
+          "monthly_income": 32900
+        },
+        {
+          "name": "Maheshbhai Solanki",
+          "relation": "Spouse",
+          "age": 29,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mahesh Solanki",
+          "relation": "Parent-in-law",
+          "age": 49,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Geetaben Solanki",
+          "relation": "Parent-in-law",
+          "age": 48,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Jigneshbhai Solanki",
+          "relation": "Child",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bhavnaben Solanki",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "2180",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "file_id": "SYN-F024",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 23
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-01",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "application_form",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "application form not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "identity": {
+      "name": "Sabitri Sahoo",
+      "dob": "1969-12-09",
+      "id_number": "SYN-70722799"
+    },
+    "address_proof": {
+      "name": "Sabitri Sahoo",
+      "address": "H.No. 62, Ward 4, Vill- Aska, Dist- Ganjam, Odisha - 761209"
+    },
+    "passbook": {
+      "account_holder": "Sabitri Sahoo",
+      "monthly_inflows": [
+        8730,
+        8740,
+        8880,
+        9850,
+        9180
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9500,
+      "members": [
+        {
+          "name": "Sabitri Sahoo",
+          "relation": "Self",
+          "age": 56,
+          "occupation": "goat rearing",
+          "monthly_income": 9500
+        },
+        {
+          "name": "Sukanta Sahoo",
+          "relation": "Spouse",
+          "age": 61,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bikash Sahoo",
+          "relation": "Child",
+          "age": 20,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pramila Sahoo",
+          "relation": "Sibling",
+          "age": 54,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Kuni Sahoo",
+          "relation": "Child",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "300",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

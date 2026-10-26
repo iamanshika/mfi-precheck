@@ -1,0 +1,129 @@
+{
+  "file_id": "SYN-F018",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 17
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 30000,
+      "shown_value": 39000,
+      "note": "digit '0' overwritten as '9' (30,000 → 39,000)"
+    },
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        3300,
+        3520,
+        3560
+      ],
+      "shown_value": [
+        3300,
+        3520,
+        3560
+      ],
+      "note": "passbook inflows ≈ 42% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Bandi Lakshmi",
+      "dob": "1996-03-03",
+      "address": "H.No. 152, Ward 3, Village Giddalur, District Prakasam, Andhra Pradesh 523027",
+      "loan_amount": 39000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Bandi Lakshmi",
+      "dob": "1996-03-03",
+      "id_number": "SYN-39226112"
+    },
+    "address_proof": {
+      "name": "Bandi Lakshmi",
+      "address": "H.No. 152, Ward 3, Vill- Giddalur, Dist- Prakasam, Andhra Pradesh - 523027"
+    },
+    "passbook": {
+      "account_holder": "Bandi Lakshmi",
+      "monthly_inflows": [
+        3300,
+        3520,
+        3560
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 8200,
+      "members": [
+        {
+          "name": "Bandi Lakshmi",
+          "relation": "Self",
+          "age": 30,
+          "occupation": "small farming",
+          "monthly_income": 4600
+        },
+        {
+          "name": "Bandi Srinivas",
+          "relation": "Spouse",
+          "age": 32,
+          "occupation": "tailoring",
+          "monthly_income": 3600
+        },
+        {
+          "name": "Bandi Padma",
+          "relation": "Parent-in-law",
+          "age": 63,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bandi Ramu",
+          "relation": "Parent-in-law",
+          "age": 58,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bandi Kavitha",
+          "relation": "Sibling",
+          "age": 37,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "30000",
+    "instalment": "1620",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

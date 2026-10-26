@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block style %}
+  .page { padding: 26px 30px; background: #fdfcf6; }
+  .hdr { border-bottom: 2px solid #2b4d2b; padding-bottom: 6px; margin-bottom: 8px; }
+  .hdr .bank { font-size: 18px; font-weight: 700; color: #2b4d2b; }
+  .hdr .br { font-size: 11px; color: #333; }
+  .acct { display: grid; grid-template-columns: 1fr 1fr; font-size: 12px; gap: 3px 16px; margin-bottom: 10px; }
+  .acct b { font-weight: 600; }
+  table.tx { font-variant-numeric: tabular-nums; }
+  table.tx th { font-size: 10.5px; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 3px 4px; text-align: left; }
+  table.tx td { font-size: {{ row_font }}px; padding: {{ row_pad }}px 4px; border-bottom: 1px solid #e3e1d6;
+                letter-spacing: 0.3px; color: #232323; }
+  table.tx td.n, table.tx th.n { text-align: right; }
+  .print { font-family: "NotoSans", sans-serif; font-weight: 500; }
+{% endblock %}
+{% block content %}
+<div class="hdr">
+  <div class="bank">Synthetic Gramin Bank</div>
+  <div class="br">{{ branch }} · IFSC {{ ifsc }} · Savings Bank Passbook</div>
+</div>
+<div class="acct">
+  <div>Account holder: <b>{{ holder }}</b></div>
+  <div>Account no.: <b>{{ account_no }}</b></div>
+  <div>Customer ID: <b>{{ customer_id }}</b></div>
+  <div>Statement: <b>{{ period }}</b></div>
+</div>
+<table class="tx print">
+  <tr><th style="width:84px">Date</th><th>Particulars</th><th class="n" style="width:92px">Withdrawal</th>
+      <th class="n" style="width:92px">Deposit</th><th class="n" style="width:100px">Balance</th></tr>
+  <tr><td>{{ opening_date }}</td><td>B/F OPENING BALANCE</td><td></td><td></td><td class="n">{{ opening }}</td></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.date }}</td><td>{{ r.desc }}</td><td class="n">{{ r.debit }}</td><td class="n">{{ r.credit }}</td><td class="n">{{ r.balance }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

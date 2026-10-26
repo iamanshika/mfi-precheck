@@ -1,0 +1,117 @@
+{
+  "file_id": "SYN-F053",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 52
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-28",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 5,
+      "shown_value": 5,
+      "note": "5 microfinance lenders including this one; added Synthetic MFI C, Synthetic MFI K, Synthetic MFI A, Synthetic MFI F"
+    },
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "identity",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "identity not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rafiq Mollah",
+      "dob": "1993-12-02",
+      "address": "H.No. 24, Ward 1, Village Chakdaha, District Nadia, West Bengal 741063",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "address_proof": {
+      "name": "Rafiq Mollah",
+      "address": "H.No. 24, Ward 1, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063"
+    },
+    "passbook": {
+      "account_holder": "Rafiq Mollah",
+      "monthly_inflows": [
+        23040,
+        26730,
+        24100,
+        28030,
+        25530,
+        27310
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 23400,
+      "members": [
+        {
+          "name": "Rafiq Mollah",
+          "relation": "Self",
+          "age": 32,
+          "occupation": "small farming",
+          "monthly_income": 23400
+        },
+        {
+          "name": "Rahima Mollah",
+          "relation": "Spouse",
+          "age": 38,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mohammad Jalal Mollah",
+          "relation": "Parent",
+          "age": 54,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Nasrin Mollah",
+          "relation": "Parent",
+          "age": 62,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mohammad Karim Mollah",
+          "relation": "Child",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "2640",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "P2": true
+  }
+}

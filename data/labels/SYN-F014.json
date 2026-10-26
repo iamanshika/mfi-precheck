@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F014",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 13
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-01",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "शबाना अंसारी",
+      "dob": "1970-10-06",
+      "address": "मकान नं. 92, वार्ड 2, ग्राम चांदपुर, जिला बहराइच, उत्तर प्रदेश 271122",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Shabana Ansari",
+      "dob": "1970-10-06",
+      "id_number": "SYN-42305579"
+    },
+    "address_proof": {
+      "name": "Shabana Ansari",
+      "address": "H.No. 92, Ward 2, Vill- Chandpur, Dist- Bahraich, Uttar Pradesh - 271122"
+    },
+    "passbook": {
+      "account_holder": "Shabana Ansari",
+      "monthly_inflows": [
+        14320,
+        13450,
+        13330,
+        12540,
+        12850
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 14900,
+      "members": [
+        {
+          "name": "शबाना अंसारी",
+          "relation": "स्वयं",
+          "age": 55,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 11200
+        },
+        {
+          "name": "सलीम अंसारी",
+          "relation": "जीवनसाथी",
+          "age": 53,
+          "occupation": "खेतिहर मज़दूरी",
+          "monthly_income": 3700
+        },
+        {
+          "name": "फरज़ाना अंसारी",
+          "relation": "माता-पिता",
+          "age": 82,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहम्मद आरिफ़ अंसारी",
+          "relation": "माता-पिता",
+          "age": 84,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "रुखसाना अंसारी",
+          "relation": "संतान",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "840",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

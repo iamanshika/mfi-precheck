@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F059",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 58
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-15",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rupali Das",
+      "dob": "1969-02-11",
+      "address": "H.No. 175, Ward 7, Village Chakdaha, District Nadia, West Bengal 741063",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rupali Das",
+      "dob": "1969-02-11",
+      "id_number": "SYN-63230548"
+    },
+    "address_proof": {
+      "name": "Rupali Das",
+      "address": "H.No. 175, Ward 7, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063"
+    },
+    "passbook": {
+      "account_holder": "Rupali Das",
+      "monthly_inflows": [
+        12450,
+        10170,
+        10100,
+        10640,
+        10710
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 12200,
+      "members": [
+        {
+          "name": "Rupali Das",
+          "relation": "Self",
+          "age": 57,
+          "occupation": "kirana shop",
+          "monthly_income": 1600
+        },
+        {
+          "name": "Subrata Das",
+          "relation": "Spouse",
+          "age": 58,
+          "occupation": "beauty parlour",
+          "monthly_income": 10600
+        },
+        {
+          "name": "Shampa Das",
+          "relation": "Parent",
+          "age": 85,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rekha Das",
+          "relation": "Parent-in-law",
+          "age": 82,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Biswajit Das",
+          "relation": "Parent-in-law",
+          "age": 85,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "490",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "file_id": "SYN-F066",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 65
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-22",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Gollapalli Lakshmi",
+      "shown_value": "G. Lakshmi",
+      "kind": "surname_first_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Gollapalli Lakshmi",
+      "shown_value": "G. Lakshmi",
+      "kind": "surname_first_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Gollapalli Lakshmi",
+      "dob": "1989-04-19",
+      "address": "H.No. 174, Ward 2, Village Ponnur, District Guntur, Andhra Pradesh 522038",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "G. Lakshmi",
+      "dob": "1989-04-19",
+      "id_number": "SYN-53621694"
+    },
+    "address_proof": {
+      "name": "Gollapalli Lakshmi",
+      "address": "H.No. 174, Ward 2, Vill- Ponnur, Dist- Guntur, Andhra Pradesh - 522038"
+    },
+    "passbook": {
+      "account_holder": "G. Lakshmi",
+      "monthly_inflows": [
+        10150,
+        10450,
+        11250,
+        8960,
+        10300
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 12700,
+      "members": [
+        {
+          "name": "Gollapalli Lakshmi",
+          "relation": "Self",
+          "age": 37,
+          "occupation": "kirana shop",
+          "monthly_income": 6900
+        },
+        {
+          "name": "Gollapalli Srinivas",
+          "relation": "Spouse",
+          "age": 32,
+          "occupation": "daily wage labour",
+          "monthly_income": 5800
+        },
+        {
+          "name": "Gollapalli Venkatesh",
+          "relation": "Child",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Gollapalli Ramu",
+          "relation": "Child",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "860",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

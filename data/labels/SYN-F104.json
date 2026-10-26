@@ -1,0 +1,108 @@
+{
+  "file_id": "SYN-F104",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 103
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-10-08",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Pappu Prasad",
+      "shown_value": "Pappu P.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Pappu Prasad",
+      "shown_value": "Pappu P.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "पप्पू प्रसाद",
+      "dob": "1994-01-17",
+      "address": "मकान नं. 143, वार्ड 2, ग्राम भगवानपुर, जिला नालंदा, बिहार 803175",
+      "loan_amount": 45000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pappu P.",
+      "dob": "1994-01-17",
+      "id_number": "SYN-87534030"
+    },
+    "address_proof": {
+      "name": "Pappu P.",
+      "address": "H.No. 143, Ward 2, Vill- Bhagwanpur, Dist- Nalanda, Bihar - 803175"
+    },
+    "passbook": {
+      "account_holder": "Pappu Prasad",
+      "monthly_inflows": [
+        17180,
+        15350,
+        16470,
+        16480,
+        19550,
+        16720
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 15400,
+      "members": [
+        {
+          "name": "पप्पू प्रसाद",
+          "relation": "स्वयं",
+          "age": 32,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 12300
+        },
+        {
+          "name": "रिंकू प्रसाद",
+          "relation": "जीवनसाथी",
+          "age": 37,
+          "occupation": "बकरी पालन",
+          "monthly_income": 3100
+        },
+        {
+          "name": "सुनीता प्रसाद",
+          "relation": "माता-पिता",
+          "age": 57,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "45000",
+    "instalment": "1970",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

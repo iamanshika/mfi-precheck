@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hw, amount, signature_box with context %}
+{% block style %}
+  .hdr { text-align: center; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 12px; }
+  .hdr h1 { font-size: 17px; }
+  .hdr h2 { font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .hdr .sub { font-size: 10.5px; color: #444; margin-top: 3px; }
+  .info { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 14px; font-size: 12.5px; }
+  .info > div { min-width: 300px; }
+  table.members th, table.members td { border: 1px solid #444; padding: 6px 7px; font-size: 12px; text-align: left; height: 40px; }
+  table.members th { background: #ececec; font-weight: 600; height: auto; }
+  table.members td.num { text-align: right; }
+  table.members tr.total td { font-weight: 700; background: #f6f6f6; }
+  .note { font-size: 11px; color: #333; margin: 12px 0; line-height: 1.5; }
+  .sigs { display: flex; justify-content: space-between; margin-top: 30px; padding: 0 14px; }
+  .sigbox { width: 210px; height: 92px; border: 1px solid #555; position: relative;
+            display: flex; align-items: center; justify-content: center; }
+  .sigcap { position: absolute; bottom: -17px; left: 0; right: 0; text-align: center; font-size: 10.5px; }
+  .sig { font-size: 23px; }
+{% endblock %}
+{% block content %}
+<div class="hdr">
+  <h1>{{ lender }}</h1>
+  <h2>{{ t("ia_title") }}</h2>
+  <div class="sub">{{ t("ia_sub") }}</div>
+</div>
+<div class="info">
+  <div>{{ t("name") }}: {{ hw(applicant_name) }}</div>
+  <div>{{ t("form_no") }}: <b>{{ form_no }}</b></div>
+  <div>{{ t("village") }}: {{ hw(village) }}</div>
+  <div>{{ t("date") }}: {{ hw(app_date) }}</div>
+</div>
+<table class="members">
+  <tr>
+    <th style="width:34px">#</th><th>{{ t("m_name") }}</th><th style="width:110px">{{ t("m_rel") }}</th>
+    <th style="width:54px">{{ t("m_age") }}</th><th style="width:170px">{{ t("m_occ") }}</th>
+    <th style="width:120px">{{ t("m_income") }}</th>
+  </tr>
+  {% for m in members %}
+  <tr>
+    <td>{{ loop.index }}</td><td>{{ hw(m.name) }}</td><td>{{ hw(m.relation) }}</td><td>{{ hw(m.age) }}</td>
+    <td>{{ hw(m.occupation or "—") }}</td><td class="num">{{ hw(m.income_text) }}</td>
+  </tr>
+  {% endfor %}
+  <tr class="total">
+    <td></td><td colspan="4">{{ t("total_income") }}</td>
+    <td class="num">₹ {{ amount("household_monthly_income", total_income) }}</td>
+  </tr>
+</table>
+<div class="note">{{ t("ia_note") }}</div>
+<div class="info">
+  <div>{{ t("officer") }}: {{ hw(officer_name) }}</div>
+</div>
+<div class="sigs">
+  {{ signature_box(signature if signature != "none" else "sign", sign_text, t("sig_applicant"), sign_class) }}
+  {{ signature_box("sign", officer_sign, t("sig_officer")) }}
+</div>
+{% endblock %}

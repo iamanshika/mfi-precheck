@@ -1,0 +1,129 @@
+{
+  "file_id": "SYN-F105",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 104
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-29",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Kamla Devi",
+      "shown_value": "Kamla D.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Kamla Devi",
+      "shown_value": "Kamla D.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "कमला देवी",
+      "dob": "1989-07-03",
+      "address": "मकान नं. 219, वार्ड 4, ग्राम खेड़ा, जिला भीलवाड़ा, राजस्थान 311230",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kamla D.",
+      "dob": "1989-07-03",
+      "id_number": "SYN-97503258"
+    },
+    "address_proof": {
+      "name": "Kamla Devi",
+      "address": "H.No. 219, Ward 4, Vill- Kheda, Dist- Bhilwara, Rajasthan - 311230"
+    },
+    "passbook": {
+      "account_holder": "Kamla D.",
+      "monthly_inflows": [
+        18490,
+        14830,
+        14290,
+        17430,
+        15410,
+        15540
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 17100,
+      "members": [
+        {
+          "name": "कमला देवी",
+          "relation": "स्वयं",
+          "age": 37,
+          "occupation": "बकरी पालन",
+          "monthly_income": 2300
+        },
+        {
+          "name": "संतोष गुर्जर",
+          "relation": "जीवनसाथी",
+          "age": 33,
+          "occupation": "किराना दुकान",
+          "monthly_income": 5500
+        },
+        {
+          "name": "हेमराज गुर्जर",
+          "relation": "भाई-बहन",
+          "age": 32,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 9300
+        },
+        {
+          "name": "मोहन गुर्जर",
+          "relation": "संतान",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "कैलाश गुर्जर",
+          "relation": "संतान",
+          "age": 13,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मंजू गुर्जर",
+          "relation": "संतान",
+          "age": 12,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "620",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

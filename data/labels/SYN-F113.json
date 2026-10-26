@@ -1,0 +1,113 @@
+{
+  "file_id": "SYN-F113",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 112
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-23",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Geeta Parmar",
+      "shown_value": "Bhavna Parmar",
+      "note": "a different person's name"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Geeta Parmar",
+      "dob": "1999-12-25",
+      "address": "H.No. 236, Ward 14, Village Deesa, District Banaskantha, Gujarat 385076",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Bhavna Parmar",
+      "dob": "1999-12-25",
+      "id_number": "SYN-42121105"
+    },
+    "address_proof": {
+      "name": "Geeta Parmar",
+      "address": "H.No. 236, Ward 14, Vill- Deesa, Dist- Banaskantha, Gujarat - 385076"
+    },
+    "passbook": {
+      "account_holder": "Geeta Parmar",
+      "monthly_inflows": [
+        13610,
+        15240,
+        14500,
+        12300
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 15400,
+      "members": [
+        {
+          "name": "Geeta Parmar",
+          "relation": "Self",
+          "age": 26,
+          "occupation": "goat rearing",
+          "monthly_income": 15400
+        },
+        {
+          "name": "Bharat Parmar",
+          "relation": "Spouse",
+          "age": 26,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Jignesh Parmar",
+          "relation": "Child",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Maheshbhai Parmar",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Jigneshbhai Parmar",
+          "relation": "Child",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "2950",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

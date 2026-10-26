@@ -1,0 +1,109 @@
+{
+  "file_id": "SYN-F035",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 34
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-19",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Asha Shinde",
+      "dob": "1975-05-23",
+      "address": "H.No. 101, Ward 2, Village Biloli, District Nanded, Maharashtra 431008",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Asha Shinde",
+      "dob": "1975-05-23",
+      "id_number": "SYN-47780739"
+    },
+    "address_proof": {
+      "name": "Asha Shinde",
+      "address": "H.No. 101, Ward 2, Vill- Biloli, Dist- Nanded, Maharashtra - 431008"
+    },
+    "passbook": {
+      "account_holder": "Asha Shinde",
+      "monthly_inflows": [
+        16780,
+        15100,
+        17500
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 15100,
+      "members": [
+        {
+          "name": "Asha Shinde",
+          "relation": "Self",
+          "age": 51,
+          "occupation": "tailoring",
+          "monthly_income": 15100
+        },
+        {
+          "name": "Rahul Shinde",
+          "relation": "Spouse",
+          "age": 50,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sangita Shinde",
+          "relation": "Parent-in-law",
+          "age": 80,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Vitthal Shinde",
+          "relation": "Parent-in-law",
+          "age": 85,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Santosh Shinde",
+          "relation": "Child",
+          "age": 18,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mangal Shinde",
+          "relation": "Sibling",
+          "age": 50,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "3300",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

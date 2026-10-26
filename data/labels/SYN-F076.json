@@ -1,0 +1,82 @@
+{
+  "file_id": "SYN-F076",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 75
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-26",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rekha Sardar",
+      "dob": "1993-07-08",
+      "address": "H.No. 1, Ward 10, Village Haringhata, District Nadia, West Bengal 741226",
+      "loan_amount": 90000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rekha Sardar",
+      "dob": "1993-07-08",
+      "id_number": "SYN-78263792"
+    },
+    "address_proof": {
+      "name": "Rekha Sardar",
+      "address": "H.No. 1, Ward 10, Vill- Haringhata, Dist- Nadia, West Bengal - 741226"
+    },
+    "passbook": {
+      "account_holder": "Rekha Sardar",
+      "monthly_inflows": [
+        15170,
+        15200,
+        13610,
+        13710
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 17700,
+      "members": [
+        {
+          "name": "Rekha Sardar",
+          "relation": "Self",
+          "age": 33,
+          "occupation": "tea stall",
+          "monthly_income": 6100
+        },
+        {
+          "name": "Tapan Sardar",
+          "relation": "Spouse",
+          "age": 29,
+          "occupation": "construction work",
+          "monthly_income": 11600
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "90000",
+    "instalment": "2190",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

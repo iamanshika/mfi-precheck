@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F032",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 31
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-24",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Rupali Das",
+      "shown_value": "Rupali D.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rupali Das",
+      "dob": "1973-10-21",
+      "address": "H.No. 162, Ward 3, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 25000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rupali Das",
+      "dob": "1973-10-21",
+      "id_number": "SYN-18988524"
+    },
+    "address_proof": {
+      "name": "Rupali Das",
+      "address": "H.No. 162, Ward 3, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+    },
+    "passbook": {
+      "account_holder": "Rupali D.",
+      "monthly_inflows": [
+        8030,
+        8440,
+        7710
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7800,
+      "members": [
+        {
+          "name": "Rupali Das",
+          "relation": "Self",
+          "age": 52,
+          "occupation": "daily wage labour",
+          "monthly_income": 7800
+        },
+        {
+          "name": "Biswajit Das",
+          "relation": "Spouse",
+          "age": 52,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rekha Das",
+          "relation": "Parent-in-law",
+          "age": 76,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Subrata Das",
+          "relation": "Parent-in-law",
+          "age": 72,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "300",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

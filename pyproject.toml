@@ -27,7 +27,7 @@ pythonpath = ["."]
 addopts = "-ra"
 
 [tool.coverage.run]
-source = ["rules", "agent", "eval"]
+source = ["rules", "agent", "eval", "generator"]
 branch = true
 
 [tool.coverage.report]

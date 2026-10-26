@@ -1,0 +1,115 @@
+{
+  "file_id": "SYN-F097",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 96
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-22",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 228000,
+      "shown_value": 228000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,28,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Shiny Varghese",
+      "dob": "1970-10-02",
+      "address": "H.No. 221, Ward 10, Village Kollengode, District Palakkad, Kerala 678165",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Shiny Varghese",
+      "dob": "1970-10-02",
+      "id_number": "SYN-31873020"
+    },
+    "address_proof": {
+      "name": "Shiny Varghese",
+      "address": "H.No. 221, Ward 10, Vill- Kollengode, Dist- Palakkad, Kerala - 678165"
+    },
+    "passbook": {
+      "account_holder": "Shiny Varghese",
+      "monthly_inflows": [
+        16310,
+        13580,
+        16490,
+        15820,
+        18880,
+        14780
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 18000,
+      "members": [
+        {
+          "name": "Shiny Varghese",
+          "relation": "Self",
+          "age": 56,
+          "occupation": "vegetable vending",
+          "monthly_income": 12000
+        },
+        {
+          "name": "Biju Varghese",
+          "relation": "Spouse",
+          "age": 60,
+          "occupation": "kirana shop",
+          "monthly_income": 6000
+        },
+        {
+          "name": "Rajan Varghese",
+          "relation": "Parent",
+          "age": 80,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Thomas Varghese",
+          "relation": "Parent-in-law",
+          "age": 82,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mary Varghese",
+          "relation": "Child",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "970",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F046",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 45
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-15",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Manoj Yadav",
+      "shown_value": "Manoj Y.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Manoj Yadav",
+      "shown_value": "Manoj Y.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "मनोज यादव",
+      "dob": "1982-12-02",
+      "address": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गया, बिहार 823025",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Manoj Y.",
+      "dob": "1982-12-02",
+      "id_number": "SYN-56308689"
+    },
+    "address_proof": {
+      "name": "Manoj Yadav",
+      "address": "H.No. 163, Ward 11, Vill- Chandpur, Dist- Gaya, Bihar - 823025"
+    },
+    "passbook": {
+      "account_holder": "Manoj Y.",
+      "monthly_inflows": [
+        11150,
+        11220,
+        11090,
+        10460,
+        12720
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11300,
+      "members": [
+        {
+          "name": "मनोज यादव",
+          "relation": "स्वयं",
+          "age": 43,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 5100
+        },
+        {
+          "name": "पूजा यादव",
+          "relation": "जीवनसाथी",
+          "age": 39,
+          "occupation": "बकरी पालन",
+          "monthly_income": 3500
+        },
+        {
+          "name": "संगीता यादव",
+          "relation": "सास-ससुर",
+          "age": 60,
+          "occupation": "चाय की दुकान",
+          "monthly_income": 2700
+        },
+        {
+          "name": "रमेश यादव",
+          "relation": "सास-ससुर",
+          "age": 60,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "पप्पू यादव",
+          "relation": "संतान",
+          "age": 23,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "960",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

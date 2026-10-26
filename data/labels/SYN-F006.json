@@ -1,0 +1,106 @@
+{
+  "file_id": "SYN-F006",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 5
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-03",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "clear",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 6300,
+      "shown_value": 6300,
+      "note": "obligations ₹3,596.67/month = 57.1% of income; with the ×4/×2 shortcut 52.7%"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "सोमरा तिर्की",
+      "dob": "1987-12-15",
+      "address": "मकान नं. 82, वार्ड 6, ग्राम मुरहू, जिला खूंटी, झारखंड 835298",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Somra Tirkey",
+      "dob": "1987-12-15",
+      "id_number": "SYN-65895157"
+    },
+    "address_proof": {
+      "name": "Somra Tirkey",
+      "address": "H.No. 82, Ward 6, Vill- Murhu, Dist- Khunti, Jharkhand - 835298"
+    },
+    "passbook": {
+      "account_holder": "Somra Tirkey",
+      "monthly_inflows": [
+        6810,
+        7270,
+        6330,
+        6380
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 6300,
+      "members": [
+        {
+          "name": "सोमरा तिर्की",
+          "relation": "स्वयं",
+          "age": 38,
+          "occupation": "चाय की दुकान",
+          "monthly_income": 6300
+        },
+        {
+          "name": "फूलमनी तिर्की",
+          "relation": "जीवनसाथी",
+          "age": 41,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "एतवा तिर्की",
+          "relation": "माता-पिता",
+          "age": 67,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "बुधु तिर्की",
+          "relation": "संतान",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "830",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

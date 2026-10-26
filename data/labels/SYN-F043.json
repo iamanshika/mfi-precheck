@@ -1,0 +1,114 @@
+{
+  "file_id": "SYN-F043",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 42
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-03",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Pramila Sahoo",
+      "shown_value": "Pramila S.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Pramila Sahoo",
+      "dob": "1978-04-08",
+      "address": "H.No. 132, Ward 10, Village Rajkanika, District Kendrapara, Odisha 754272",
+      "loan_amount": 25000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pramila Sahoo",
+      "dob": "1978-04-08",
+      "id_number": "SYN-70180401"
+    },
+    "address_proof": {
+      "name": "Pramila Sahoo",
+      "address": "H.No. 132, Ward 10, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+    },
+    "passbook": {
+      "account_holder": "Pramila S.",
+      "monthly_inflows": [
+        7850,
+        7480,
+        7030,
+        7630,
+        8960,
+        8010
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 8200,
+      "members": [
+        {
+          "name": "Pramila Sahoo",
+          "relation": "Self",
+          "age": 48,
+          "occupation": "beauty parlour",
+          "monthly_income": 1900
+        },
+        {
+          "name": "Pradeep Kumar Sahoo",
+          "relation": "Child",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sukanta Sahoo",
+          "relation": "Child",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bikash Sahoo",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sabitri Sahoo",
+          "relation": "Child",
+          "age": 21,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 6300
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "610",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

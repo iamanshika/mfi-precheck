@@ -1,0 +1,98 @@
+{
+  "file_id": "SYN-F039",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 38
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-05",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "identity",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "identity not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sukanta Kumar Sahoo",
+      "dob": "1987-04-22",
+      "address": "H.No. 153, Ward 3, Village Kodala, District Ganjam, Odisha 761109",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "address_proof": {
+      "name": "Sukanta Kumar Sahoo",
+      "address": "H.No. 153, Ward 3, Vill- Kodala, Dist- Ganjam, Odisha - 761109"
+    },
+    "passbook": {
+      "account_holder": "Sukanta Kumar Sahoo",
+      "monthly_inflows": [
+        20400,
+        20830,
+        18270
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 22800,
+      "members": [
+        {
+          "name": "Sukanta Kumar Sahoo",
+          "relation": "Self",
+          "age": 39,
+          "occupation": "tea stall",
+          "monthly_income": 22800
+        },
+        {
+          "name": "Sasmita Sahoo",
+          "relation": "Spouse",
+          "age": 45,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Kuni Sahoo",
+          "relation": "Child",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pradeep Kumar Sahoo",
+          "relation": "Child",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "3760",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P2": true
+  }
+}

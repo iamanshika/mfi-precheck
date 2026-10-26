@@ -1,0 +1,13 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic Bank Personal Loan",
+      "lender_type": "retail",
+      "outstanding": "148000",
+      "instalment": "4740",
+      "frequency": "monthly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-10-22"
+}

@@ -1,0 +1,112 @@
+{
+  "file_id": "SYN-F050",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 49
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-07",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rahima Bibi",
+      "dob": "2001-07-30",
+      "address": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rahima Bibi",
+      "dob": "2001-07-30",
+      "id_number": "SYN-34724399"
+    },
+    "address_proof": {
+      "name": "Rahima Bibi",
+      "address": "H.No. 58, Ward 7, Vill- Tehatta, Dist- Nadia, West Bengal - 741229"
+    },
+    "passbook": {
+      "account_holder": "Rahima Bibi",
+      "monthly_inflows": [
+        6650,
+        6230,
+        6810,
+        7810,
+        7080,
+        6600
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7800,
+      "members": [
+        {
+          "name": "Rahima Bibi",
+          "relation": "Self",
+          "age": 25,
+          "occupation": "tea stall",
+          "monthly_income": 2100
+        },
+        {
+          "name": "Jalal Mollah",
+          "relation": "Spouse",
+          "age": 23,
+          "occupation": "daily wage labour",
+          "monthly_income": 1800
+        },
+        {
+          "name": "Rafiq Mollah",
+          "relation": "Parent-in-law",
+          "age": 45,
+          "occupation": "agricultural labour",
+          "monthly_income": 3900
+        },
+        {
+          "name": "Nasrin Mollah",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Karim Mollah",
+          "relation": "Sibling",
+          "age": 26,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sabina Mollah",
+          "relation": "Child",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "3700",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

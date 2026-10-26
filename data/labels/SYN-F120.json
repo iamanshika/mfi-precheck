@@ -1,0 +1,101 @@
+{
+  "file_id": "SYN-F120",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 119
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-18",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "normalisation_only",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 11400,
+      "shown_value": 11400,
+      "note": "obligations ₹5,813.33/month = 51.0% of income; with the ×4/×2 shortcut 49.6%"
+    },
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 27, Ward 9, Vill- Chandpur, Dist- Bahraich, Uttar Pradesh - 271122",
+      "shown_value": "H.No. 27, Ward 9, Vill- Dhanaura, Dist- Bahraich, Uttar Pradesh - 271169",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Mohammad Rafiq Qureshi",
+      "dob": "2002-03-29",
+      "address": "H.No. 27, Ward 9, Village Chandpur, District Bahraich, Uttar Pradesh 271122",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Mohammad Rafiq Qureshi",
+      "dob": "2002-03-29",
+      "id_number": "SYN-21371045"
+    },
+    "address_proof": {
+      "name": "Mohammad Rafiq Qureshi",
+      "address": "H.No. 27, Ward 9, Vill- Dhanaura, Dist- Bahraich, Uttar Pradesh - 271169"
+    },
+    "passbook": {
+      "account_holder": "Mohammad Rafiq Qureshi",
+      "monthly_inflows": [
+        11660,
+        12880,
+        12870,
+        13530
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11400,
+      "members": [
+        {
+          "name": "Mohammad Rafiq Qureshi",
+          "relation": "Self",
+          "age": 24,
+          "occupation": "small farming",
+          "monthly_income": 900
+        },
+        {
+          "name": "Nazma Qureshi",
+          "relation": "Spouse",
+          "age": 26,
+          "occupation": "agricultural labour",
+          "monthly_income": 10500
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "490",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "file_id": "SYN-F090",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 89
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-30",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Gopal Lodhi",
+      "shown_value": "Gopal L.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "गोपाल लोधी",
+      "dob": "1975-02-01",
+      "address": "मकान नं. 20, वार्ड 2, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Gopal Lodhi",
+      "dob": "1975-02-01",
+      "id_number": "SYN-34003513"
+    },
+    "address_proof": {
+      "name": "Gopal L.",
+      "address": "H.No. 20, Ward 2, Vill- Hatta, Dist- Damoh, Madhya Pradesh - 470197"
+    },
+    "passbook": {
+      "account_holder": "Gopal Lodhi",
+      "monthly_inflows": [
+        12210,
+        12800,
+        11670
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 14500,
+      "members": [
+        {
+          "name": "गोपाल लोधी",
+          "relation": "स्वयं",
+          "age": 51,
+          "occupation": "चाय की दुकान",
+          "monthly_income": 14500
+        },
+        {
+          "name": "मुकेश लोधी",
+          "relation": "माता-पिता",
+          "age": 79,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "राधा लोधी",
+          "relation": "भाई-बहन",
+          "age": 47,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "संतोष लोधी",
+          "relation": "संतान",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "लक्ष्मी लोधी",
+          "relation": "संतान",
+          "age": 27,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सावित्री लोधी",
+          "relation": "संतान",
+          "age": 24,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "860",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "file_id": "SYN-F030",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 29
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-28",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 219000,
+      "shown_value": 219000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,19,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "संतोष देवी",
+      "dob": "2001-06-18",
+      "address": "मकान नं. 139, वार्ड 13, ग्राम गोपालपुरा, जिला भीलवाड़ा, राजस्थान 311249",
+      "loan_amount": 110000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Santosh Devi",
+      "dob": "2001-06-18",
+      "id_number": "SYN-45036361"
+    },
+    "address_proof": {
+      "name": "Santosh Devi",
+      "address": "H.No. 139, Ward 13, Vill- Gopalpura, Dist- Bhilwara, Rajasthan - 311249"
+    },
+    "passbook": {
+      "account_holder": "Santosh Devi",
+      "monthly_inflows": [
+        23480,
+        21300,
+        20980,
+        21640,
+        20880
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 20800,
+      "members": [
+        {
+          "name": "संतोष देवी",
+          "relation": "स्वयं",
+          "age": 25,
+          "occupation": "बकरी पालन",
+          "monthly_income": 20800
+        },
+        {
+          "name": "हेमराज रेगर",
+          "relation": "जीवनसाथी",
+          "age": 22,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "कमला रेगर",
+          "relation": "सास-ससुर",
+          "age": 49,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "कैलाश रेगर",
+          "relation": "सास-ससुर",
+          "age": 41,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "110000",
+    "instalment": "1330",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

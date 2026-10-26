@@ -1,0 +1,120 @@
+{
+  "file_id": "SYN-F002",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 1
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-21",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 155, Ward 9, Vill- Alathur, Dist- Palakkad, Kerala - 678059",
+      "shown_value": "H.No. 155, Ward 9, Vill- Pala, Dist- Kottayam, Kerala - 686117",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Biju Kuttan",
+      "dob": "1981-03-18",
+      "address": "H.No. 155, Ward 9, Village Alathur, District Palakkad, Kerala 678059",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Biju Kuttan",
+      "dob": "1981-03-18",
+      "id_number": "SYN-56612570"
+    },
+    "address_proof": {
+      "name": "Biju Kuttan",
+      "address": "H.No. 155, Ward 9, Vill- Pala, Dist- Kottayam, Kerala - 686117"
+    },
+    "passbook": {
+      "account_holder": "Biju Kuttan",
+      "monthly_inflows": [
+        17740,
+        16540,
+        16920,
+        15360
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 16900,
+      "members": [
+        {
+          "name": "Biju Kuttan",
+          "relation": "Self",
+          "age": 45,
+          "occupation": "agricultural labour",
+          "monthly_income": 16900
+        },
+        {
+          "name": "Shiny Kuttan",
+          "relation": "Spouse",
+          "age": 44,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bindu Kuttan",
+          "relation": "Parent",
+          "age": 71,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rajan Kuttan",
+          "relation": "Parent-in-law",
+          "age": 66,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sindhu Kuttan",
+          "relation": "Parent-in-law",
+          "age": 64,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mary Kuttan",
+          "relation": "Child",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "720",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

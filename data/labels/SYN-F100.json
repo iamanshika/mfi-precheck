@@ -1,0 +1,93 @@
+{
+  "file_id": "SYN-F100",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 99
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-10-14",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 31200,
+      "shown_value": 31200,
+      "note": "annual ₹3,74,400 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "सावित्री अहिरवार",
+      "dob": "1987-10-23",
+      "address": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Savitri Ahirwar",
+      "dob": "1987-10-23",
+      "id_number": "SYN-63160569"
+    },
+    "address_proof": {
+      "name": "Savitri Ahirwar",
+      "address": "H.No. 235, Ward 5, Vill- Hatta, Dist- Damoh, Madhya Pradesh - 470197"
+    },
+    "passbook": {
+      "account_holder": "Savitri Ahirwar",
+      "monthly_inflows": [
+        34450,
+        35090,
+        36370,
+        34300,
+        32100
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 31200,
+      "members": [
+        {
+          "name": "सावित्री अहिरवार",
+          "relation": "स्वयं",
+          "age": 38,
+          "occupation": "ऑटो रिक्शा चालक",
+          "monthly_income": 13600
+        },
+        {
+          "name": "मुकेश अहिरवार",
+          "relation": "जीवनसाथी",
+          "age": 43,
+          "occupation": "खेतिहर मज़दूरी",
+          "monthly_income": 17600
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "1060",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

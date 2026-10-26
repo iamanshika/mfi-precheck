@@ -1,0 +1,91 @@
+{
+  "file_id": "SYN-F093",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 92
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-22",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Subrata Das",
+      "dob": "1999-09-17",
+      "address": "H.No. 65, Ward 13, Village Tehatta, District Nadia, West Bengal 741229",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Subrata Das",
+      "dob": "1999-09-17",
+      "id_number": "SYN-15906343"
+    },
+    "address_proof": {
+      "name": "Subrata Das",
+      "address": "H.No. 65, Ward 13, Vill- Tehatta, Dist- Nadia, West Bengal - 741229"
+    },
+    "passbook": {
+      "account_holder": "Subrata Das",
+      "monthly_inflows": [
+        11980,
+        13030,
+        12750,
+        11320,
+        12960,
+        14120
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11700,
+      "members": [
+        {
+          "name": "Subrata Das",
+          "relation": "Self",
+          "age": 27,
+          "occupation": "agricultural labour",
+          "monthly_income": 4500
+        },
+        {
+          "name": "Shampa Das",
+          "relation": "Spouse",
+          "age": 29,
+          "occupation": "kirana shop",
+          "monthly_income": 4100
+        },
+        {
+          "name": "Tapan Das",
+          "relation": "Parent",
+          "age": 56,
+          "occupation": "dairy farming",
+          "monthly_income": 3100
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "970",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

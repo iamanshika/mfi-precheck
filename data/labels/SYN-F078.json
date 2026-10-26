@@ -1,0 +1,116 @@
+{
+  "file_id": "SYN-F078",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 77
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D3",
+      "variant": "dob_mismatch",
+      "doc": "application_form",
+      "field": "dob",
+      "true_value": "1981-06-21",
+      "shown_value": "1981-07-22",
+      "note": "form DOB differs from identity document (days)"
+    },
+    {
+      "code": "D5",
+      "variant": "normalisation_only",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 8300,
+      "shown_value": 8300,
+      "note": "obligations ₹4,203.33/month = 50.6% of income; with the ×4/×2 shortcut 46.7%"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "एतवा कुजूर",
+      "dob": "1981-07-22",
+      "address": "मकान नं. 233, वार्ड 6, ग्राम तिरला, जिला खूंटी, झारखंड 835121",
+      "loan_amount": 30000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Etwa Kujur",
+      "dob": "1981-06-21",
+      "id_number": "SYN-75167944"
+    },
+    "address_proof": {
+      "name": "Etwa Kujur",
+      "address": "H.No. 233, Ward 6, Vill- Tirla, Dist- Khunti, Jharkhand - 835121"
+    },
+    "passbook": {
+      "account_holder": "Etwa Kujur",
+      "monthly_inflows": [
+        8990,
+        8970,
+        7880,
+        8220,
+        8120
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 8300,
+      "members": [
+        {
+          "name": "एतवा कुजूर",
+          "relation": "स्वयं",
+          "age": 45,
+          "occupation": "छोटी खेती",
+          "monthly_income": 4600
+        },
+        {
+          "name": "सुकमती कुजूर",
+          "relation": "जीवनसाथी",
+          "age": 52,
+          "occupation": "बकरी पालन",
+          "monthly_income": 2500
+        },
+        {
+          "name": "सोमारी कुजूर",
+          "relation": "संतान",
+          "age": 11,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "फूलमनी कुजूर",
+          "relation": "भाई-बहन",
+          "age": 40,
+          "occupation": "खेतिहर मज़दूरी",
+          "monthly_income": 1200
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "30000",
+    "instalment": "360",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

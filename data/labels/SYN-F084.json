@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F084",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 83
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-16",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Ramesh Mahto",
+      "shown_value": "Umesh Mahto",
+      "note": "a different person's name"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रमेश महतो",
+      "dob": "1992-06-27",
+      "address": "मकान नं. 171, वार्ड 6, ग्राम रामपुर, जिला गया, बिहार 823089",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Ramesh Mahto",
+      "dob": "1992-06-27",
+      "id_number": "SYN-31482529"
+    },
+    "address_proof": {
+      "name": "Umesh Mahto",
+      "address": "H.No. 171, Ward 6, Vill- Rampur, Dist- Gaya, Bihar - 823089"
+    },
+    "passbook": {
+      "account_holder": "Ramesh Mahto",
+      "monthly_inflows": [
+        9020,
+        7610,
+        7990,
+        7690,
+        7700
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9100,
+      "members": [
+        {
+          "name": "रमेश महतो",
+          "relation": "स्वयं",
+          "age": 34,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 4600
+        },
+        {
+          "name": "रिंकू महतो",
+          "relation": "जीवनसाथी",
+          "age": 41,
+          "occupation": "बकरी पालन",
+          "monthly_income": 4500
+        },
+        {
+          "name": "पूजा महतो",
+          "relation": "सास-ससुर",
+          "age": 65,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "किरण महतो",
+          "relation": "भाई-बहन",
+          "age": 40,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "पप्पू महतो",
+          "relation": "संतान",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मनोज महतो",
+          "relation": "संतान",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "650",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

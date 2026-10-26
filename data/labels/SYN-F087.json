@@ -1,0 +1,100 @@
+{
+  "file_id": "SYN-F087",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 86
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-02",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Bhanwari Saini",
+      "shown_value": "Santosh Saini",
+      "note": "a different person's name"
+    },
+    {
+      "code": "D3",
+      "variant": "age_out_of_policy",
+      "doc": "identity",
+      "field": "dob",
+      "true_value": "1961-10-06",
+      "shown_value": "1961-10-06",
+      "note": "age 64 on the application date"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "भंवरी सैनी",
+      "dob": "1961-10-06",
+      "address": "मकान नं. 94, वार्ड 4, ग्राम गोपालपुरा, जिला भीलवाड़ा, राजस्थान 311249",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Bhanwari Saini",
+      "dob": "1961-10-06",
+      "id_number": "SYN-74679004"
+    },
+    "address_proof": {
+      "name": "Bhanwari Saini",
+      "address": "H.No. 94, Ward 4, Vill- Gopalpura, Dist- Bhilwara, Rajasthan - 311249"
+    },
+    "passbook": {
+      "account_holder": "Santosh Saini",
+      "monthly_inflows": [
+        11530,
+        11520,
+        12830
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11500,
+      "members": [
+        {
+          "name": "भंवरी सैनी",
+          "relation": "स्वयं",
+          "age": 64,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 6500
+        },
+        {
+          "name": "मोहन सैनी",
+          "relation": "जीवनसाथी",
+          "age": 59,
+          "occupation": "छोटी खेती",
+          "monthly_income": 5000
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "1230",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": false,
+    "P2": true
+  }
+}

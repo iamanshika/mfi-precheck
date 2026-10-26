@@ -1,0 +1,104 @@
+{
+  "file_id": "SYN-F060",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 59
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-10-12",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "ज्योति लोधी",
+      "dob": "1996-05-16",
+      "address": "मकान नं. 108, वार्ड 11, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Jyoti Lodhi",
+      "dob": "1996-05-16",
+      "id_number": "SYN-61149464"
+    },
+    "address_proof": {
+      "name": "Jyoti Lodhi",
+      "address": "H.No. 108, Ward 11, Vill- Hatta, Dist- Damoh, Madhya Pradesh - 470197"
+    },
+    "passbook": {
+      "account_holder": "Jyoti Lodhi",
+      "monthly_inflows": [
+        7480,
+        5920,
+        6650,
+        6070,
+        6640
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 6400,
+      "members": [
+        {
+          "name": "ज्योति लोधी",
+          "relation": "स्वयं",
+          "age": 30,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 3100
+        },
+        {
+          "name": "लक्ष्मी लोधी",
+          "relation": "माता-पिता",
+          "age": 54,
+          "occupation": "दुग्ध पालन",
+          "monthly_income": 3300
+        },
+        {
+          "name": "मुकेश लोधी",
+          "relation": "माता-पिता",
+          "age": 51,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "राधा लोधी",
+          "relation": "संतान",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "गोपाल लोधी",
+          "relation": "संतान",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "3170",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

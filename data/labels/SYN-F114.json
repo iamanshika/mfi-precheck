@@ -1,0 +1,114 @@
+{
+  "file_id": "SYN-F114",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 113
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-19",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Pradeep Kumar Behera",
+      "shown_value": "Pradeep Kumar B.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Pradeep Kumar Behera",
+      "dob": "1982-07-12",
+      "address": "H.No. 200, Ward 6, Village Polasara, District Ganjam, Odisha 761036",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pradeep Kumar Behera",
+      "dob": "1982-07-12",
+      "id_number": "SYN-26332410"
+    },
+    "address_proof": {
+      "name": "Pradeep Kumar B.",
+      "address": "H.No. 200, Ward 6, Vill- Polasara, Dist- Ganjam, Odisha - 761036"
+    },
+    "passbook": {
+      "account_holder": "Pradeep Kumar Behera",
+      "monthly_inflows": [
+        4670,
+        4550,
+        5090,
+        4850,
+        4430,
+        4460
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 5000,
+      "members": [
+        {
+          "name": "Pradeep Kumar Behera",
+          "relation": "Self",
+          "age": 44,
+          "occupation": "vegetable vending",
+          "monthly_income": 1800
+        },
+        {
+          "name": "Pramila Behera",
+          "relation": "Spouse",
+          "age": 43,
+          "occupation": "small farming",
+          "monthly_income": 3200
+        },
+        {
+          "name": "Sasmita Behera",
+          "relation": "Child",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bikash Behera",
+          "relation": "Child",
+          "age": 13,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sukanta Behera",
+          "relation": "Child",
+          "age": 24,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "860",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

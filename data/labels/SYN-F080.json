@@ -1,0 +1,105 @@
+{
+  "file_id": "SYN-F080",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 79
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-16",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "कैलाश मीणा",
+      "dob": "1984-08-30",
+      "address": "मकान नं. 229, वार्ड 3, ग्राम सांवतसर, जिला टोंक, राजस्थान 304012",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kailash Meena",
+      "dob": "1984-08-30",
+      "id_number": "SYN-42337668"
+    },
+    "address_proof": {
+      "name": "Kailash Meena",
+      "address": "H.No. 229, Ward 3, Vill- Sanwatsar, Dist- Tonk, Rajasthan - 304012"
+    },
+    "passbook": {
+      "account_holder": "Kailash Meena",
+      "monthly_inflows": [
+        10030,
+        11370,
+        9010,
+        9170,
+        8530,
+        9580
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9700,
+      "members": [
+        {
+          "name": "कैलाश मीणा",
+          "relation": "स्वयं",
+          "age": 42,
+          "occupation": "ऑटो रिक्शा चालक",
+          "monthly_income": 5500
+        },
+        {
+          "name": "मंजू मीणा",
+          "relation": "जीवनसाथी",
+          "age": 46,
+          "occupation": "दुग्ध पालन",
+          "monthly_income": 4200
+        },
+        {
+          "name": "संतोष मीणा",
+          "relation": "माता-पिता",
+          "age": 73,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "भंवरी मीणा",
+          "relation": "संतान",
+          "age": 11,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "हेमराज मीणा",
+          "relation": "संतान",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "3170",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

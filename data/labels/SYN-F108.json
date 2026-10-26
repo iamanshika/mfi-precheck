@@ -1,0 +1,77 @@
+{
+  "file_id": "SYN-F108",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 107
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-10-07",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 225000,
+      "shown_value": 225000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,25,000"
+    },
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "income assessment not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "मुकेश कुशवाहा",
+      "dob": "1982-11-08",
+      "address": "मकान नं. 198, वार्ड 8, ग्राम बंडा, जिला सागर, मध्य प्रदेश 470243",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Mukesh Kushwaha",
+      "dob": "1982-11-08",
+      "id_number": "SYN-30524118"
+    },
+    "address_proof": {
+      "name": "Mukesh Kushwaha",
+      "address": "H.No. 198, Ward 8, Vill- Banda, Dist- Sagar, Madhya Pradesh - 470243"
+    },
+    "passbook": {
+      "account_holder": "Mukesh Kushwaha",
+      "monthly_inflows": [
+        15730,
+        17550,
+        17030
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "1310",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R3": true,
+    "R4": false,
+    "P1": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "file_id": "SYN-F092",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 91
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-12",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "normalisation_only",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 16000,
+      "shown_value": 16000,
+      "note": "obligations ₹8,566.67/month = 53.5% of income; with the ×4/×2 shortcut 49.9%"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Bhavna Parmar",
+      "dob": "1997-01-24",
+      "address": "H.No. 137, Ward 13, Village Kalol, District Panchmahal, Gujarat 389043",
+      "loan_amount": 80000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Bhavna Parmar",
+      "dob": "1997-01-24",
+      "id_number": "SYN-95348982"
+    },
+    "address_proof": {
+      "name": "Bhavna Parmar",
+      "address": "H.No. 137, Ward 13, Vill- Kalol, Dist- Panchmahal, Gujarat - 389043"
+    },
+    "passbook": {
+      "account_holder": "Bhavna Parmar",
+      "monthly_inflows": [
+        15740,
+        15660,
+        14730,
+        17260,
+        15580
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 16000,
+      "members": [
+        {
+          "name": "Bhavna Parmar",
+          "relation": "Self",
+          "age": 29,
+          "occupation": "tailoring",
+          "monthly_income": 4600
+        },
+        {
+          "name": "Jignesh Parmar",
+          "relation": "Spouse",
+          "age": 30,
+          "occupation": "tailoring",
+          "monthly_income": 11400
+        },
+        {
+          "name": "Hetal Parmar",
+          "relation": "Child",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "80000",
+    "instalment": "1730",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

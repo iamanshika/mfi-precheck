@@ -1,0 +1,117 @@
+{
+  "file_id": "SYN-F081",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 80
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-19",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D3",
+      "variant": "age_out_of_policy",
+      "doc": "identity",
+      "field": "dob",
+      "true_value": "1965-02-28",
+      "shown_value": "1965-02-28",
+      "note": "age 61 on the application date"
+    },
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 229000,
+      "shown_value": 229000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,29,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Junmoni Saikia",
+      "dob": "1965-02-28",
+      "address": "H.No. 137, Ward 10, Village Dhing, District Nagaon, Assam 782036",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Junmoni Saikia",
+      "dob": "1965-02-28",
+      "id_number": "SYN-75099545"
+    },
+    "address_proof": {
+      "name": "Junmoni Saikia",
+      "address": "H.No. 137, Ward 10, Vill- Dhing, Dist- Nagaon, Assam - 782036"
+    },
+    "passbook": {
+      "account_holder": "Junmoni Saikia",
+      "monthly_inflows": [
+        19980,
+        19350,
+        18870,
+        19730,
+        19460,
+        20010
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 22200,
+      "members": [
+        {
+          "name": "Junmoni Saikia",
+          "relation": "Self",
+          "age": 61,
+          "occupation": "goat rearing",
+          "monthly_income": 4700
+        },
+        {
+          "name": "Bhaben Saikia",
+          "relation": "Spouse",
+          "age": 62,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 17500
+        },
+        {
+          "name": "Rekha Saikia",
+          "relation": "Child",
+          "age": 40,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pranita Saikia",
+          "relation": "Child",
+          "age": 34,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "920",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": false,
+    "P2": true
+  }
+}

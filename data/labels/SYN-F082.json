@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F082",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 81
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-07",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 30000,
+      "shown_value": 31000,
+      "note": "digit '0' overwritten as '1' (30,000 → 31,000)"
+    },
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 155, Ward 1, Vill- Kursi, Dist- Barabanki, Uttar Pradesh - 225185",
+      "shown_value": "H.No. 155, Ward 1, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रेखा निषाद",
+      "dob": "1987-02-15",
+      "address": "मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+      "loan_amount": 31000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rekha Nishad",
+      "dob": "1987-02-15",
+      "id_number": "SYN-23746505"
+    },
+    "address_proof": {
+      "name": "Rekha Nishad",
+      "address": "H.No. 155, Ward 1, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273"
+    },
+    "passbook": {
+      "account_holder": "Rekha Nishad",
+      "monthly_inflows": [
+        13680,
+        15450,
+        14670
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 17800,
+      "members": [
+        {
+          "name": "रेखा निषाद",
+          "relation": "स्वयं",
+          "age": 39,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 6300
+        },
+        {
+          "name": "अशोक कुमार निषाद",
+          "relation": "जीवनसाथी",
+          "age": 34,
+          "occupation": "किराना दुकान",
+          "monthly_income": 11500
+        },
+        {
+          "name": "दिनेश निषाद",
+          "relation": "भाई-बहन",
+          "age": 42,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "ममता निषाद",
+          "relation": "संतान",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सुरेश निषाद",
+          "relation": "संतान",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "30000",
+    "instalment": "910",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

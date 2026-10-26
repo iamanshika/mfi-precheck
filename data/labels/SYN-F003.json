@@ -1,0 +1,119 @@
+{
+  "file_id": "SYN-F003",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 2
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-05",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Kailash Gurjar",
+      "shown_value": "Kailash G.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Kailash Gurjar",
+      "shown_value": "Kailash G.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "कैलाश गुर्जर",
+      "dob": "1970-04-27",
+      "address": "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kailash G.",
+      "dob": "1970-04-27",
+      "id_number": "SYN-23249807"
+    },
+    "address_proof": {
+      "name": "Kailash Gurjar",
+      "address": "H.No. 36, Ward 2, Vill- Dhani Kalan, Dist- Tonk, Rajasthan - 304026"
+    },
+    "passbook": {
+      "account_holder": "Kailash G.",
+      "monthly_inflows": [
+        7290,
+        7370,
+        7380
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 8900,
+      "members": [
+        {
+          "name": "कैलाश गुर्जर",
+          "relation": "स्वयं",
+          "age": 56,
+          "occupation": "सब्ज़ी बिक्री",
+          "monthly_income": 8900
+        },
+        {
+          "name": "संतोष गुर्जर",
+          "relation": "जीवनसाथी",
+          "age": 59,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहन गुर्जर",
+          "relation": "सास-ससुर",
+          "age": 85,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "भंवरी गुर्जर",
+          "relation": "सास-ससुर",
+          "age": 85,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "हेमराज गुर्जर",
+          "relation": "संतान",
+          "age": 15,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "910",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

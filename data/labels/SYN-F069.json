@@ -1,0 +1,93 @@
+{
+  "file_id": "SYN-F069",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 68
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-07",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 32300,
+      "shown_value": 32300,
+      "note": "annual ₹3,87,600 > ₹3,00,000"
+    },
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "identity",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "identity not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sindhu Kuttan",
+      "dob": "1991-01-28",
+      "address": "H.No. 122, Ward 9, Village Chittur, District Palakkad, Kerala 678069",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "address_proof": {
+      "name": "Sindhu Kuttan",
+      "address": "H.No. 122, Ward 9, Vill- Chittur, Dist- Palakkad, Kerala - 678069"
+    },
+    "passbook": {
+      "account_holder": "Sindhu Kuttan",
+      "monthly_inflows": [
+        32800,
+        29920,
+        29940
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 32300,
+      "members": [
+        {
+          "name": "Sindhu Kuttan",
+          "relation": "Self",
+          "age": 35,
+          "occupation": "goat rearing",
+          "monthly_income": 18900
+        },
+        {
+          "name": "Biju Kuttan",
+          "relation": "Spouse",
+          "age": 37,
+          "occupation": "construction work",
+          "monthly_income": 13400
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "490",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P2": true
+  }
+}

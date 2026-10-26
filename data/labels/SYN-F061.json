@@ -1,0 +1,122 @@
+{
+  "file_id": "SYN-F061",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 60
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-06",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        10580,
+        13040,
+        12180
+      ],
+      "shown_value": [
+        10580,
+        13040,
+        12180
+      ],
+      "note": "passbook inflows ≈ 53% of declared income"
+    },
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant thumb impression box left empty"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Bandi Venkatesh",
+      "dob": "2004-04-26",
+      "address": "H.No. 112, Ward 14, Village Mangalagiri, District Guntur, Andhra Pradesh 522070",
+      "loan_amount": 100000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Bandi Venkatesh",
+      "dob": "2004-04-26",
+      "id_number": "SYN-68127747"
+    },
+    "address_proof": {
+      "name": "Bandi Venkatesh",
+      "address": "H.No. 112, Ward 14, Vill- Mangalagiri, Dist- Guntur, Andhra Pradesh - 522070"
+    },
+    "passbook": {
+      "account_holder": "Bandi Venkatesh",
+      "monthly_inflows": [
+        10580,
+        13040,
+        12180
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 22400,
+      "members": [
+        {
+          "name": "Bandi Venkatesh",
+          "relation": "Self",
+          "age": 22,
+          "occupation": "kirana shop",
+          "monthly_income": 10500
+        },
+        {
+          "name": "Bandi Kavitha",
+          "relation": "Spouse",
+          "age": 22,
+          "occupation": "daily wage labour",
+          "monthly_income": 11900
+        },
+        {
+          "name": "Bandi Lakshmi",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bandi Ramu",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "100000",
+    "instalment": "1190",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

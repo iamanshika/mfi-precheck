@@ -1,0 +1,10 @@
+{
+  "file_id": "SYN-F067",
+  "application_date": "2026-10-17",
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "20000",
+    "instalment": "240",
+    "frequency": "weekly"
+  }
+}

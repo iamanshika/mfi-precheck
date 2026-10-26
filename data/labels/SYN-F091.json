@@ -1,0 +1,78 @@
+{
+  "file_id": "SYN-F091",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 90
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-18",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "income assessment not in the file"
+    },
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 201, Ward 11, Vill- Polasara, Dist- Ganjam, Odisha - 761036",
+      "shown_value": "H.No. 201, Ward 11, Vill- Aska, Dist- Ganjam, Odisha - 761209",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Kuni Sahoo",
+      "dob": "1970-04-29",
+      "address": "H.No. 201, Ward 11, Village Polasara, District Ganjam, Odisha 761036",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kuni Sahoo",
+      "dob": "1970-04-29",
+      "id_number": "SYN-91122690"
+    },
+    "address_proof": {
+      "name": "Kuni Sahoo",
+      "address": "H.No. 201, Ward 11, Vill- Aska, Dist- Ganjam, Odisha - 761209"
+    },
+    "passbook": {
+      "account_holder": "Kuni Sahoo",
+      "monthly_inflows": [
+        24870,
+        18770,
+        19420,
+        20250
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "770",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R3": true,
+    "R4": true,
+    "P1": true
+  }
+}

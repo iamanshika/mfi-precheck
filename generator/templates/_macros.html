@@ -1,0 +1,36 @@
+{# Handwritten value with a little per-field jitter. #}
+{% macro hw(text, cls="") -%}
+<span class="hw {{ cls }}" style="{{ jitter() }}">{{ text }}</span>
+{%- endmacro %}
+
+{# An amount, with the D10 overwritten digit when this field was tampered. #}
+{% macro amount(field_key, text) -%}
+{%- set t = tamper if tamper and tamper.key == field_key else none -%}
+<span class="hw" style="{{ jitter() }}">
+{%- if t -%}
+{%- for ch in text -%}
+{%- if loop.index0 == t.digit_index -%}
+<span class="tp"><span class="tp-o">{{ t.original_digit }}</span><span class="tp-n">{{ t.new_digit }}</span></span>
+{%- else -%}{{ ch }}{%- endif -%}
+{%- endfor -%}
+{%- else -%}{{ text }}{%- endif -%}
+</span>
+{%- endmacro %}
+
+{# Signature, thumb impression, or an empty box (D9). #}
+{% macro signature_box(mode, sign_text, caption, cls="") -%}
+<div class="sigbox">
+  {%- if mode == "sign" -%}
+  <span class="sig {{ cls }}" style="{{ sign_style() }}">{{ sign_text }}</span>
+  {%- elif mode == "thumb" -%}
+  <svg class="thumb" viewBox="0 0 60 80" width="58" height="76" style="{{ jitter(8) }}">
+    <g fill="none" stroke="#3b2a7a" stroke-opacity="0.72" stroke-width="1.6">
+      {%- for r in range(1, 12) %}
+      <ellipse cx="30" cy="42" rx="{{ 2.5 * r }}" ry="{{ 3.4 * r }}" stroke-dasharray="{{ 3 + r % 4 }} {{ 1 + r % 3 }}"/>
+      {%- endfor %}
+    </g>
+  </svg>
+  {%- endif -%}
+  <div class="sigcap">{{ caption }}</div>
+</div>
+{%- endmacro %}

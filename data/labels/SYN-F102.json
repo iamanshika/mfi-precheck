@@ -1,0 +1,119 @@
+{
+  "file_id": "SYN-F102",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 101
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-09",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Farzana Begum",
+      "shown_value": "Farzana B.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Farzana Begum",
+      "shown_value": "Farzana B.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "फरज़ाना बेगम",
+      "dob": "2001-09-21",
+      "address": "मकान नं. 36, वार्ड 8, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Farzana Begum",
+      "dob": "2001-09-21",
+      "id_number": "SYN-76610408"
+    },
+    "address_proof": {
+      "name": "Farzana B.",
+      "address": "H.No. 36, Ward 8, Vill- Kursi, Dist- Barabanki, Uttar Pradesh - 225185"
+    },
+    "passbook": {
+      "account_holder": "Farzana B.",
+      "monthly_inflows": [
+        15010,
+        14900,
+        14080
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 16600,
+      "members": [
+        {
+          "name": "फरज़ाना बेगम",
+          "relation": "स्वयं",
+          "age": 24,
+          "occupation": "सिलाई",
+          "monthly_income": 6700
+        },
+        {
+          "name": "शबाना ख़ातून",
+          "relation": "संतान",
+          "age": 1,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहम्मद आरिफ़ क़ुरैशी",
+          "relation": "संतान",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहम्मद सलीम सिद्दीक़ी",
+          "relation": "भाई-बहन",
+          "age": 25,
+          "occupation": "किराना दुकान",
+          "monthly_income": 9900
+        },
+        {
+          "name": "मोहम्मद इमरान",
+          "relation": "संतान",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "490",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

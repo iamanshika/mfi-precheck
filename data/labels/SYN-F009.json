@@ -1,0 +1,123 @@
+{
+  "file_id": "SYN-F009",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 8
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-17",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        5620,
+        5570,
+        5980,
+        5420
+      ],
+      "shown_value": [
+        5620,
+        5570,
+        5980,
+        5420
+      ],
+      "note": "passbook inflows ≈ 54% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Manjit Kaur",
+      "dob": "1998-09-01",
+      "address": "H.No. 140, Ward 1, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+      "loan_amount": 30000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Manjit Kaur",
+      "dob": "1998-09-01",
+      "id_number": "SYN-85267641"
+    },
+    "address_proof": {
+      "name": "Manjit Kaur",
+      "address": "H.No. 140, Ward 1, Vill- Talwandi Sabo, Dist- Bathinda, Punjab - 151288"
+    },
+    "passbook": {
+      "account_holder": "Manjit Kaur",
+      "monthly_inflows": [
+        5620,
+        5570,
+        5980,
+        5420
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 10400,
+      "members": [
+        {
+          "name": "Manjit Kaur",
+          "relation": "Self",
+          "age": 28,
+          "occupation": "agricultural labour",
+          "monthly_income": 6600
+        },
+        {
+          "name": "Harjit Singh",
+          "relation": "Spouse",
+          "age": 31,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 2700
+        },
+        {
+          "name": "Kuldeep Singh",
+          "relation": "Parent",
+          "age": 55,
+          "occupation": "tailoring",
+          "monthly_income": 1100
+        },
+        {
+          "name": "Jaswinder Kaur",
+          "relation": "Parent-in-law",
+          "age": 58,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Gurpreet Singh",
+          "relation": "Parent-in-law",
+          "age": 54,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "30000",
+    "instalment": "2860",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

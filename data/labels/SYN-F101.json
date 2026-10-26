@@ -1,0 +1,98 @@
+{
+  "file_id": "SYN-F101",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 100
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-07",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "M. Karthik",
+      "dob": "1972-12-15",
+      "address": "H.No. 181, Ward 14, Village Kalasapakkam, District Tiruvannamalai, Tamil Nadu 606085",
+      "loan_amount": 45000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "M. Karthik",
+      "dob": "1972-12-15",
+      "id_number": "SYN-74463589"
+    },
+    "address_proof": {
+      "name": "M. Karthik",
+      "address": "H.No. 181, Ward 14, Vill- Kalasapakkam, Dist- Tiruvannamalai, Tamil Nadu - 606085"
+    },
+    "passbook": {
+      "account_holder": "M. Karthik",
+      "monthly_inflows": [
+        7820,
+        10670,
+        8950,
+        8680,
+        7480,
+        8520
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9000,
+      "members": [
+        {
+          "name": "M. Karthik",
+          "relation": "Self",
+          "age": 53,
+          "occupation": "small farming",
+          "monthly_income": 4000
+        },
+        {
+          "name": "M. Kavitha",
+          "relation": "Spouse",
+          "age": 53,
+          "occupation": "daily wage labour",
+          "monthly_income": 2100
+        },
+        {
+          "name": "M. Ganesan",
+          "relation": "Parent",
+          "age": 83,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "M. Murugan",
+          "relation": "Sibling",
+          "age": 52,
+          "occupation": "dairy farming",
+          "monthly_income": 2900
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "45000",
+    "instalment": "1090",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

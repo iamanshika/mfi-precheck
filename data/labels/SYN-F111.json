@@ -1,0 +1,108 @@
+{
+  "file_id": "SYN-F111",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 110
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-15",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "clear",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 13100,
+      "shown_value": 13100,
+      "note": "obligations ₹9,995/month = 76.3% of income; with the ×4/×2 shortcut 71.7%"
+    },
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 4,
+      "shown_value": 4,
+      "note": "4 microfinance lenders including this one; added Synthetic MFI J"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "गोपाल पटेल",
+      "dob": "1971-06-20",
+      "address": "मकान नं. 231, वार्ड 14, ग्राम राहतगढ़, जिला सागर, मध्य प्रदेश 470170",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Gopal Patel",
+      "dob": "1971-06-20",
+      "id_number": "SYN-54184838"
+    },
+    "address_proof": {
+      "name": "Gopal Patel",
+      "address": "H.No. 231, Ward 14, Vill- Rahatgarh, Dist- Sagar, Madhya Pradesh - 470170"
+    },
+    "passbook": {
+      "account_holder": "Gopal Patel",
+      "monthly_inflows": [
+        13800,
+        14100,
+        13150,
+        14780
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 13100,
+      "members": [
+        {
+          "name": "गोपाल पटेल",
+          "relation": "स्वयं",
+          "age": 55,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 3800
+        },
+        {
+          "name": "राधा पटेल",
+          "relation": "जीवनसाथी",
+          "age": 53,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 500
+        },
+        {
+          "name": "मुकेश पटेल",
+          "relation": "भाई-बहन",
+          "age": 62,
+          "occupation": "सिलाई",
+          "monthly_income": 8800
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "490",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": false,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

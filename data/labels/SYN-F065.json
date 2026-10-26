@@ -1,0 +1,113 @@
+{
+  "file_id": "SYN-F065",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 64
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-17",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 205000,
+      "shown_value": 205000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,05,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Shiny Joseph",
+      "dob": "1978-01-13",
+      "address": "H.No. 101, Ward 13, Village Chittur, District Palakkad, Kerala 678069",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Shiny Joseph",
+      "dob": "1978-01-13",
+      "id_number": "SYN-57461605"
+    },
+    "address_proof": {
+      "name": "Shiny Joseph",
+      "address": "H.No. 101, Ward 13, Vill- Chittur, Dist- Palakkad, Kerala - 678069"
+    },
+    "passbook": {
+      "account_holder": "Shiny Joseph",
+      "monthly_inflows": [
+        23880,
+        23760,
+        20580,
+        23970
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 21300,
+      "members": [
+        {
+          "name": "Shiny Joseph",
+          "relation": "Self",
+          "age": 48,
+          "occupation": "daily wage labour",
+          "monthly_income": 20500
+        },
+        {
+          "name": "Thomas Joseph",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sindhu Joseph",
+          "relation": "Child",
+          "age": 6,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bindu Joseph",
+          "relation": "Child",
+          "age": 10,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Biju Joseph",
+          "relation": "Child",
+          "age": 27,
+          "occupation": "construction work",
+          "monthly_income": 800
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "920",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

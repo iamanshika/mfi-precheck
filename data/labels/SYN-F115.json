@@ -1,0 +1,131 @@
+{
+  "file_id": "SYN-F115",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 114
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-01",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        9900,
+        10830,
+        9610,
+        10300,
+        9730,
+        10660
+      ],
+      "shown_value": [
+        9900,
+        10830,
+        9610,
+        10300,
+        9730,
+        10660
+      ],
+      "note": "passbook inflows ≈ 60% of declared income"
+    },
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 35000,
+      "shown_value": 38000,
+      "note": "digit '5' overwritten as '8' (35,000 → 38,000)"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sabina Bibi",
+      "dob": "1988-07-20",
+      "address": "H.No. 43, Ward 7, Village Chakdaha, District Nadia, West Bengal 741063",
+      "loan_amount": 38000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sabina Bibi",
+      "dob": "1988-07-20",
+      "id_number": "SYN-59963203"
+    },
+    "address_proof": {
+      "name": "Sabina Bibi",
+      "address": "H.No. 43, Ward 7, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063"
+    },
+    "passbook": {
+      "account_holder": "Sabina Bibi",
+      "monthly_inflows": [
+        9900,
+        10830,
+        9610,
+        10300,
+        9730,
+        10660
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 17000,
+      "members": [
+        {
+          "name": "Sabina Bibi",
+          "relation": "Self",
+          "age": 38,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 17000
+        },
+        {
+          "name": "Karim Mondal",
+          "relation": "Spouse",
+          "age": 36,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rahima Bibi",
+          "relation": "Parent",
+          "age": 60,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Mohammad Rafiq Mollah",
+          "relation": "Parent",
+          "age": 62,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "1090",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

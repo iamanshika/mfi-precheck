@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F094",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 93
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-30",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D5",
+      "variant": "clear",
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 10200,
+      "shown_value": 10200,
+      "note": "obligations ₹7,166.67/month = 70.3% of income; with the ×4/×2 shortcut 67.4%"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Dipankar Saikia",
+      "dob": "1988-01-02",
+      "address": "H.No. 116, Ward 13, Village Sarthebari, District Barpeta, Assam 781114",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Dipankar Saikia",
+      "dob": "1988-01-02",
+      "id_number": "SYN-25989788"
+    },
+    "address_proof": {
+      "name": "Dipankar Saikia",
+      "address": "H.No. 116, Ward 13, Vill- Sarthebari, Dist- Barpeta, Assam - 781114"
+    },
+    "passbook": {
+      "account_holder": "Dipankar Saikia",
+      "monthly_inflows": [
+        11150,
+        9960,
+        10640,
+        11220,
+        10220
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 10200,
+      "members": [
+        {
+          "name": "Dipankar Saikia",
+          "relation": "Self",
+          "age": 38,
+          "occupation": "tea stall",
+          "monthly_income": 900
+        },
+        {
+          "name": "Pranita Saikia",
+          "relation": "Spouse",
+          "age": 33,
+          "occupation": "goat rearing",
+          "monthly_income": 3500
+        },
+        {
+          "name": "Hemanta Saikia",
+          "relation": "Child",
+          "age": 18,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 5800
+        },
+        {
+          "name": "Anjali Saikia",
+          "relation": "Sibling",
+          "age": 41,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Junmoni Saikia",
+          "relation": "Child",
+          "age": 11,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bhaben Saikia",
+          "relation": "Child",
+          "age": 15,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "890",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": false,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "file_id": "SYN-F089",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 88
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-30",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Manoj Yadav",
+      "shown_value": "Manoj Y.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Manoj Yadav",
+      "dob": "1989-02-02",
+      "address": "H.No. 39, Ward 3, Village Rampur, District Nalanda, Bihar 803112",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Manoj Y.",
+      "dob": "1989-02-02",
+      "id_number": "SYN-84614984"
+    },
+    "address_proof": {
+      "name": "Manoj Yadav",
+      "address": "H.No. 39, Ward 3, Vill- Rampur, Dist- Nalanda, Bihar - 803112"
+    },
+    "passbook": {
+      "account_holder": "Manoj Yadav",
+      "monthly_inflows": [
+        15070,
+        18110,
+        16870,
+        15810,
+        16020
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 19600,
+      "members": [
+        {
+          "name": "Manoj Yadav",
+          "relation": "Self",
+          "age": 37,
+          "occupation": "tailoring",
+          "monthly_income": 19600
+        },
+        {
+          "name": "Pooja Yadav",
+          "relation": "Spouse",
+          "age": 31,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rinku Yadav",
+          "relation": "Parent",
+          "age": 68,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sanjay Yadav",
+          "relation": "Parent",
+          "age": 64,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pappu Yadav",
+          "relation": "Parent-in-law",
+          "age": 61,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Ramesh Yadav",
+          "relation": "Child",
+          "age": 14,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "2630",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

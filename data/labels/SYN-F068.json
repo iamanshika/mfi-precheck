@@ -1,0 +1,93 @@
+{
+  "file_id": "SYN-F068",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 67
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-22",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 211000,
+      "shown_value": 211000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,11,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Mangal Kamble",
+      "dob": "1972-06-18",
+      "address": "H.No. 231, Ward 1, Village Kandhar, District Nanded, Maharashtra 431298",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Mangal Kamble",
+      "dob": "1972-06-18",
+      "id_number": "SYN-91031727"
+    },
+    "address_proof": {
+      "name": "Mangal Kamble",
+      "address": "H.No. 231, Ward 1, Vill- Kandhar, Dist- Nanded, Maharashtra - 431298"
+    },
+    "passbook": {
+      "account_holder": "Mangal Kamble",
+      "monthly_inflows": [
+        25550,
+        25360,
+        23960,
+        24960,
+        24580
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 24000,
+      "members": [
+        {
+          "name": "Mangal Kamble",
+          "relation": "Self",
+          "age": 54,
+          "occupation": "tailoring",
+          "monthly_income": 16200
+        },
+        {
+          "name": "Santosh Kamble",
+          "relation": "Spouse",
+          "age": 49,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 7800
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "600",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

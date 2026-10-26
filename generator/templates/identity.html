@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import hw with context %}
+{% block style %}
+  .page { background: #f4f3ef; display: flex; align-items: center; justify-content: center; }
+  .card { width: 560px; height: 352px; border-radius: 16px; background: #fbfbf7; border: 1.5px solid #8a8a80;
+          position: relative; overflow: hidden; box-shadow: 0 1px 0 #ccc; }
+  .band { height: 58px; background: #2f6f73; color: #fff; padding: 8px 18px; }
+  .band .t { font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+  .band .s { font-size: 10.5px; opacity: 0.9; letter-spacing: 0.6px; }
+  .body { display: flex; padding: 18px 20px; gap: 22px; }
+  .pic { width: 118px; height: 146px; border: 1px solid #999; background: #e3e3df; flex: none; }
+  .fields { flex: 1; font-size: 13px; }
+  .f { margin-bottom: 12px; }
+  .f .k { font-size: 10.5px; color: #555; text-transform: uppercase; letter-spacing: 0.8px; }
+  .f .v { font-size: 17px; font-weight: 600; color: #111; }
+  .idno { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+          font-size: 22px; font-weight: 700; letter-spacing: 3px; color: #1a1a1a; }
+  .stripe { position: absolute; bottom: 0; left: 0; right: 0; height: 8px; background: #2f6f73; }
+  .issued { position: absolute; top: 70px; right: 18px; font-size: 10px; color: #555; }
+{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="band">
+    <div class="t">SYNTHETIC IDENTITY CARD</div>
+    <div class="s">SPECIMEN FOR SOFTWARE TESTING · NOT ISSUED BY ANY AUTHORITY</div>
+  </div>
+  <div class="issued">Issued: {{ issued }}</div>
+  <div class="body">
+    <svg class="pic" viewBox="0 0 118 146">
+      <rect width="118" height="146" fill="#e3e3df"/>
+      <circle cx="59" cy="56" r="26" fill="#a9a9a2"/>
+      <path d="M14 146 C 18 100, 100 100, 104 146 Z" fill="#a9a9a2"/>
+    </svg>
+    <div class="fields">
+      <div class="f"><div class="k">Name</div><div class="v">{{ name }}</div></div>
+      <div class="f"><div class="k">Date of birth</div><div class="v">{{ dob }}</div></div>
+      <div class="f"><div class="k">Address</div><div class="v" style="font-size:12px;font-weight:500;line-height:1.35">{{ address }}</div></div>
+    </div>
+  </div>
+  <div class="idno">{{ id_number }}</div>
+  <div class="stripe"></div>
+</div>
+{% endblock %}

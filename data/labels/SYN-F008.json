@@ -1,0 +1,115 @@
+{
+  "file_id": "SYN-F008",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 7
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        3980,
+        4080,
+        4310,
+        3830,
+        4420,
+        4130
+      ],
+      "shown_value": [
+        3980,
+        4080,
+        4310,
+        3830,
+        4420,
+        4130
+      ],
+      "note": "passbook inflows ≈ 52% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sabina Bibi",
+      "dob": "1972-05-19",
+      "address": "H.No. 18, Ward 2, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 25000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sabina Bibi",
+      "dob": "1972-05-19",
+      "id_number": "SYN-86268147"
+    },
+    "address_proof": {
+      "name": "Sabina Bibi",
+      "address": "H.No. 18, Ward 2, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+    },
+    "passbook": {
+      "account_holder": "Sabina Bibi",
+      "monthly_inflows": [
+        3980,
+        4080,
+        4310,
+        3830,
+        4420,
+        4130
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7900,
+      "members": [
+        {
+          "name": "Sabina Bibi",
+          "relation": "Self",
+          "age": 54,
+          "occupation": "agricultural labour",
+          "monthly_income": 7900
+        },
+        {
+          "name": "Nasrin Bibi",
+          "relation": "Spouse",
+          "age": 56,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rahima Mondal",
+          "relation": "Sibling",
+          "age": 57,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "300",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

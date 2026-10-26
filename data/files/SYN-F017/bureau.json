@@ -1,0 +1,29 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic MFI B",
+      "lender_type": "microfinance",
+      "outstanding": "3510",
+      "instalment": "390",
+      "frequency": "weekly",
+      "secured": false
+    },
+    {
+      "lender": "Synthetic MFI J",
+      "lender_type": "microfinance",
+      "outstanding": "4740",
+      "instalment": "1000",
+      "frequency": "fortnightly",
+      "secured": false
+    },
+    {
+      "lender": "Synthetic MFI A",
+      "lender_type": "microfinance",
+      "outstanding": "4160",
+      "instalment": "390",
+      "frequency": "weekly",
+      "secured": false
+    }
+  ],
+  "pulled_on": "2026-09-16"
+}

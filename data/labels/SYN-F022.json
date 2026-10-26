@@ -1,0 +1,95 @@
+{
+  "file_id": "SYN-F022",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 21
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-06",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "R. Kavitha",
+      "dob": "1978-03-29",
+      "address": "H.No. 179, Ward 4, Village Kalasapakkam, District Tiruvannamalai, Tamil Nadu 606085",
+      "loan_amount": 65000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "R. Kavitha",
+      "dob": "1978-03-29",
+      "id_number": "SYN-41738045"
+    },
+    "address_proof": {
+      "name": "R. Kavitha",
+      "address": "H.No. 179, Ward 4, Vill- Kalasapakkam, Dist- Tiruvannamalai, Tamil Nadu - 606085"
+    },
+    "passbook": {
+      "account_holder": "R. Kavitha",
+      "monthly_inflows": [
+        8680,
+        8100,
+        7590
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 7300,
+      "members": [
+        {
+          "name": "R. Kavitha",
+          "relation": "Self",
+          "age": 48,
+          "occupation": "kirana shop",
+          "monthly_income": 5500
+        },
+        {
+          "name": "R. Murugan",
+          "relation": "Spouse",
+          "age": 53,
+          "occupation": "vegetable vending",
+          "monthly_income": 500
+        },
+        {
+          "name": "R. Pandiammal",
+          "relation": "Child",
+          "age": 19,
+          "occupation": "agricultural labour",
+          "monthly_income": 1300
+        },
+        {
+          "name": "R. Selvam",
+          "relation": "Child",
+          "age": 26,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "65000",
+    "instalment": "3480",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

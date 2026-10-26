@@ -1,0 +1,99 @@
+{
+  "file_id": "SYN-F072",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 71
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-09-02",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 115, Ward 12, Vill- Lalgola, Dist- Murshidabad, West Bengal - 742032",
+      "shown_value": "H.No. 115, Ward 12, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sabina Mollah",
+      "dob": "1989-03-11",
+      "address": "H.No. 115, Ward 12, Village Lalgola, District Murshidabad, West Bengal 742032",
+      "loan_amount": 25000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sabina Mollah",
+      "dob": "1989-03-11",
+      "id_number": "SYN-91389826"
+    },
+    "address_proof": {
+      "name": "Sabina Mollah",
+      "address": "H.No. 115, Ward 12, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063"
+    },
+    "passbook": {
+      "account_holder": "Sabina Mollah",
+      "monthly_inflows": [
+        9430,
+        9080,
+        10050,
+        9940
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 11600,
+      "members": [
+        {
+          "name": "Sabina Mollah",
+          "relation": "Self",
+          "age": 37,
+          "occupation": "small farming",
+          "monthly_income": 7500
+        },
+        {
+          "name": "Karim Mollah",
+          "relation": "Spouse",
+          "age": 35,
+          "occupation": "kirana shop",
+          "monthly_income": 4100
+        },
+        {
+          "name": "Mohammad Jalal Mollah",
+          "relation": "Parent",
+          "age": 57,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "25000",
+    "instalment": "300",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

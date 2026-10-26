@@ -1,0 +1,98 @@
+{
+  "file_id": "SYN-F019",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 18
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-07",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Harjit Singh",
+      "dob": "1981-07-12",
+      "address": "H.No. 175, Ward 3, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Harjit Singh",
+      "dob": "1981-07-12",
+      "id_number": "SYN-60681763"
+    },
+    "address_proof": {
+      "name": "Harjit Singh",
+      "address": "H.No. 175, Ward 3, Vill- Talwandi Sabo, Dist- Bathinda, Punjab - 151288"
+    },
+    "passbook": {
+      "account_holder": "Harjit Singh",
+      "monthly_inflows": [
+        10850,
+        10150,
+        9250,
+        10520,
+        9260,
+        10500
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9800,
+      "members": [
+        {
+          "name": "Harjit Singh",
+          "relation": "Self",
+          "age": 45,
+          "occupation": "tea stall",
+          "monthly_income": 9800
+        },
+        {
+          "name": "Jaswinder Kaur",
+          "relation": "Spouse",
+          "age": 44,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Gurpreet Kaur",
+          "relation": "Child",
+          "age": 25,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Paramjit Kaur",
+          "relation": "Child",
+          "age": 20,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "1350",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

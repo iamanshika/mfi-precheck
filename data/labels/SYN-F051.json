@@ -1,0 +1,117 @@
+{
+  "file_id": "SYN-F051",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 50
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-20",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 218000,
+      "shown_value": 218000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,18,000"
+    },
+    {
+      "code": "D3",
+      "variant": "age_out_of_policy",
+      "doc": "identity",
+      "field": "dob",
+      "true_value": "1965-09-16",
+      "shown_value": "1965-09-16",
+      "note": "age 61 on the application date"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "राधा बाई",
+      "dob": "1965-09-16",
+      "address": "मकान नं. 108, वार्ड 4, ग्राम राहतगढ़, जिला सागर, मध्य प्रदेश 470170",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Radha Bai",
+      "dob": "1965-09-16",
+      "id_number": "SYN-45332264"
+    },
+    "address_proof": {
+      "name": "Radha Bai",
+      "address": "H.No. 108, Ward 4, Vill- Rahatgarh, Dist- Sagar, Madhya Pradesh - 470170"
+    },
+    "passbook": {
+      "account_holder": "Radha Bai",
+      "monthly_inflows": [
+        21530,
+        22090,
+        22740,
+        22250,
+        20860,
+        20470
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 20000,
+      "members": [
+        {
+          "name": "राधा बाई",
+          "relation": "स्वयं",
+          "age": 61,
+          "occupation": "ऑटो रिक्शा चालक",
+          "monthly_income": 20000
+        },
+        {
+          "name": "मुकेश लोधी",
+          "relation": "जीवनसाथी",
+          "age": 64,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "ज्योति लोधी",
+          "relation": "भाई-बहन",
+          "age": 66,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "संतोष लोधी",
+          "relation": "संतान",
+          "age": 40,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "610",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": false,
+    "P2": true
+  }
+}

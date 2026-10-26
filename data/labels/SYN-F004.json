@@ -1,0 +1,113 @@
+{
+  "file_id": "SYN-F004",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 3
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-16",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant signature box left empty"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rekha Bora",
+      "dob": "1978-03-21",
+      "address": "H.No. 31, Ward 8, Village Dhing, District Nagaon, Assam 782036",
+      "loan_amount": 55000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Rekha Bora",
+      "dob": "1978-03-21",
+      "id_number": "SYN-89455738"
+    },
+    "address_proof": {
+      "name": "Rekha Bora",
+      "address": "H.No. 31, Ward 8, Vill- Dhing, Dist- Nagaon, Assam - 782036"
+    },
+    "passbook": {
+      "account_holder": "Rekha Bora",
+      "monthly_inflows": [
+        10440,
+        10170,
+        9630,
+        10090
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9300,
+      "members": [
+        {
+          "name": "Rekha Bora",
+          "relation": "Self",
+          "age": 48,
+          "occupation": "dairy farming",
+          "monthly_income": 9300
+        },
+        {
+          "name": "Hemanta Bora",
+          "relation": "Spouse",
+          "age": 44,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bhaben Bora",
+          "relation": "Sibling",
+          "age": 47,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Pranita Bora",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Dipankar Bora",
+          "relation": "Child",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "2930",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

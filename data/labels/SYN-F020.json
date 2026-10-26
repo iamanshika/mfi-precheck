@@ -1,0 +1,99 @@
+{
+  "file_id": "SYN-F020",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 19
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-15",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Nasrin Bibi",
+      "shown_value": "Sabina Bibi",
+      "note": "a different person's name"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Nasrin Bibi",
+      "dob": "2003-09-14",
+      "address": "H.No. 35, Ward 9, Village Jalangi, District Murshidabad, West Bengal 742248",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Nasrin Bibi",
+      "dob": "2003-09-14",
+      "id_number": "SYN-39539755"
+    },
+    "address_proof": {
+      "name": "Nasrin Bibi",
+      "address": "H.No. 35, Ward 9, Vill- Jalangi, Dist- Murshidabad, West Bengal - 742248"
+    },
+    "passbook": {
+      "account_holder": "Sabina Bibi",
+      "monthly_inflows": [
+        13220,
+        13760,
+        12800,
+        13600
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 13200,
+      "members": [
+        {
+          "name": "Nasrin Bibi",
+          "relation": "Self",
+          "age": 23,
+          "occupation": "tailoring",
+          "monthly_income": 6600
+        },
+        {
+          "name": "Rafiq Mondal",
+          "relation": "Spouse",
+          "age": 25,
+          "occupation": "tea stall",
+          "monthly_income": 6600
+        },
+        {
+          "name": "Rahima Mondal",
+          "relation": "Child",
+          "age": 3,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "2930",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

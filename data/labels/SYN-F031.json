@@ -1,0 +1,90 @@
+{
+  "file_id": "SYN-F031",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 30
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-11",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D3",
+      "variant": "dob_mismatch",
+      "doc": "application_form",
+      "field": "dob",
+      "true_value": "2004-05-04",
+      "shown_value": "2002-05-04",
+      "note": "form DOB differs from identity document (year)"
+    },
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "passbook",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "passbook not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Asha Patil",
+      "dob": "2002-05-04",
+      "address": "H.No. 1, Ward 11, Village Akkalkot, District Solapur, Maharashtra 413192",
+      "loan_amount": 60000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Asha Patil",
+      "dob": "2004-05-04",
+      "id_number": "SYN-33424381"
+    },
+    "address_proof": {
+      "name": "Asha Patil",
+      "address": "H.No. 1, Ward 11, Vill- Akkalkot, Dist- Solapur, Maharashtra - 413192"
+    },
+    "income_assessment": {
+      "household_monthly_income": 7900,
+      "members": [
+        {
+          "name": "Asha Patil",
+          "relation": "Self",
+          "age": 22,
+          "occupation": "tailoring",
+          "monthly_income": 5500
+        },
+        {
+          "name": "Santosh Patil",
+          "relation": "Spouse",
+          "age": 19,
+          "occupation": "kirana shop",
+          "monthly_income": 2400
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "60000",
+    "instalment": "1460",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true
+  }
+}

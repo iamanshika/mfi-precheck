@@ -1,0 +1,79 @@
+{
+  "file_id": "SYN-F015",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 14
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-12",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "income assessment not in the file"
+    },
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 4,
+      "shown_value": 4,
+      "note": "4 microfinance lenders including this one; added none"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "सुनीता कुमारी",
+      "dob": "1976-12-14",
+      "address": "मकान नं. 145, वार्ड 8, ग्राम रामपुर, जिला गया, बिहार 823089",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sunita Kumari",
+      "dob": "1976-12-14",
+      "id_number": "SYN-59570656"
+    },
+    "address_proof": {
+      "name": "Sunita Kumari",
+      "address": "H.No. 145, Ward 8, Vill- Rampur, Dist- Gaya, Bihar - 823089"
+    },
+    "passbook": {
+      "account_holder": "Sunita Kumari",
+      "monthly_inflows": [
+        14060,
+        12830,
+        13320,
+        15430,
+        13000
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "970",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R3": false,
+    "R4": true,
+    "P1": true
+  }
+}

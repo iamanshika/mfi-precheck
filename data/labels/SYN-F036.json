@@ -1,0 +1,93 @@
+{
+  "file_id": "SYN-F036",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 35
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-14",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "passbook",
+      "field": "account_holder",
+      "true_value": "Sukanta Kumar Pradhan",
+      "shown_value": "Sukanta Kumar P.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sukanta Kumar Pradhan",
+      "dob": "1976-07-27",
+      "address": "H.No. 124, Ward 12, Village Rajkanika, District Kendrapara, Odisha 754272",
+      "loan_amount": 95000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sukanta Kumar Pradhan",
+      "dob": "1976-07-27",
+      "id_number": "SYN-36156501"
+    },
+    "address_proof": {
+      "name": "Sukanta Kumar Pradhan",
+      "address": "H.No. 124, Ward 12, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+    },
+    "passbook": {
+      "account_holder": "Sukanta Kumar P.",
+      "monthly_inflows": [
+        9850,
+        9880,
+        9430,
+        8820,
+        10690,
+        9640
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 10300,
+      "members": [
+        {
+          "name": "Sukanta Kumar Pradhan",
+          "relation": "Self",
+          "age": 50,
+          "occupation": "daily wage labour",
+          "monthly_income": 7900
+        },
+        {
+          "name": "Sasmita Pradhan",
+          "relation": "Spouse",
+          "age": 47,
+          "occupation": "tailoring",
+          "monthly_income": 2400
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "95000",
+    "instalment": "2310",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

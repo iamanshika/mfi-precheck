@@ -1,0 +1,113 @@
+{
+  "file_id": "SYN-F062",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 61
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-09-16",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 95, Ward 2, Vill- Kursi, Dist- Barabanki, Uttar Pradesh - 225185",
+      "shown_value": "H.No. 95, Ward 2, Vill- Dhanaura, Dist- Bahraich, Uttar Pradesh - 271169",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "सीता गुप्ता",
+      "dob": "1971-03-15",
+      "address": "मकान नं. 95, वार्ड 2, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+      "loan_amount": 100000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sita Gupta",
+      "dob": "1971-03-15",
+      "id_number": "SYN-74156865"
+    },
+    "address_proof": {
+      "name": "Sita Gupta",
+      "address": "H.No. 95, Ward 2, Vill- Dhanaura, Dist- Bahraich, Uttar Pradesh - 271169"
+    },
+    "passbook": {
+      "account_holder": "Sita Gupta",
+      "monthly_inflows": [
+        17120,
+        19390,
+        17440,
+        20310
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 20000,
+      "members": [
+        {
+          "name": "सीता गुप्ता",
+          "relation": "स्वयं",
+          "age": 55,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 20000
+        },
+        {
+          "name": "अशोक कुमार गुप्ता",
+          "relation": "जीवनसाथी",
+          "age": 54,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "रेखा गुप्ता",
+          "relation": "संतान",
+          "age": 29,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सीमा गुप्ता",
+          "relation": "संतान",
+          "age": 12,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "दिनेश गुप्ता",
+          "relation": "संतान",
+          "age": 17,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "100000",
+    "instalment": "3040",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "loans": [
+    {
+      "lender": "Synthetic Gold Loan Co",
+      "lender_type": "retail",
+      "outstanding": "57000",
+      "instalment": "680",
+      "frequency": "monthly",
+      "secured": true
+    }
+  ],
+  "pulled_on": "2026-09-01"
+}

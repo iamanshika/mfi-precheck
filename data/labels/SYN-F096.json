@@ -1,0 +1,121 @@
+{
+  "file_id": "SYN-F096",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 95
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-12",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D9",
+      "variant": null,
+      "doc": "application_form",
+      "field": "signature_present",
+      "true_value": false,
+      "shown_value": false,
+      "note": "applicant thumb impression box left empty"
+    },
+    {
+      "code": "D7",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].outstanding",
+      "true_value": 215000,
+      "shown_value": 215000,
+      "note": "microfinance + unsecured debt incl. this loan = ₹2,15,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Kuni Pradhan",
+      "dob": "2000-10-30",
+      "address": "H.No. 46, Ward 4, Village Aska, District Ganjam, Odisha 761209",
+      "loan_amount": 70000,
+      "signature_present": false
+    },
+    "identity": {
+      "name": "Kuni Pradhan",
+      "dob": "2000-10-30",
+      "id_number": "SYN-51814487"
+    },
+    "address_proof": {
+      "name": "Kuni Pradhan",
+      "address": "H.No. 46, Ward 4, Vill- Aska, Dist- Ganjam, Odisha - 761209"
+    },
+    "passbook": {
+      "account_holder": "Kuni Pradhan",
+      "monthly_inflows": [
+        21680,
+        20710,
+        19040
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 21400,
+      "members": [
+        {
+          "name": "Kuni Pradhan",
+          "relation": "Self",
+          "age": 25,
+          "occupation": "tailoring",
+          "monthly_income": 15500
+        },
+        {
+          "name": "Sukanta Pradhan",
+          "relation": "Spouse",
+          "age": 29,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 5900
+        },
+        {
+          "name": "Pradeep Pradhan",
+          "relation": "Parent",
+          "age": 45,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sasmita Pradhan",
+          "relation": "Child",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Bikash Kumar Pradhan",
+          "relation": "Sibling",
+          "age": 31,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "1710",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": false,
+    "P1": true,
+    "P2": true
+  }
+}

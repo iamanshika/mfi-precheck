@@ -1,0 +1,108 @@
+{
+  "file_id": "SYN-F007",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 6
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-09-26",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D8",
+      "variant": null,
+      "doc": "passbook",
+      "field": "monthly_inflows",
+      "true_value": [
+        19250,
+        20470,
+        21470,
+        17790,
+        17610,
+        19090
+      ],
+      "shown_value": [
+        19250,
+        20470,
+        21470,
+        17790,
+        17610,
+        19090
+      ],
+      "note": "passbook inflows ≈ 157% of declared income"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rahima Mollah",
+      "dob": "1969-07-27",
+      "address": "H.No. 76, Ward 1, Village Chakdaha, District Nadia, West Bengal 741063",
+      "loan_amount": 75000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rahima Mollah",
+      "dob": "1969-07-27",
+      "id_number": "SYN-83690670"
+    },
+    "address_proof": {
+      "name": "Rahima Mollah",
+      "address": "H.No. 76, Ward 1, Vill- Chakdaha, Dist- Nadia, West Bengal - 741063"
+    },
+    "passbook": {
+      "account_holder": "Rahima Mollah",
+      "monthly_inflows": [
+        19250,
+        20470,
+        21470,
+        17790,
+        17610,
+        19090
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 12300,
+      "members": [
+        {
+          "name": "Rahima Mollah",
+          "relation": "Self",
+          "age": 57,
+          "occupation": "tea stall",
+          "monthly_income": 12300
+        },
+        {
+          "name": "Jalal Mollah",
+          "relation": "Child",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "75000",
+    "instalment": "3940",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": false
+  }
+}

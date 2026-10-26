@@ -1,0 +1,91 @@
+{
+  "file_id": "SYN-F070",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 69
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-07",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D11",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "address",
+      "true_value": "H.No. 78, Ward 5, Vill- Aska, Dist- Ganjam, Odisha - 761209",
+      "shown_value": "H.No. 78, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272",
+      "note": "address proof is for a different village or district"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Pradeep Nayak",
+      "dob": "1973-08-26",
+      "address": "H.No. 78, Ward 5, Village Aska, District Ganjam, Odisha 761209",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Pradeep Nayak",
+      "dob": "1973-08-26",
+      "id_number": "SYN-19136167"
+    },
+    "address_proof": {
+      "name": "Pradeep Nayak",
+      "address": "H.No. 78, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+    },
+    "passbook": {
+      "account_holder": "Pradeep Nayak",
+      "monthly_inflows": [
+        8810,
+        9660,
+        9040
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9200,
+      "members": [
+        {
+          "name": "Pradeep Nayak",
+          "relation": "Self",
+          "age": 53,
+          "occupation": "small farming",
+          "monthly_income": 9200
+        },
+        {
+          "name": "Sabitri Nayak",
+          "relation": "Spouse",
+          "age": 50,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "600",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

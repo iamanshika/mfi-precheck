@@ -1,0 +1,100 @@
+{
+  "file_id": "SYN-F118",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 117
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-10-09",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D4",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": "household_monthly_income",
+      "true_value": 30900,
+      "shown_value": 30900,
+      "note": "annual ₹3,70,800 > ₹3,00,000"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रिंकू कुमारी",
+      "dob": "2004-04-24",
+      "address": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गया, बिहार 823089",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rinku Kumari",
+      "dob": "2004-04-24",
+      "id_number": "SYN-80058389"
+    },
+    "address_proof": {
+      "name": "Rinku Kumari",
+      "address": "H.No. 15, Ward 7, Vill- Rampur, Dist- Gaya, Bihar - 823089"
+    },
+    "passbook": {
+      "account_holder": "Rinku Kumari",
+      "monthly_inflows": [
+        30520,
+        30590,
+        26740,
+        33850,
+        32570
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 30900,
+      "members": [
+        {
+          "name": "रिंकू कुमारी",
+          "relation": "स्वयं",
+          "age": 22,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 18200
+        },
+        {
+          "name": "मनोज पासवान",
+          "relation": "जीवनसाथी",
+          "age": 26,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 12700
+        },
+        {
+          "name": "संगीता पासवान",
+          "relation": "संतान",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "1850",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": false,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

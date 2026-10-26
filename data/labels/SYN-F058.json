@@ -1,0 +1,89 @@
+{
+  "file_id": "SYN-F058",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 57
+  },
+  "difficulty": "easy",
+  "language": "hi",
+  "application_date": "2026-09-12",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रेखा गुप्ता",
+      "dob": "1988-10-03",
+      "address": "मकान नं. 182, वार्ड 14, ग्राम हरिपुर, जिला बाराबंकी, उत्तर प्रदेश 225273",
+      "loan_amount": 70000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rekha Gupta",
+      "dob": "1988-10-03",
+      "id_number": "SYN-22387194"
+    },
+    "address_proof": {
+      "name": "Rekha Gupta",
+      "address": "H.No. 182, Ward 14, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273"
+    },
+    "passbook": {
+      "account_holder": "Rekha Gupta",
+      "monthly_inflows": [
+        12460,
+        12170,
+        15650,
+        12200
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 12300,
+      "members": [
+        {
+          "name": "रेखा गुप्ता",
+          "relation": "स्वयं",
+          "age": 37,
+          "occupation": "बकरी पालन",
+          "monthly_income": 5900
+        },
+        {
+          "name": "दिनेश गुप्ता",
+          "relation": "माता-पिता",
+          "age": 67,
+          "occupation": "दुग्ध पालन",
+          "monthly_income": 2100
+        },
+        {
+          "name": "ममता गुप्ता",
+          "relation": "माता-पिता",
+          "age": 66,
+          "occupation": "दिहाड़ी मज़दूरी",
+          "monthly_income": 4300
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "70000",
+    "instalment": "860",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

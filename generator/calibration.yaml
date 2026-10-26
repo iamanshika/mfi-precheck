@@ -1,0 +1,170 @@
+# Distributions the synthetic borrower files are drawn from.
+#
+# Every number carries either a published source (with the date it was last
+# checked) or `basis: assumption` plus the reasoning. No assumption is
+# presented as a published figure. `python -m generator.profiles --report`
+# prints what the generator actually produces next to the `reference` values.
+
+seed: 42
+
+household_income:
+  # Monthly household income, lognormal. The published figure is an average
+  # (mean), so the lognormal is parameterised by its mean.
+  mean_monthly: 12698
+  reference:
+    mean_monthly: 12698
+  source: >-
+    NABARD All India Rural Financial Inclusion Survey (NAFIS) 2021-22:
+    average monthly household income Rs 12,698 (rural and semi-urban households,
+    Tier 3-6 centres under 50,000 population).
+  verified_on: 2026-10-26
+  sigma: 0.38
+  sigma_basis: assumption
+  sigma_note: >-
+    Spread chosen so ~95% of households fall under the R1 cap of Rs 25,000 a
+    month; NAFIS does not publish a dispersion.
+  floor_monthly: 5000
+  floor_basis: assumption
+
+ticket_size:
+  # Proposed loan amount, drawn from buckets then rounded to Rs 5,000.
+  buckets:            # [low, high, share]
+    - [20000, 30000, 0.12]
+    - [30000, 50000, 0.22]
+    - [50000, 80000, 0.47]
+    - [80000, 100000, 0.15]
+    - [100000, 120000, 0.04]
+  round_to: 5000
+  reference:
+    mean: 60200
+    share_50k_80k: 0.428
+    mean_sadhan: 56077
+  source_sadhan: >-
+    Sa-Dhan Quarterly Microfinance Report (QMR), April-June 2025 (Q1 FY26):
+    average ticket size Rs 56,077.
+    https://www.sa-dhan.net/wp-content/uploads/2025/09/QMR-April-June25.pdf
+  sadhan_verification: >-
+    Figure and link provided by the project owner on 2026-10-27. Not
+    independently verified: the PDF is a scanned image with no extractable
+    text. Re-check against the PDF before citing in the README.
+  source: >-
+    CRIF High Mark, Quarterly Microfinance Lending Insights Q3 FY26 (quarter to
+    Dec 2025), as reported by Outlook Money: average ticket size Rs 60,200;
+    Rs 50,000-80,000 is the largest segment at 42.8% of originations.
+  verified_on: 2026-10-26
+  share_basis_note: >-
+    Bucket shares lean slightly more to 50-80k than CRIF's 42.8% because
+    CLAUDE.md asks for "most" proposed loans in that band for this lender.
+
+loan_terms:
+  tenure_months: [12, 18, 24]
+  tenure_weights: [0.10, 0.25, 0.65]
+  apr_range: [0.22, 0.26]
+  basis: assumption
+  note: >-
+    Typical microfinance tenures and reducing-balance APR band; the APR only
+    shapes instalment sizes, it is not checked by any rule.
+  # The field officer sizes the proposed loan to repayment capacity (RBI
+  # requires the 50% check), stepping the ticket down until obligations fit.
+  # Without this, ~65% of unscreened draws breach R2, which is not what files
+  # that reach the checking desk look like.
+  officer_sizing_share: 0.9
+  officer_sizing_target: 0.50
+  officer_sizing_step: 5000
+  officer_sizing_floor: 40000
+  officer_sizing_basis: assumption
+
+lender_count:
+  # Distinct existing microfinance lenders, among applicants who already have
+  # at least one microfinance loan.
+  existing_mfi_lenders:   # count: share
+    1: 0.62
+    2: 0.20
+    3: 0.15
+    4: 0.03
+  share_with_any_mfi_loan: 0.65
+  second_loan_same_lender: 0.03
+  reference_note: >-
+    CRIF's "up to 2 lenders" share is of the portfolio, which may be by value;
+    the generated figure is by borrower count, so the two are close but not
+    strictly like for like. Shares are tuned to land near both CRIF figures.
+  reference:
+    share_up_to_2_lenders: 0.80
+    loans_per_borrower: 1.50
+  source: >-
+    CRIF High Mark, Quarterly Microfinance Lending Insights Q3 FY26: nearly 80%
+    of the portfolio is borrowers with up to 2 lenders; average 1.50 loans per
+    borrower (down from 1.70).
+  verified_on: 2026-10-26
+  any_loan_basis: assumption
+  any_loan_note: >-
+    Share of applicants with an existing microfinance loan; not published.
+    New-to-credit applicants have an empty or retail-only bureau report.
+
+retail_loans:
+  share_with_retail_loan: 0.25
+  share_secured: 0.40        # e.g. gold loans; R4 ignores secured retail
+  basis: assumption
+
+repayment_frequency:
+  # Weekly or fortnightly dominates microfinance; retail is monthly.
+  microfinance: {weekly: 0.40, fortnightly: 0.35, monthly: 0.25}
+  proposed:     {weekly: 0.35, fortnightly: 0.35, monthly: 0.30}
+  retail:       {monthly: 1.0}
+  basis: assumption
+  note: Directional statement in CLAUDE.md; no published split was found.
+
+borrower:
+  age_range: [21, 57]
+  basis: assumption
+  # This lender makes individual loans, not joint-liability group (JLG) loans,
+  # so the borrower mix is not the ~all-women JLG profile. The split only picks
+  # which given-name pool a name is drawn from; gender is never stored, printed
+  # on a form, or used by any rule or prompt.
+  name_pool_mix: {a: 0.55, b: 0.45}
+  name_pool_basis: >-
+    Product decision for this lender (individual loans): roughly 55% women,
+    45% men.
+
+household:
+  size_range: [2, 6]
+  earners_range: [1, 3]
+  basis: assumption
+  occupations:
+    - dairy farming
+    - tailoring
+    - kirana shop
+    - daily wage labour
+    - agricultural labour
+    - vegetable vending
+    - auto-rickshaw driving
+    - goat rearing
+    - tea stall
+    - beauty parlour
+    - construction work
+    - small farming
+
+passbook:
+  months_range: [3, 6]
+  # Mean monthly inflow ÷ declared income for clean files (P2 allows 30%).
+  inflow_ratio_range: [0.80, 1.12]
+  monthly_noise: 0.07
+  basis: assumption
+  note: >-
+    Passbooks often understate cash incomes; clean files still sit within the
+    illustrative P2 tolerance.
+
+forms:
+  # Hindi forms only for addresses in Hindi-speaking states.
+  hindi_share_in_hindi_belt: 0.90
+  signature_thumb_share: 0.30
+  basis: assumption
+
+dataset:
+  n_files: 120
+  clean_share: 0.40
+  d2v_share_of_clean: 0.35
+  two_defect_share_of_defective: 0.375
+  difficulty: {easy: 0.34, medium: 0.33, hard: 0.33}
+  d5_normalisation_only_share: 0.5
+  source: CLAUDE.md "Dataset" section

@@ -1,0 +1,109 @@
+{
+  "file_id": "SYN-F038",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 37
+  },
+  "difficulty": "hard",
+  "language": "en",
+  "application_date": "2026-10-05",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D3",
+      "variant": "dob_mismatch",
+      "doc": "application_form",
+      "field": "dob",
+      "true_value": "1991-11-21",
+      "shown_value": "1991-11-09",
+      "note": "form DOB differs from identity document (days)"
+    },
+    {
+      "code": "D2",
+      "variant": null,
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Rahima Mollah",
+      "shown_value": "Nasrin Mollah",
+      "note": "a different person's name"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Rahima Mollah",
+      "dob": "1991-11-09",
+      "address": "H.No. 173, Ward 4, Village Domkal, District Murshidabad, West Bengal 742251",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rahima Mollah",
+      "dob": "1991-11-21",
+      "id_number": "SYN-10068578"
+    },
+    "address_proof": {
+      "name": "Nasrin Mollah",
+      "address": "H.No. 173, Ward 4, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+    },
+    "passbook": {
+      "account_holder": "Rahima Mollah",
+      "monthly_inflows": [
+        23830,
+        24770,
+        20950,
+        24910,
+        24520
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 22400,
+      "members": [
+        {
+          "name": "Rahima Mollah",
+          "relation": "Self",
+          "age": 34,
+          "occupation": "goat rearing",
+          "monthly_income": 22400
+        },
+        {
+          "name": "Jalal Mollah",
+          "relation": "Spouse",
+          "age": 36,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sabina Mollah",
+          "relation": "Child",
+          "age": 4,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "610",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

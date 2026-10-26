@@ -1,0 +1,111 @@
+{
+  "file_id": "SYN-F083",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 82
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-09-28",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Dinesh Kumar Pal",
+      "shown_value": "Dinesh Kumar P.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "दिनेश कुमार पाल",
+      "dob": "1976-10-15",
+      "address": "मकान नं. 55, वार्ड 7, ग्राम कल्याणपुर, जिला बाराबंकी, उत्तर प्रदेश 225290",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Dinesh Kumar P.",
+      "dob": "1976-10-15",
+      "id_number": "SYN-62055582"
+    },
+    "address_proof": {
+      "name": "Dinesh Kumar Pal",
+      "address": "H.No. 55, Ward 7, Vill- Kalyanpur, Dist- Barabanki, Uttar Pradesh - 225290"
+    },
+    "passbook": {
+      "account_holder": "Dinesh Kumar Pal",
+      "monthly_inflows": [
+        16320,
+        20790,
+        17760
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 20800,
+      "members": [
+        {
+          "name": "दिनेश कुमार पाल",
+          "relation": "स्वयं",
+          "age": 49,
+          "occupation": "किराना दुकान",
+          "monthly_income": 12600
+        },
+        {
+          "name": "सुरेश पाल",
+          "relation": "माता-पिता",
+          "age": 77,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सीमा पाल",
+          "relation": "माता-पिता",
+          "age": 84,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "राकेश पाल",
+          "relation": "भाई-बहन",
+          "age": 53,
+          "occupation": "बकरी पालन",
+          "monthly_income": 8200
+        },
+        {
+          "name": "अशोक पाल",
+          "relation": "संतान",
+          "age": 16,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "830",
+    "frequency": "weekly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

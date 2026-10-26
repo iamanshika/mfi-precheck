@@ -1,0 +1,99 @@
+{
+  "file_id": "SYN-F099",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 98
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-21",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 4,
+      "shown_value": 4,
+      "note": "4 microfinance lenders including this one; added Synthetic MFI G, Synthetic MFI D"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Santosh Patil",
+      "dob": "1994-03-04",
+      "address": "H.No. 30, Ward 10, Village Loha, District Nanded, Maharashtra 431087",
+      "loan_amount": 50000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Santosh Patil",
+      "dob": "1994-03-04",
+      "id_number": "SYN-55194689"
+    },
+    "address_proof": {
+      "name": "Santosh Patil",
+      "address": "H.No. 30, Ward 10, Vill- Loha, Dist- Nanded, Maharashtra - 431087"
+    },
+    "passbook": {
+      "account_holder": "Santosh Patil",
+      "monthly_inflows": [
+        18720,
+        17350,
+        21270,
+        17230
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 20000,
+      "members": [
+        {
+          "name": "Santosh Patil",
+          "relation": "Self",
+          "age": 32,
+          "occupation": "tea stall",
+          "monthly_income": 1800
+        },
+        {
+          "name": "Asha Patil",
+          "relation": "Spouse",
+          "age": 30,
+          "occupation": "dairy farming",
+          "monthly_income": 8800
+        },
+        {
+          "name": "Rahul Patil",
+          "relation": "Parent-in-law",
+          "age": 55,
+          "occupation": "goat rearing",
+          "monthly_income": 9400
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "50000",
+    "instalment": "1240",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

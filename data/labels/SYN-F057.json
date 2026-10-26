@@ -1,0 +1,107 @@
+{
+  "file_id": "SYN-F057",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 56
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-10",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": true,
+  "traps": [
+    {
+      "code": "D2v",
+      "doc": "identity",
+      "field": "name",
+      "true_value": "Kuldeep Singh",
+      "shown_value": "Kuldeep S.",
+      "kind": "surname_initial"
+    },
+    {
+      "code": "D2v",
+      "doc": "address_proof",
+      "field": "name",
+      "true_value": "Kuldeep Singh",
+      "shown_value": "Kuldeep S.",
+      "kind": "surname_initial"
+    }
+  ],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Kuldeep Singh",
+      "dob": "1996-06-29",
+      "address": "H.No. 144, Ward 14, Village Lehragaga, District Sangrur, Punjab 148112",
+      "loan_amount": 55000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Kuldeep S.",
+      "dob": "1996-06-29",
+      "id_number": "SYN-81001259"
+    },
+    "address_proof": {
+      "name": "Kuldeep S.",
+      "address": "H.No. 144, Ward 14, Vill- Lehragaga, Dist- Sangrur, Punjab - 148112"
+    },
+    "passbook": {
+      "account_holder": "Kuldeep Singh",
+      "monthly_inflows": [
+        11480,
+        12590,
+        12440,
+        13540,
+        12240
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 15500,
+      "members": [
+        {
+          "name": "Kuldeep Singh",
+          "relation": "Self",
+          "age": 30,
+          "occupation": "beauty parlour",
+          "monthly_income": 15500
+        },
+        {
+          "name": "Jaswinder Kaur",
+          "relation": "Spouse",
+          "age": 36,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Baljit Singh",
+          "relation": "Child",
+          "age": 2,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "55000",
+    "instalment": "2900",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

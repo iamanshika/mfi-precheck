@@ -1,0 +1,113 @@
+{
+  "file_id": "SYN-F011",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 10
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-06",
+  "expected_route": "ESCALATE",
+  "defects": [
+    {
+      "code": "D10",
+      "variant": null,
+      "doc": "application_form",
+      "field": "loan_amount",
+      "true_value": 65000,
+      "shown_value": 67000,
+      "note": "digit '5' overwritten as '7' (65,000 → 67,000)"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "रफ़ीक ख़ान",
+      "dob": "1973-01-28",
+      "address": "मकान नं. 46, वार्ड 4, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+      "loan_amount": 67000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Rafiq Khan",
+      "dob": "1973-01-28",
+      "id_number": "SYN-84515491"
+    },
+    "address_proof": {
+      "name": "Rafiq Khan",
+      "address": "H.No. 46, Ward 4, Vill- Kursi, Dist- Barabanki, Uttar Pradesh - 225185"
+    },
+    "passbook": {
+      "account_holder": "Rafiq Khan",
+      "monthly_inflows": [
+        15010,
+        15180,
+        15910,
+        16470
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 17500,
+      "members": [
+        {
+          "name": "रफ़ीक ख़ान",
+          "relation": "स्वयं",
+          "age": 53,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 17500
+        },
+        {
+          "name": "मोहम्मद सलीम ख़ान",
+          "relation": "जीवनसाथी",
+          "age": 60,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहम्मद इमरान ख़ान",
+          "relation": "संतान",
+          "age": 28,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "रुखसाना ख़ान",
+          "relation": "संतान",
+          "age": 18,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "मोहम्मद आरिफ़ ख़ान",
+          "relation": "संतान",
+          "age": 23,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "65000",
+    "instalment": "1610",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

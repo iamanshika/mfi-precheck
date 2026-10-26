@@ -1,0 +1,109 @@
+{
+  "file_id": "SYN-F025",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 24
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-10-21",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Vitthal Patil",
+      "dob": "1971-02-27",
+      "address": "H.No. 97, Ward 10, Village Barshi, District Solapur, Maharashtra 413267",
+      "loan_amount": 45000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Vitthal Patil",
+      "dob": "1971-02-27",
+      "id_number": "SYN-15919196"
+    },
+    "address_proof": {
+      "name": "Vitthal Patil",
+      "address": "H.No. 97, Ward 10, Vill- Barshi, Dist- Solapur, Maharashtra - 413267"
+    },
+    "passbook": {
+      "account_holder": "Vitthal Patil",
+      "monthly_inflows": [
+        4690,
+        3950,
+        4210
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 5300,
+      "members": [
+        {
+          "name": "Vitthal Patil",
+          "relation": "Self",
+          "age": 55,
+          "occupation": "beauty parlour",
+          "monthly_income": 5300
+        },
+        {
+          "name": "Mangal Patil",
+          "relation": "Spouse",
+          "age": 59,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Asha Patil",
+          "relation": "Parent-in-law",
+          "age": 79,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Rahul Patil",
+          "relation": "Parent-in-law",
+          "age": 77,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sangita Patil",
+          "relation": "Child",
+          "age": 9,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "Sunanda Patil",
+          "relation": "Child",
+          "age": 11,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "45000",
+    "instalment": "1080",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

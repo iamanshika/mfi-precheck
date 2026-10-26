@@ -1,0 +1,70 @@
+{
+  "file_id": "SYN-F040",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 39
+  },
+  "difficulty": "medium",
+  "language": "en",
+  "application_date": "2026-10-03",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D1",
+      "variant": null,
+      "doc": "income_assessment",
+      "field": null,
+      "true_value": null,
+      "shown_value": null,
+      "note": "income assessment not in the file"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "Sukanta Kumar Behera",
+      "dob": "1987-05-26",
+      "address": "H.No. 49, Ward 2, Village Derabish, District Kendrapara, Odisha 754194",
+      "loan_amount": 35000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sukanta Kumar Behera",
+      "dob": "1987-05-26",
+      "id_number": "SYN-22575492"
+    },
+    "address_proof": {
+      "name": "Sukanta Kumar Behera",
+      "address": "H.No. 49, Ward 2, Vill- Derabish, Dist- Kendrapara, Odisha - 754194"
+    },
+    "passbook": {
+      "account_holder": "Sukanta Kumar Behera",
+      "monthly_inflows": [
+        5420,
+        5910,
+        5680,
+        5430,
+        5530
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "35000",
+    "instalment": "850",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R3": true,
+    "R4": true,
+    "P1": true
+  }
+}

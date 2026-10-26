@@ -30,3 +30,28 @@ web/.vercel/
 
 # OS
 .DS_Store
+
+# Generated scans are large; they regenerate deterministically from the seed
+# (uv run python -m generator.build --all). Curated demo files are re-included below.
+data/files/*/*.png
+
+# Curated demo files (one per defect type, both languages, all difficulty levels):
+# clean, D2v trap, D1, D2, D3 x2, D4, D5 normalisation-only, D6, D7, D8, D9, D10, D11, D10+D11
+!data/files/SYN-F013/*.png
+!data/files/SYN-F003/*.png
+!data/files/SYN-F040/*.png
+!data/files/SYN-F084/*.png
+!data/files/SYN-F112/*.png
+!data/files/SYN-F063/*.png
+!data/files/SYN-F118/*.png
+!data/files/SYN-F092/*.png
+!data/files/SYN-F099/*.png
+!data/files/SYN-F030/*.png
+!data/files/SYN-F027/*.png
+!data/files/SYN-F004/*.png
+!data/files/SYN-F012/*.png
+!data/files/SYN-F070/*.png
+!data/files/SYN-F107/*.png
+
+# Claude Code local settings
+.claude/settings.local.json

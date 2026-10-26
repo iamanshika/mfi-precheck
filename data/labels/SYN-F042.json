@@ -1,0 +1,97 @@
+{
+  "file_id": "SYN-F042",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 41
+  },
+  "difficulty": "easy",
+  "language": "en",
+  "application_date": "2026-09-24",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "M. Murugan",
+      "dob": "1992-03-18",
+      "address": "H.No. 46, Ward 3, Village Peraiyur, District Madurai, Tamil Nadu 625286",
+      "loan_amount": 40000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "M. Murugan",
+      "dob": "1992-03-18",
+      "id_number": "SYN-42635146"
+    },
+    "address_proof": {
+      "name": "M. Murugan",
+      "address": "H.No. 46, Ward 3, Vill- Peraiyur, Dist- Madurai, Tamil Nadu - 625286"
+    },
+    "passbook": {
+      "account_holder": "M. Murugan",
+      "monthly_inflows": [
+        9900,
+        9430,
+        8810,
+        8670,
+        9600
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 8700,
+      "members": [
+        {
+          "name": "M. Murugan",
+          "relation": "Self",
+          "age": 34,
+          "occupation": "auto-rickshaw driving",
+          "monthly_income": 2600
+        },
+        {
+          "name": "M. Muthulakshmi",
+          "relation": "Spouse",
+          "age": 39,
+          "occupation": "kirana shop",
+          "monthly_income": 6100
+        },
+        {
+          "name": "M. Kavitha",
+          "relation": "Child",
+          "age": 10,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "M. Pandiammal",
+          "relation": "Child",
+          "age": 5,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "40000",
+    "instalment": "2650",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

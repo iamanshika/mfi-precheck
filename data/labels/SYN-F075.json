@@ -1,0 +1,91 @@
+{
+  "file_id": "SYN-F075",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 74
+  },
+  "difficulty": "hard",
+  "language": "hi",
+  "application_date": "2026-10-17",
+  "expected_route": "READY_FOR_REVIEW",
+  "defects": [],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "संजय कुमार",
+      "dob": "1987-11-20",
+      "address": "मकान नं. 204, वार्ड 2, ग्राम भगवानपुर, जिला नालंदा, बिहार 803175",
+      "loan_amount": 85000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Sanjay Kumar",
+      "dob": "1987-11-20",
+      "id_number": "SYN-48848354"
+    },
+    "address_proof": {
+      "name": "Sanjay Kumar",
+      "address": "H.No. 204, Ward 2, Vill- Bhagwanpur, Dist- Nalanda, Bihar - 803175"
+    },
+    "passbook": {
+      "account_holder": "Sanjay Kumar",
+      "monthly_inflows": [
+        8710,
+        8610,
+        7980,
+        10490,
+        8920,
+        9200
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 9800,
+      "members": [
+        {
+          "name": "संजय कुमार",
+          "relation": "स्वयं",
+          "age": 38,
+          "occupation": "किराना दुकान",
+          "monthly_income": 2400
+        },
+        {
+          "name": "सुनीता कुमारी",
+          "relation": "जीवनसाथी",
+          "age": 37,
+          "occupation": "दुग्ध पालन",
+          "monthly_income": 7400
+        },
+        {
+          "name": "अनीता कुमारी",
+          "relation": "सास-ससुर",
+          "age": 59,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "85000",
+    "instalment": "4570",
+    "frequency": "monthly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}

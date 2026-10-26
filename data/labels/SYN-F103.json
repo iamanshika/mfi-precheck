@@ -1,0 +1,106 @@
+{
+  "file_id": "SYN-F103",
+  "generator": {
+    "version": "1",
+    "seed": 42,
+    "index": 102
+  },
+  "difficulty": "medium",
+  "language": "hi",
+  "application_date": "2026-10-10",
+  "expected_route": "RETURN_WITH_REASONS",
+  "defects": [
+    {
+      "code": "D6",
+      "variant": null,
+      "doc": "bureau.json",
+      "field": "loans[].lender",
+      "true_value": 4,
+      "shown_value": 4,
+      "note": "4 microfinance lenders including this one; added Synthetic MFI H, Synthetic MFI B"
+    }
+  ],
+  "d2v_trap": false,
+  "traps": [],
+  "documents_present": [
+    "application_form",
+    "identity",
+    "address_proof",
+    "passbook",
+    "income_assessment"
+  ],
+  "true_fields": {
+    "application_form": {
+      "applicant_name": "लक्ष्मी बाई",
+      "dob": "1984-08-30",
+      "address": "मकान नं. 170, वार्ड 7, ग्राम राहतगढ़, जिला सागर, मध्य प्रदेश 470170",
+      "loan_amount": 30000,
+      "signature_present": true
+    },
+    "identity": {
+      "name": "Lakshmi Bai",
+      "dob": "1984-08-30",
+      "id_number": "SYN-33184543"
+    },
+    "address_proof": {
+      "name": "Lakshmi Bai",
+      "address": "H.No. 170, Ward 7, Vill- Rahatgarh, Dist- Sagar, Madhya Pradesh - 470170"
+    },
+    "passbook": {
+      "account_holder": "Lakshmi Bai",
+      "monthly_inflows": [
+        21200,
+        22490,
+        21040,
+        24220
+      ]
+    },
+    "income_assessment": {
+      "household_monthly_income": 21700,
+      "members": [
+        {
+          "name": "लक्ष्मी बाई",
+          "relation": "स्वयं",
+          "age": 42,
+          "occupation": "निर्माण कार्य",
+          "monthly_income": 21700
+        },
+        {
+          "name": "मुकेश पटेल",
+          "relation": "जीवनसाथी",
+          "age": 47,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "गोपाल पटेल",
+          "relation": "भाई-बहन",
+          "age": 47,
+          "occupation": null,
+          "monthly_income": 0
+        },
+        {
+          "name": "सावित्री पटेल",
+          "relation": "संतान",
+          "age": 22,
+          "occupation": null,
+          "monthly_income": 0
+        }
+      ]
+    }
+  },
+  "proposed_loan": {
+    "lender": "Precheck Demo Lender",
+    "amount": "30000",
+    "instalment": "740",
+    "frequency": "fortnightly"
+  },
+  "rule_outcomes": {
+    "R1": true,
+    "R2": true,
+    "R3": false,
+    "R4": true,
+    "P1": true,
+    "P2": true
+  }
+}
