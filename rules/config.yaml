@@ -1,0 +1,91 @@
+# Policy thresholds and rule profiles. The code in rules/policy.py reads every
+# number from here; nothing is hardcoded.
+#
+# Re-verify every regulatory source against the current RBI and MFIN texts
+# before publishing, and cite them in the README.
+
+default_profile: rbi_mfin
+
+# PLACEHOLDER. Calibrated from eval data in Stage 4 (target: 98% field accuracy
+# above the threshold); the choice is documented in eval/report.md.
+confidence_threshold: 0.75
+
+# Fields that must be extracted at or above confidence_threshold. A required
+# field that is missing or below the threshold forces ESCALATE. A whole missing
+# document is D1 (RETURN) and is handled by the completeness check instead.
+# The Stage 3 extraction prompts must use these field names.
+required_fields:
+  application_form: [applicant_name, dob, address, loan_amount, signature_present]
+  identity: [name, dob, id_number]
+  address_proof: [name, address]
+  passbook: [account_holder, monthly_inflows]
+  income_assessment: [household_monthly_income, members]
+
+rules:
+  R1:
+    label: Annual household income within the microfinance cap
+    kind: regulation
+    source: >-
+      RBI Master Direction - Regulatory Framework for Microfinance Loans, 2022
+      (updated 17 Jul 2025), para 3.1
+    params:
+      max_annual_income: 300000
+
+  R2:
+    label: Monthly repayment obligations within 50% of monthly household income
+    kind: regulation
+    source: >-
+      RBI Master Direction - Regulatory Framework for Microfinance Loans, 2022
+      (updated 17 Jul 2025), para 5.1
+    params:
+      max_repayment_ratio: 0.50
+
+  R3:
+    label: Microfinance lenders, including this one, at most 3
+    kind: regulation
+    source: MFIN guardrails, effective 1 Apr 2025
+    params:
+      max_lenders: 3
+
+  R4:
+    label: Microfinance plus unsecured retail indebtedness, including this loan, within cap
+    kind: regulation
+    source: MFIN guardrails, effective 1 Apr 2025
+    params:
+      max_indebtedness: 200000
+
+  P1:
+    label: Borrower age within lender policy
+    kind: lender_policy
+    source: Illustrative lender policy (configurable); not regulation
+    params:
+      min_age: 18
+      max_age: 60
+
+  P2:
+    label: Declared income consistent with passbook inflows
+    kind: lender_policy
+    source: Illustrative lender policy (configurable); not regulation
+    params:
+      max_divergence: 0.30
+
+# Every profile switches every rule on or off explicitly. An entry may also
+# override params, e.g. P1: {enabled: true, params: {max_age: 55}}.
+profiles:
+  # RBI plus MFIN guardrails: the industry standard for MFIN members.
+  rbi_mfin:
+    R1: {enabled: true}
+    R2: {enabled: true}
+    R3: {enabled: true}
+    R4: {enabled: true}
+    P1: {enabled: true}
+    P2: {enabled: true}
+
+  # Regulated entities outside MFIN membership: the MFIN caps don't bind.
+  rbi_only:
+    R1: {enabled: true}
+    R2: {enabled: true}
+    R3: {enabled: false}
+    R4: {enabled: false}
+    P1: {enabled: true}
+    P2: {enabled: true}
