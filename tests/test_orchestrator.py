@@ -150,3 +150,35 @@ def test_cli_shows_officer_notes_and_errors(monkeypatch, capsys, tmp_path):
     cli.main(["SYN-F013"])
     out = capsys.readouterr().out
     assert "HI: आवेदन पत्र पर" in out and "! identity: Boom: connection reset" in out
+
+
+def test_cli_builds_comparison_from_logs_without_the_api(monkeypatch, capsys, tmp_path):
+    for file_id in ("SYN-F013", "SYN-F013", "SYN-F012"):
+        run_file(file_id, MODEL, client=FakeClient(file_id), runs_dir=tmp_path)
+    (tmp_path / "not-a-run.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "samples").mkdir()
+
+    async def no_api(*args, **kwargs):
+        raise AssertionError("--from-logs must not call the API")
+
+    monkeypatch.setattr(cli, "run_file_async", no_api)
+    monkeypatch.setattr(cli, "RUNS_DIR", tmp_path)
+
+    assert cli.main(["--from-logs"]) == 0
+    captured = capsys.readouterr()
+    rows = [line for line in captured.out.splitlines() if line.startswith("| SYN-")]
+    assert [row.split(" | ")[0] for row in rows] == ["| SYN-F012", "| SYN-F013"]  # latest per file
+    assert "| SYN-F013 | en / easy | READY | READY ✓ | none | none |" in captured.out
+    assert f"{MODEL} / " in rows[0] and "skipping not-a-run.json" in captured.err
+
+    assert cli.main(["--from-logs", "SYN-F013", "SYN-F999"]) == 0
+    captured = capsys.readouterr()
+    assert sum(line.startswith("| SYN-F013 ") for line in captured.out.splitlines()) == 2  # every log
+    assert "no run logs for SYN-F999" in captured.err
+
+    assert cli.main(["--from-logs", "SYN-F999"]) == 1
+
+
+def test_cli_requires_file_ids_without_from_logs():
+    with pytest.raises(SystemExit):
+        cli.main([])
