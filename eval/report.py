@@ -164,6 +164,13 @@ def render_md(rep: dict) -> str:
                        f"{_pct(comp['sonnet']['return_precision']['strict'])} |")
             hc, sc = comp["haiku"]["cost"], comp["sonnet"]["cost"]
             out.append(f"| ₹ per file (batch, mean) | {hc['inr_per_file']['mean']} | {sc['inr_per_file']['mean']} |")
+            out += ["", "### Passbook monthly inflows on these files", "",
+                    "Counts are passbooks (files missing the passbook are left out). \"Failed reconciliation\": the "
+                    "running balance did not add up or a deposit could not be placed in a month, so code set "
+                    "confidence 0. \"Dates one row off\": a wrong series that comes out exactly right when the dates "
+                    "are moved one row against the amounts.", "",
+                    metrics.render_passbooks({"claude-haiku-5-5": comp["haiku"]["passbook_reading"],
+                                              "claude-sonnet-5-5": comp["sonnet"]["passbook_reading"]})]
         if lf := comp.get("live_files"):
             out += ["", f"## Haiku vs Sonnet on the {len(lf['files'])} live files: {lf['note']}", "",
                     "Haiku routes come from its batch run and its latency from the live run; Sonnet's both come "

@@ -41,6 +41,11 @@
     the model, and whether the value was really wrong.
   - `report.py` puts Haiku and Sonnet side by side on the live files: escalation rate,
     low-confidence escalations and latency.
+- **Sonnet batch on subset40** (`eval/results/claude-sonnet-5-5_batch_subset40`, $1.63). The
+  report's 40-file comparison now includes `metrics.passbook_reading`, which breaks down each
+  model's passbook monthly inflows by difficulty: read right, failed reconciliation, wrong but
+  low confidence, wrong and unflagged. It also counts wrong series that come out right when the
+  dates are moved one row against the amounts.
 - `agent.client.build_batch_params` / `parse_batch_message` and
   `agent.orchestrator.assemble`: batch requests are the same requests as live ones
   (checked in a test), and go through the same decision and cost code. `RunResult`

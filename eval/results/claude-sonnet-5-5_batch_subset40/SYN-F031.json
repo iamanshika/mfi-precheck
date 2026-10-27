@@ -1,0 +1,357 @@
+{
+  "run_id": "20261027T140921488643Z_SYN-F031_claude-sonnet-5-5",
+  "file_id": "SYN-F031",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-27T14:09:21.488643Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 19392,
+    "output_tokens": 891,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.023847",
+  "cost_inr": "2.2605",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5362,
+        "output_tokens": 346,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.6723",
+      "request_id": "msg_011CgSsPS2mASvUWEBfpFeZu",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4501,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.5105",
+      "request_id": "msg_011CgSsPREeMEbFYCdtcHpTd",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 188,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.5202",
+      "request_id": "msg_011CgSsPTaHQjmTqykNumHU3",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 180,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.5575",
+      "request_id": "msg_011CgSsPTyqfLtPpqrVhBYnd",
+      "stop_reason": "end_turn",
+      "error": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F031",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Asha Patil",
+            "confidence": 0.98,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name line",
+            "raw_text": "Asha Patil"
+          },
+          "dob": {
+            "value": "2002-05-04",
+            "confidence": 0.96,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth line",
+            "raw_text": "04/05/2002"
+          },
+          "address": {
+            "value": "H.No. 1, Ward 11, Village Akkalkot, District Solapur, Maharashtra 413192",
+            "confidence": 0.88,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address lines",
+            "raw_text": "H.No. 1, Ward 11, Village Akkalkot, District Solapur, Maharashtra 413192"
+          },
+          "loan_amount": {
+            "value": 60000,
+            "confidence": 0.97,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹60,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "thumb impression"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Asha Patil",
+            "confidence": 0.98,
+            "source_doc": "identity",
+            "source_hint": "NAME field, below label",
+            "raw_text": "Asha Patil"
+          },
+          "dob": {
+            "value": "2004-05-04",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "DATE OF BIRTH field",
+            "raw_text": "04/05/2004"
+          },
+          "id_number": {
+            "value": "SYN-33424381",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "bold number at bottom of card",
+            "raw_text": "SYN-33424381"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Asha Patil",
+            "confidence": 0.98,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name box, top of bill",
+            "raw_text": "Asha Patil"
+          },
+          "address": {
+            "value": "H.No. 1, Ward 11, Vill- Akkalkot, Dist- Solapur, Maharashtra - 413192",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "supply address box",
+            "raw_text": "H.No. 1, Ward 11, Vill- Akkalkot, Dist- Solapur, Maharashtra - 413192"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 7900,
+            "confidence": 0.95,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, right cell",
+            "raw_text": "₹ 7,900"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Asha Patil",
+                "relation": "Self",
+                "age": 22,
+                "occupation": "tailoring",
+                "monthly_income": 5500
+              },
+              {
+                "name": "Santosh Patil",
+                "relation": "Spouse",
+                "age": 19,
+                "occupation": "kirana shop",
+                "monthly_income": 2400
+              }
+            ],
+            "confidence": 0.96,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F031",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The passbook is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "passbook",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D3",
+        "rule_id": "X-DOB",
+        "severity": "escalate",
+        "message": "Date of birth on the application form (2002-05-04) differs from the identity document (2004-05-04).",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "dob",
+            "value": "2002-05-04",
+            "detail": "section 1, date of birth line"
+          },
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "2004-05-04",
+            "detail": "DATE OF BIRTH field"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The passbook is missing from the file."
+    ],
+    "needs_human_because": [
+      "Date of birth on the application form (2002-05-04) differs from the identity document (2004-05-04)."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹94,800",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹94,800 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,900",
+            "detail": "₹7,900/month × 12 = ₹94,800/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,803.33/month (48.1%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,803.33, 48.1% of household income of ₹7,900; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹640",
+            "detail": "Synthetic Gold Loan Co (retail): ₹640 monthly = ₹640/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,460",
+            "detail": "This loan: ₹1,460 fortnightly × 26/12 = ₹3,163.33/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,900",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹60,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹60,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "22 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 22 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "2004-05-04",
+            "detail": "age on 2026-09-11: 22"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The passbook is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में बैंक पासबुक नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01USXaWTDAJvqD4K2g1fTaWM",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261027T140921488643Z_SYN-F031_claude-sonnet-5-5.json"
+}

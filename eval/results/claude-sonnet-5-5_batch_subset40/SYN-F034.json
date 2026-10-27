@@ -1,0 +1,804 @@
+{
+  "run_id": "20261027T140921489956Z_SYN-F034_claude-sonnet-5-5",
+  "file_id": "SYN-F034",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-27T14:09:21.489956Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24649,
+    "output_tokens": 3697,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.043134",
+  "cost_inr": "4.0887",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 357,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.6828",
+      "request_id": "msg_011CgSsRA29o5gFfxZhZFuAh",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.5201",
+      "request_id": "msg_011CgSsPTstPGRKDRZSZgqqA",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.5284",
+      "request_id": "msg_011CgSsPRWmFNk1k6HgCgiZR",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2662,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "1.7440",
+      "request_id": "msg_011CgSsPS9DAvqRHvCzqLR2Z",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 298,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.6134",
+      "request_id": "msg_011CgSsQfFHa45piXWUb9Sch",
+      "stop_reason": "end_turn",
+      "error": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F034",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Pramila Pradhan",
+            "confidence": 0.97,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name line",
+            "raw_text": "Pramila Pradhan"
+          },
+          "dob": {
+            "value": "1997-09-25",
+            "confidence": 0.96,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth line",
+            "raw_text": "25/09/1997"
+          },
+          "address": {
+            "value": "H.No. 163, Ward 4, Village Rajkanika, District Kendrapara, Odisha 754272",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address lines",
+            "raw_text": "H.No. 163, Ward 4, Village Rajkanika, District Kendrapara, Odisha 754272"
+          },
+          "loan_amount": {
+            "value": 35000,
+            "confidence": 0.96,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 35,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.97,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature box",
+            "raw_text": "handwritten signature \"Pramila\""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Pramila Pradhan",
+            "confidence": 0.98,
+            "source_doc": "identity",
+            "source_hint": "card, NAME field",
+            "raw_text": "Pramila Pradhan"
+          },
+          "dob": {
+            "value": "1997-09-25",
+            "confidence": 0.98,
+            "source_doc": "identity",
+            "source_hint": "card, DATE OF BIRTH field",
+            "raw_text": "25/09/1997"
+          },
+          "id_number": {
+            "value": "SYN-11819809",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "bottom center of card, large bold text",
+            "raw_text": "SYN-11819809"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Pramila Pradhan",
+            "confidence": 0.98,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name box, top of bill",
+            "raw_text": "Pramila Pradhan"
+          },
+          "address": {
+            "value": "H.No. 163, Ward 4, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "supply address box",
+            "raw_text": "H.No. 163, Ward 4, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Pramila Pradhan",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, Account holder line",
+            "raw_text": "Pramila Pradhan"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-04-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 5980,
+                "confidence": 0.97
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-08",
+                "particulars": "UPI/DR",
+                "withdrawal": 1650,
+                "deposit": null,
+                "balance": 4330,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 1520,
+                "deposit": null,
+                "balance": 2810,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-21",
+                "particulars": "ATM WDL",
+                "withdrawal": 1850,
+                "deposit": null,
+                "balance": 960,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-23",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1900,
+                "balance": 2860,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3140,
+                "balance": 6000,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-07",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1140,
+                "balance": 7140,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-07",
+                "particulars": "UPI/DR",
+                "withdrawal": 1030,
+                "deposit": null,
+                "balance": 6110,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 1160,
+                "deposit": null,
+                "balance": 4950,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2520,
+                "balance": 7470,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-24",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1130,
+                "balance": 8600,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-26",
+                "particulars": "ATM WDL",
+                "withdrawal": 2200,
+                "deposit": null,
+                "balance": 6400,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-28",
+                "particulars": "UPI/DR",
+                "withdrawal": 70,
+                "deposit": null,
+                "balance": 6330,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2340,
+                "balance": 8670,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-14",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 550,
+                "balance": 9220,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-21",
+                "particulars": "ATM WDL",
+                "withdrawal": 1070,
+                "deposit": null,
+                "balance": 8150,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-22",
+                "particulars": "CASH WDL",
+                "withdrawal": 2950,
+                "deposit": null,
+                "balance": 5200,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-28",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1810,
+                "balance": 7010,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 17,
+                "deposit": null,
+                "balance": 6993,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-03",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1970,
+                "balance": 8963,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "UPI/DR",
+                "withdrawal": 1570,
+                "deposit": null,
+                "balance": 7393,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-13",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 590,
+                "balance": 7983,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 370,
+                "balance": 8353,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-18",
+                "particulars": "UPI/DR",
+                "withdrawal": 770,
+                "deposit": null,
+                "balance": 7583,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-20",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 560,
+                "balance": 8143,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1370,
+                "balance": 9513,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "ATM WDL",
+                "withdrawal": 1560,
+                "deposit": null,
+                "balance": 7953,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-24",
+                "particulars": "UPI/DR",
+                "withdrawal": 550,
+                "deposit": null,
+                "balance": 7403,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "UPI/DR",
+                "withdrawal": 1640,
+                "deposit": null,
+                "balance": 5763,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-07",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 680,
+                "balance": 6443,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "ATM WDL",
+                "withdrawal": 1840,
+                "deposit": null,
+                "balance": 4603,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1340,
+                "balance": 5943,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2220,
+                "balance": 8163,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-10",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1460,
+                "balance": 9623,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 2200,
+                "deposit": null,
+                "balance": 7423,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-19",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1070,
+                "balance": 8493,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-22",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 590,
+                "balance": 9083,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-25",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1450,
+                "balance": 10533,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-28",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 440,
+                "balance": 10973,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-28",
+                "particulars": "UPI/DR",
+                "withdrawal": 2290,
+                "deposit": null,
+                "balance": 8683,
+                "confidence": 0.96
+              }
+            ],
+            "confidence": 0.96,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              5040,
+              4790,
+              4700,
+              4860,
+              4240,
+              5010
+            ],
+            "confidence": 0.96,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (04/2026: ₹5,040; 05/2026: ₹4,790; 06/2026: ₹4,700; 07/2026: ₹4,860; 08/2026: ₹4,240; 09/2026: ₹5,010)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 5800,
+            "confidence": 0.97,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, right cell",
+            "raw_text": "₹ 5,800"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Pramila Pradhan",
+                "relation": "Self",
+                "age": 29,
+                "occupation": "dairy farming",
+                "monthly_income": 5800
+              },
+              {
+                "name": "Sukanta Kumar Pradhan",
+                "relation": "Spouse",
+                "age": 26,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Bikash Kumar Pradhan",
+                "relation": "Parent",
+                "age": 50,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Pradeep Kumar Pradhan",
+                "relation": "Child",
+                "age": 6,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F034",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D5",
+        "rule_id": "R2",
+        "severity": "return",
+        "message": "Monthly repayments including this loan would be ₹3,466.67, 59.8% of household income of ₹5,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹760",
+            "detail": "Synthetic MFI G (microfinance): ₹760 fortnightly × 26/12 = ₹1,646.67/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹420",
+            "detail": "This loan: ₹420 weekly × 52/12 = ₹1,820/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹5,800",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "Monthly repayments including this loan would be ₹3,466.67, 59.8% of household income of ₹5,800; the limit is 50.0%."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹69,600",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹69,600 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹5,800",
+            "detail": "₹5,800/month × 12 = ₹69,600/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": false,
+        "computed": "₹3,466.67/month (59.8%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,466.67, 59.8% of household income of ₹5,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹760",
+            "detail": "Synthetic MFI G (microfinance): ₹760 fortnightly × 26/12 = ₹1,646.67/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹420",
+            "detail": "This loan: ₹420 weekly × 52/12 = ₹1,820/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹5,800",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "2 microfinance lenders: Synthetic MFI G, Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 2 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].lender",
+            "value": "Synthetic MFI G",
+            "detail": ""
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹57,810",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹57,810; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹22,810",
+            "detail": "Synthetic MFI G (microfinance)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹35,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "29 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 29 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1997-09-25",
+            "detail": "age on 2026-10-12: 29"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "17.7%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹5,800/month but passbook inflows average ₹4,773.33/month (17.7% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹5,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹5,040, ₹4,790, ₹4,700, ₹4,860, ₹4,240, ₹5,010",
+            "detail": "mean ₹4,773.33/month over 6 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D5",
+        "rule_id": "R2",
+        "en": "With this loan, repayments on all the household's loans would be ₹3,466.67 a month, 59.8% of household income. The limit is 50.0%. A smaller loan or a longer tenure may fit.",
+        "hi": "इस ऋण को मिलाकर परिवार के सभी ऋणों की किस्तें ₹3,466.67 प्रति माह होंगी, जो परिवार की आय का 59.8% है। सीमा 50.0% है। कम राशि या लंबी अवधि का ऋण उपयुक्त हो सकता है।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01USXaWTDAJvqD4K2g1fTaWM",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261027T140921489956Z_SYN-F034_claude-sonnet-5-5.json"
+}

@@ -1,8 +1,8 @@
 # Eval report (v1)
 
-Generated 2026-10-27T13:07:29+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
+Generated 2026-10-27T14:09:51+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
 
-Runs: `haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `haiku_live` claude-haiku-5-5 12 files (live, extract_v1+c81cdedb); `sonnet_live` claude-sonnet-5-5 4 files (live, extract_v1+c81cdedb)
+Runs: `haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `haiku_live` claude-haiku-5-5 12 files (live, extract_v1+c81cdedb); `sonnet_batch` claude-sonnet-5-5 40 files (batch, extract_v1+c81cdedb); `sonnet_live` claude-sonnet-5-5 4 files (live, extract_v1+c81cdedb)
 
 Development files (used to tune the Stage 3 agent, marked †): SYN-F003, SYN-F011, SYN-F012, SYN-F013, SYN-F023. Headline metrics are shown with and without them.
 
@@ -123,6 +123,34 @@ Low-confidence-only escalations: 25 files (counts are files; a file can have sev
 
 **Latency** (live run, 12 files, one file at a time): median 13.7s, p90 23.3s, max 24.3s.
 
+## Haiku vs Sonnet on the same 40 files
+
+| Metric | claude-haiku-5-5 | claude-sonnet-5-5 |
+|---|---|---|
+| Route accuracy | 30/40 = 75.0% | 35/40 = 87.5% |
+| Defect recall | 41/42 = 97.6% | 42/42 = 100.0% |
+| Escalation rate | 24/40 = 60.0% | 19/40 = 47.5% |
+| Low-confidence-only escalations | 9/40 = 22.5% | 5/40 = 12.5% |
+| Low-confidence triggers (files) | passbook.monthly_inflows 9 | passbook.monthly_inflows 5 |
+| Clean files not routed READY | 6/16 = 37.5% | 2/16 = 12.5% |
+| Return precision (strict) | 6/6 = 100.0% | 7/7 = 100.0% |
+| ₹ per file (batch, mean) | 0.267 | 3.859 |
+
+### Passbook monthly inflows on these files
+
+Counts are passbooks (files missing the passbook are left out). "Failed reconciliation": the running balance did not add up or a deposit could not be placed in a month, so code set confidence 0. "Dates one row off": a wrong series that comes out exactly right when the dates are moved one row against the amounts.
+
+| Difficulty | Model | Passbooks | Read right | Right, held back | Failed reconciliation | Wrong, low model confidence | Wrong, unflagged | Dates one row off |
+|---|---|---|---|---|---|---|---|---|
+| easy | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
+| easy | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
+| medium | claude-haiku-5-5 | 13 | 10 | 0 | 2 | 1 | 0 | 2 |
+| medium | claude-sonnet-5-5 | 13 | 11 | 1 | 1 | 0 | 0 | 0 |
+| hard | claude-haiku-5-5 | 13 | 1 | 1 | 8 | 3 | 0 | 11 |
+| hard | claude-sonnet-5-5 | 13 | 9 | 1 | 3 | 0 | 0 | 3 |
+| total | claude-haiku-5-5 | 39 | 24 | 1 | 10 | 4 | 0 | 13 |
+| total | claude-sonnet-5-5 | 39 | 33 | 2 | 4 | 0 | 0 | 3 |
+
 ## Haiku vs Sonnet on the 4 live files: indicative only (n=4)
 
 Haiku routes come from its batch run and its latency from the live run; Sonnet's both come from its live run.
@@ -202,6 +230,27 @@ Failure analysis: 27 wrong routes; items {'wrong_route': 27, 'missed_defect': 3,
 | hi/easy | 10 | 0 | 0 | 0/140 |
 | hi/medium | 18 | 2 | 2 | 5/250 |
 | hi/hard | 15 | 9 | 3 | 16/208 |
+
+## Failure analysis: sonnet
+
+Failure analysis: 5 wrong routes; items {'wrong_route': 5}
+
+| Cause | Items | Wrong routes | Example |
+|---|---|---|---|
+| Extraction miss on a hard scan | 2 | 2 | SYN-F081 wrong_route RETURN→ESCALATE: passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]' |
+| Extraction miss on a Hindi file | 1 | 1 | SYN-F015 wrong_route RETURN→ESCALATE: passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]' |
+| Extraction miss (other) | 0 | 0 | – |
+| Rule or cross-check edge case | 0 | 0 | – |
+| Over-flagging / over-escalation | 2 | 2 | SYN-F019 wrong_route READY→ESCALATE: low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75) |
+
+| Language / difficulty | Files | Wrong routes | Missed or false defects | Misread fields |
+|---|---|---|---|---|
+| en/easy | 12 | 0 | 0 | 0/161 |
+| en/medium | 6 | 0 | 0 | 1/84 |
+| en/hard | 8 | 2 | 0 | 3/109 |
+| hi/easy | 2 | 0 | 0 | 0/28 |
+| hi/medium | 7 | 2 | 0 | 1/96 |
+| hi/hard | 5 | 1 | 0 | 3/70 |
 
 ## Per file (Haiku)
 

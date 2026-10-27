@@ -17,9 +17,11 @@ from pathlib import Path
 
 from agent.cost import load_pricing, request_cost_usd, to_inr
 from agent.orchestrator import RunResult
-from agent.schemas import Route, Severity
+from agent.extract_models import parse_date
+from agent.schemas import DocType, Route, Severity
 from eval import DEV_FILES, label, load_results, subsets
 from eval.calibration import value_matches
+from rules.config import load_policy_config
 
 DEFECT_CODES = tuple(f"D{i}" for i in range(1, 12))
 ROUTES = (Route.READY, Route.RETURN, Route.ESCALATE)
@@ -165,6 +167,60 @@ def low_conf_breakdown(results: list[RunResult]) -> dict:
     }
 
 
+PASSBOOK_STATES = ("right", "right, held back by low confidence", "wrong, failed reconciliation",
+                   "wrong, low model confidence", "wrong, passed unflagged", "not extracted")
+
+
+def _inflows_with_dates_shifted(rows: list[dict], shift: int) -> list[int]:
+    """Monthly deposits if each amount belonged to the date `shift` rows away."""
+    dates = [r.get("date") for r in rows]
+    dates = dates[shift:] + [None] * shift if shift >= 0 else [None] * -shift + dates[:shift]
+    by_month: dict[tuple[int, int], int] = {}
+    for r, d in zip(rows, dates):
+        on = parse_date(d)
+        if on is not None and r.get("deposit"):
+            by_month[(on.year, on.month)] = by_month.get((on.year, on.month), 0) + r["deposit"]
+    return [by_month[m] for m in sorted(by_month)]
+
+
+def passbook_reading(results: list[RunResult], threshold: float) -> dict:
+    """How each passbook's monthly inflows came out, by difficulty. Files whose
+    passbook is missing (D1) are left out. `date_shift_explains` counts wrong
+    series that come out exactly right when the dates are moved one row against
+    the amounts: the row-misalignment signature."""
+    out: dict[str, dict] = {}
+    for r in results:
+        lb = label(r.file_id)
+        doc = r.extraction.documents.get(DocType.PASSBOOK)
+        if "passbook" not in lb["documents_present"]:
+            continue
+        truth = lb["true_fields"]["passbook"]["monthly_inflows"]
+        f = doc.fields.get("monthly_inflows") if doc else None
+        if f is None or f.value is None:
+            state = "not extracted"
+        elif value_matches("monthly_inflows", f.value, truth):
+            state = "right" if f.confidence >= threshold else "right, held back by low confidence"
+        elif _low_conf_source(f.source_hint) == "balance reconciliation":
+            state = "wrong, failed reconciliation"
+        elif f.confidence < threshold:
+            state = "wrong, low model confidence"
+        else:
+            state = "wrong, passed unflagged"
+        d = out.setdefault(lb["difficulty"], {"passbooks": 0, **{s: 0 for s in PASSBOOK_STATES},
+                                              "failed_reconciliation": 0, "date_shift_explains": 0})
+        d["passbooks"] += 1
+        d[state] += 1
+        d["failed_reconciliation"] += f is not None and _low_conf_source(f.source_hint) == "balance reconciliation"
+        if state.startswith("wrong") and doc is not None and (txns := doc.fields.get("transactions")) and txns.value:
+            rows = [x for x in txns.value if x["kind"] != "opening_balance"]
+            d["date_shift_explains"] += any(value_matches("monthly_inflows", _inflows_with_dates_shifted(rows, s), truth)
+                                            for s in (1, -1))
+    order = {"easy": 0, "medium": 1, "hard": 2}
+    by_diff = dict(sorted(out.items(), key=lambda kv: order.get(kv[0], 9)))
+    total = {k: sum(d[k] for d in by_diff.values()) for k in next(iter(by_diff.values()), {})}
+    return {"by_difficulty": by_diff, "total": total}
+
+
 def summarise(results: list[RunResult]) -> dict:
     n = len(results)
     clean = [r for r in results if not expected_codes(r.file_id)]
@@ -192,6 +248,7 @@ def summarise(results: list[RunResult]) -> dict:
         "escalation_rate": ratio(len(escalated), n),
         "escalation_low_conf_only": ratio(sum(low_conf_only_escalation(r) for r in results), n),
         "low_conf_breakdown": low_conf_breakdown(results),
+        "passbook_reading": passbook_reading(results, load_policy_config().confidence_threshold),
         "files_with_extraction_errors": ratio(len(errored), n),
         "cost": cost(results) if results else None,
         "latency": latency(results),
@@ -260,6 +317,23 @@ def render(s: dict, title: str) -> str:
 
 def _counts(d: dict[str, int]) -> str:
     return ", ".join(f"{k} {v}" for k, v in d.items())
+
+
+def render_passbooks(by_model: dict[str, dict]) -> str:
+    """passbook_reading() side by side: one row per difficulty, k/n per model."""
+    models = list(by_model)
+    cols = (("Read right", "right"), ("Right, held back", "right, held back by low confidence"),
+            ("Failed reconciliation", "failed_reconciliation"), ("Wrong, low model confidence", "wrong, low model confidence"),
+            ("Wrong, unflagged", "wrong, passed unflagged"), ("Dates one row off", "date_shift_explains"))
+    lines = ["| Difficulty | Model | Passbooks | " + " | ".join(c for c, _ in cols) + " |",
+             "|---|---|---|" + "---|" * len(cols)]
+    diffs = list(dict.fromkeys(d for m in models for d in by_model[m]["by_difficulty"])) + ["total"]
+    for d in diffs:
+        for m in models:
+            row = by_model[m]["total"] if d == "total" else by_model[m]["by_difficulty"].get(d)
+            if row:
+                lines.append(f"| {d} | {m} | {row['passbooks']} | " + " | ".join(str(row[k]) for _, k in cols) + " |")
+    return "\n".join(lines)
 
 
 def render_low_conf(b: dict, rows: bool = False) -> str:

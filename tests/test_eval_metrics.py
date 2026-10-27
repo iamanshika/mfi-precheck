@@ -148,3 +148,26 @@ def test_low_conf_breakdown_ignores_files_with_a_real_escalate_defect():
     # SYN-F012 is a labelled D10 file: its escalation is not low-confidence-only.
     r = ef.result("SYN-F012", edit=soften_id)
     assert metrics.low_conf_breakdown([r])["files"] == 0
+
+
+def test_passbook_reading_counts_each_passbook_once_by_difficulty():
+    results = [ef.result("SYN-F004", edit=break_passbook), ef.result("SYN-F013"), ef.result("SYN-F040")]
+    pb = metrics.passbook_reading(results, threshold=0.75)
+    total = pb["total"]
+    assert total["passbooks"] == 3  # SYN-F040 is missing its income assessment, not its passbook
+    assert total["right"] == 2
+    assert total["wrong, failed reconciliation"] == total["failed_reconciliation"] == 1
+    assert total["wrong, passed unflagged"] == 0 and total["date_shift_explains"] == 0
+    assert sum(d["passbooks"] for d in pb["by_difficulty"].values()) == 3
+    text = metrics.render_passbooks({"h": pb, "s": pb})
+    assert "| total | h | 3 | 2 | 0 | 1 | 0 | 0 | 0 |" in text
+
+
+def test_dates_one_row_off_are_recognised():
+    truth_rows = [{"date": "2026-04-30", "deposit": 100}, {"date": "2026-05-02", "deposit": 50},
+                  {"date": "2026-05-20", "deposit": 70}, {"date": "2026-06-01", "deposit": None}]
+    read = [dict(r, date=d) for r, d in zip(truth_rows, [None, "2026-04-30", "2026-05-02", "2026-05-20"])]
+    assert metrics._inflows_with_dates_shifted(truth_rows, 0) == [100, 120]
+    assert metrics._inflows_with_dates_shifted(read, 0) == [50, 70]  # amounts land a row late
+    assert metrics._inflows_with_dates_shifted(read, 1) == [100, 120]
+    assert metrics._inflows_with_dates_shifted(read, -1) == [70]
