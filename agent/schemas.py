@@ -62,11 +62,30 @@ class ExtractedField(BaseModel, Generic[T]):
     confidence: Confidence
     source_doc: DocType
     source_hint: str = ""  # where on the page, e.g. "income table, row 3"
+    raw_text: str = ""  # as printed, before normalising (Devanagari kept as is)
+
+
+class ObservationKind(StrEnum):
+    OVERWRITTEN_DIGIT = "overwritten_digit"
+    FONT_MISMATCH = "font_mismatch"
+    SIGNATURE_MISSING = "signature_missing"
+    OTHER = "other"
+
+
+class IntegrityObservation(BaseModel):
+    """Something the model saw that may need a human look. Code decides what it means."""
+
+    kind: ObservationKind
+    field: str
+    description: str
+    confidence: Confidence
 
 
 class DocumentExtraction(BaseModel):
     doc_type: DocType
     fields: dict[str, ExtractedField[Any]] = Field(default_factory=dict)
+    observations: list[IntegrityObservation] = Field(default_factory=list)
+    error: str | None = None  # set when the extraction call failed
 
 
 class Extraction(BaseModel):
@@ -135,6 +154,15 @@ class Flag(BaseModel):
     evidence: list[Evidence] = Field(min_length=1)
 
 
+class OfficerNote(BaseModel):
+    """One RETURN reason in plain language for the field officer."""
+
+    code: str
+    rule_id: str
+    en: str
+    hi: str
+
+
 class Decision(BaseModel):
     file_id: str
     route: Route
@@ -143,3 +171,4 @@ class Decision(BaseModel):
     reasons_for_field_officer: list[str]
     needs_human_because: list[str]
     rule_results: list[RuleResult]
+    officer_notes: list[OfficerNote] = Field(default_factory=list)
