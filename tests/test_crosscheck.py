@@ -214,12 +214,29 @@ def test_clean_file_raises_nothing(cfg):
 
 def test_low_confidence_fields_are_not_compared(cfg):
     """A low-confidence value is already escalated by confidence_flags(); cross-
-    checks don't also blame it on a mismatch."""
+    checks don't also blame it on a mismatch. (Fields with a system copy are the
+    exception: see test_low_confidence_loan_amount_mismatch_is_still_d10.)"""
     file, outs = _clean()
     form: ApplicationFormOut = outs[DocType.APPLICATION_FORM]
     form.applicant_name = oracle.text("Somebody Else", confidence=0.3)
     form.dob = oracle.day("1950-01-01", confidence=0.3)
-    form.loan_amount = oracle.amount(1, confidence=0.3)
+    assert xc.run_crosschecks(file, _extraction(outs), cfg) == []
+
+
+def test_low_confidence_loan_amount_mismatch_is_still_d10(cfg):
+    """SYN-F012 in Stage 3: the form read ₹63,000 at confidence 0.70 against a
+    ₹60,000 system record, and only the low-confidence flag was raised."""
+    file, outs = _clean()
+    form: ApplicationFormOut = outs[DocType.APPLICATION_FORM]
+    form.loan_amount = oracle.amount(int(file.proposed_loan.amount) + 3000, confidence=0.7)
+    [f] = xc.run_crosschecks(file, _extraction(outs), cfg)
+    assert (f.code, f.rule_id, f.severity) == ("D10", "X-LOAN-AMT", Severity.ESCALATE)
+    assert "read at low confidence" in f.message
+    assert "model confidence 0.70" in f.evidence[0].detail
+    assert f.evidence[1].detail == "lender system record"
+
+    # Same value as the system record at low confidence: nothing from this check.
+    form.loan_amount = oracle.amount(int(file.proposed_loan.amount), confidence=0.3)
     assert xc.run_crosschecks(file, _extraction(outs), cfg) == []
 
 
@@ -258,6 +275,7 @@ def test_loan_amount_checked_against_system_record_not_model_impression():
     [f] = xc.check_alterations(file, _extraction(outs), T)
     assert (f.code, f.rule_id, f.severity) == ("D10", "X-LOAN-AMT", Severity.ESCALATE)
     assert [e.source_doc for e in f.evidence] == [DocType.APPLICATION_FORM, "proposed_loan"]
+    assert "low confidence" not in f.message and "model confidence 1.00" in f.evidence[0].detail
 
 
 def test_visual_alteration_on_fields_without_a_system_copy():

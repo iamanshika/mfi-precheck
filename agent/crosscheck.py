@@ -9,7 +9,8 @@ Checks (each returns Flags with evidence):
 - D9  the applicant's signature / thumb impression is missing → RETURN
 - D10 possible alteration                                  → ESCALATE
       - a field the lender also holds in its own system (the loan amount) is
-        compared with that record; the model's visual impression isn't used
+        compared with that record at any confidence; the model's visual
+        impression isn't used
       - other fields: the model's overwritten-digit / font-mismatch observation,
         and household total ≠ sum of the members' incomes
 - D11 the address proof is for a different address         → ESCALATE
@@ -428,15 +429,21 @@ VISUAL_KINDS = {ObservationKind.OVERWRITTEN_DIGIT, ObservationKind.FONT_MISMATCH
 def check_alterations(file: BorrowerFile, extraction: Extraction, threshold: float) -> list[Flag]:
     flags = []
     for (doc, name), (system_field, system_value) in SYSTEM_COPIES.items():
-        f = _reliable(extraction, doc, name, threshold)
-        if f is None or Decimal(f.value) == system_value(file):
+        # Compared at any confidence: a difference from the system record is a D10
+        # signal whether or not the read was confident (low confidence is escalated
+        # separately by confidence_flags(), but that flag alone hides the mismatch).
+        d = extraction.documents.get(doc)
+        f = d.fields.get(name) if d else None
+        if f is None or f.value is None or Decimal(f.value) == system_value(file):
             continue
+        read = "" if f.confidence >= threshold else " (read at low confidence)"
+        detail = "; ".join(filter(None, [f.source_hint, f"model confidence {f.confidence:.2f}"]))
         flags.append(Flag(
             code="D10", rule_id="X-LOAN-AMT", severity=Severity.ESCALATE,
-            message=(f"The {name.replace('_', ' ')} on the {DOC_LABEL[doc]} ({inr(Decimal(f.value))}) differs "
+            message=(f"The {name.replace('_', ' ')} on the {DOC_LABEL[doc]} ({inr(Decimal(f.value))}{read}) differs "
                      f"from the lender's system record ({inr(system_value(file))}); check for alteration."),
             evidence=[
-                _ev(f, name, inr(Decimal(f.value))),
+                Evidence(source_doc=f.source_doc, field=name, value=inr(Decimal(f.value)), detail=detail),
                 Evidence(source_doc=PROPOSED_LOAN_SOURCE, field=system_field, value=inr(system_value(file)),
                          detail="lender system record"),
             ],
