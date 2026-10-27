@@ -61,13 +61,15 @@ class RunResult(BaseModel):
     prompt_version: str
     profile: str
     started_at: datetime
-    latency_s: float  # wall clock for the whole file
+    latency_s: float  # wall clock for the whole file; 0 for batch runs (queue time is not latency)
     usage: TokenUsage
     cost_usd: Decimal
     cost_inr: Decimal
     documents: list[DocRun]
     extraction: Extraction
     decision: Decision
+    batch: bool = False  # Message Batches run: batch_discount applied to cost
+    batch_id: str | None = None
     log_path: str | None = None
 
 
@@ -154,8 +156,29 @@ async def run_file_async(
         if own_client:
             await client.close()
 
+    return assemble(file, list(calls), model=model, effort=effort, prompt=prompt, cfg=cfg,
+                    pricing=pricing, started=started, latency_s=time.perf_counter() - t0,
+                    runs_dir=runs_dir)
+
+
+def assemble(
+    file: BorrowerFile,
+    calls: list[DocCall],
+    *,
+    model: str,
+    effort: str,
+    prompt: Prompt,
+    cfg: PolicyConfig,
+    pricing: dict,
+    started: datetime,
+    latency_s: float,
+    batch: bool = False,
+    batch_id: str | None = None,
+    runs_dir: Path | None = RUNS_DIR,
+) -> RunResult:
+    """Steps 3-6 for one file, from its extraction calls (live or batch)."""
     extraction = Extraction(
-        file_id=file_id,
+        file_id=file.file_id,
         documents={c.doc_type: _document(c) for c in calls},
         model=model,
         prompt_version=prompt.version,
@@ -165,27 +188,29 @@ async def run_file_async(
     docs = []
     usd = Decimal(0)
     for c in calls:
-        cost = request_cost_usd(c.usage, model, pricing)
+        cost = request_cost_usd(c.usage, model, pricing, batch=batch)
         usd += cost
         docs.append(DocRun(doc_type=c.doc_type, latency_s=round(c.latency_s, 3), usage=c.usage,
                            cost_inr=round(to_inr(cost, pricing), 4), request_id=c.request_id,
                            stop_reason=c.stop_reason, error=c.error))
 
     result = RunResult(
-        run_id=f"{started:%Y%m%dT%H%M%S%fZ}_{file_id}_{model}",
-        file_id=file_id,
+        run_id=f"{started:%Y%m%dT%H%M%S%fZ}_{file.file_id}_{model}",
+        file_id=file.file_id,
         model=model,
         effort=effort,
         prompt_version=prompt.version,
         profile=cfg.profile,
         started_at=started,
-        latency_s=round(time.perf_counter() - t0, 3),
+        latency_s=round(latency_s, 3),
         usage=sum((c.usage for c in calls), TokenUsage()),
         cost_usd=round(usd, 6),
         cost_inr=round(to_inr(usd, pricing), 4),
         documents=docs,
         extraction=extraction,
         decision=decision,
+        batch=batch,
+        batch_id=batch_id,
     )
     if runs_dir is not None:
         runs_dir.mkdir(parents=True, exist_ok=True)

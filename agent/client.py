@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import Any
 
 import anthropic
+from anthropic.lib._parse._transform import transform_schema
+from pydantic import TypeAdapter, ValidationError
 
 from agent.cost import TokenUsage
 from agent.extract_models import OUTPUT_MODELS
@@ -72,6 +74,49 @@ def _usage(raw: Any) -> TokenUsage:
     )
 
 
+def _content(doc_type: DocType, image_path: Path, prompt: Prompt) -> list[dict]:
+    return [
+        _image_block(image_path),
+        {
+            "type": "text",
+            "text": f"This page is a `{doc_type.value}`. Extract these fields.\n\n{prompt.sections[doc_type]}",
+        },
+    ]
+
+
+def output_schema(doc_type: DocType) -> dict:
+    """The JSON schema messages.parse(output_format=...) sends, built the same way."""
+    return {"type": "json_schema",
+            "schema": transform_schema(TypeAdapter(OUTPUT_MODELS[doc_type]).json_schema())}
+
+
+def build_batch_params(model: str, doc_type: DocType, image_path: Path, prompt: Prompt, effort: str) -> dict:
+    """The same request extract_document() makes, as Message Batches params."""
+    return {
+        "model": model,
+        "max_tokens": MAX_TOKENS,
+        "system": prompt.system,
+        "messages": [{"role": "user", "content": _content(doc_type, image_path, prompt)}],
+        "output_config": {"format": output_schema(doc_type), "effort": effort},
+    }
+
+
+def parse_batch_message(doc_type: DocType, message: Any) -> DocCall:
+    """A succeeded batch result, held to the same rules as a live response.
+    Batch latency is queue time, so latency_s stays 0 and is never reported."""
+    call = DocCall(doc_type, None, usage=_usage(message.usage),
+                   request_id=getattr(message, "id", None), stop_reason=message.stop_reason)
+    if message.stop_reason != "end_turn":
+        call.error = f"no usable output (stop_reason={message.stop_reason})"
+        return call
+    text = next((b.text for b in message.content if b.type == "text"), None)
+    try:
+        call.output = OUTPUT_MODELS[doc_type].model_validate_json(text or "")
+    except ValidationError as e:
+        call.error = f"invalid structured output: {e}"
+    return call
+
+
 async def extract_document(
     client: anthropic.AsyncAnthropic,
     model: str,
@@ -82,13 +127,7 @@ async def extract_document(
 ) -> DocCall:
     """Never raises for API or parsing failures: they come back as DocCall.error,
     and the orchestrator treats that document's fields as unread (ESCALATE)."""
-    content = [
-        _image_block(image_path),
-        {
-            "type": "text",
-            "text": f"This page is a `{doc_type.value}`. Extract these fields.\n\n{prompt.sections[doc_type]}",
-        },
-    ]
+    content = _content(doc_type, image_path, prompt)
     start = time.perf_counter()
     try:
         response = await client.messages.parse(

@@ -1,0 +1,226 @@
+"""Metrics over saved RunResults and ground-truth labels. Pure code, no API.
+
+    python -m eval.metrics eval/results/<run_name> [--files subset40]
+
+Every rate is reported as {k, n, pct} so small denominators stay visible.
+A defect counts as caught when the file carries a flag with that code;
+LOW_CONF flags are not defect hits and are counted on their own.
+"""
+
+from __future__ import annotations
+
+import argparse
+import statistics
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+from agent.cost import load_pricing, request_cost_usd, to_inr
+from agent.orchestrator import RunResult
+from agent.schemas import Route, Severity
+from eval import DEV_FILES, label, load_results, subsets
+
+DEFECT_CODES = tuple(f"D{i}" for i in range(1, 12))
+ROUTES = (Route.READY, Route.RETURN, Route.ESCALATE)
+SHORT = {Route.READY: "READY", Route.RETURN: "RETURN", Route.ESCALATE: "ESCALATE"}
+LOW_CONF = "LOW_CONF"
+
+
+def ratio(k: int, n: int) -> dict:
+    return {"k": k, "n": n, "pct": round(100 * k / n, 1) if n else None}
+
+
+def fmt(r: dict) -> str:
+    return f"{r['k']}/{r['n']} = {r['pct']}%" if r["n"] else "n/a (0 files)"
+
+
+def expected_codes(file_id: str) -> set[str]:
+    return {d["code"] for d in label(file_id)["defects"]}
+
+
+def raised_codes(r: RunResult) -> set[str]:
+    return {f.code for f in r.decision.flags if f.code != LOW_CONF}
+
+
+def expected_route(file_id: str) -> Route:
+    return Route(label(file_id)["expected_route"])
+
+
+def low_conf_only_escalation(r: RunResult) -> bool:
+    """Escalated, and every escalate-severity flag is a low-confidence one."""
+    esc = [f for f in r.decision.flags if f.severity is Severity.ESCALATE]
+    return r.decision.route is Route.ESCALATE and bool(esc) and all(f.code == LOW_CONF for f in esc)
+
+
+def percentile(xs: list[float], q: int) -> float | None:
+    if not xs:
+        return None
+    if len(xs) == 1:
+        return xs[0]
+    return statistics.quantiles(sorted(xs), n=100, method="inclusive")[q - 1]
+
+
+def per_defect(results: list[RunResult]) -> dict[str, dict]:
+    out = {}
+    for code in DEFECT_CODES:
+        has = [r for r in results if code in expected_codes(r.file_id)]
+        flagged = [r for r in results if code in raised_codes(r)]
+        tp = sum(code in raised_codes(r) for r in has)
+        out[code] = {"recall": ratio(tp, len(has)),
+                     "precision": ratio(sum(code in expected_codes(r.file_id) for r in flagged), len(flagged))}
+    return out
+
+
+def confusion(results: list[RunResult]) -> dict[str, dict[str, int]]:
+    m = {SHORT[e]: {SHORT[p]: 0 for p in ROUTES} for e in ROUTES}
+    for r in results:
+        m[SHORT[expected_route(r.file_id)]][SHORT[r.decision.route]] += 1
+    return m
+
+
+def cost(results: list[RunResult], pricing: dict | None = None) -> dict:
+    """₹ per file as run (batch discount applied for batch runs), plus what the
+    same tokens would cost live."""
+    pricing = pricing or load_pricing()
+    inr = [float(r.cost_inr) for r in results]
+    live = [float(to_inr(sum((request_cost_usd(d.usage, r.model, pricing) for d in r.documents), Decimal(0)),
+                         pricing)) for r in results]
+    return {
+        "batch": all(r.batch for r in results) if results else None,
+        "inr_per_file": {"mean": _round(statistics.fmean(inr) if inr else None), "median": _round(percentile(inr, 50)),
+                         "p90": _round(percentile(inr, 90))},
+        "inr_total": _round(sum(inr)),
+        "usd_total": _round(float(sum((r.cost_usd for r in results), Decimal(0))), 4),
+        "live_equivalent_inr_per_file_mean": _round(statistics.fmean(live) if live else None),
+        "tokens_per_file_mean": {
+            "input": round(statistics.fmean(r.usage.input_tokens for r in results)) if results else None,
+            "output": round(statistics.fmean(r.usage.output_tokens for r in results)) if results else None,
+        },
+    }
+
+
+def _round(x: float | None, nd: int = 3) -> float | None:
+    return None if x is None else round(x, nd)
+
+
+def latency(results: list[RunResult]) -> dict | None:
+    """Live runs only: batch latency is queue time, not agent latency."""
+    live = [r.latency_s for r in results if not r.batch]
+    if not live:
+        return None
+    return {"n": len(live), "median_s": _round(percentile(live, 50), 1), "p90_s": _round(percentile(live, 90), 1),
+            "max_s": _round(max(live), 1)}
+
+
+def summarise(results: list[RunResult]) -> dict:
+    n = len(results)
+    clean = [r for r in results if not expected_codes(r.file_id)]
+    traps = [r for r in clean if label(r.file_id)["d2v_trap"]]
+    returned = [r for r in results if r.decision.route is Route.RETURN]
+    escalated = [r for r in results if r.decision.route is Route.ESCALATE]
+    errored = [r for r in results if any(d.error for d in r.documents)]
+    return {
+        "files": n,
+        "route_accuracy": ratio(sum(r.decision.route is expected_route(r.file_id) for r in results), n),
+        "confusion": confusion(results),
+        "per_defect": per_defect(results),
+        "defect_recall_overall": ratio(
+            sum(len(expected_codes(r.file_id) & raised_codes(r)) for r in results),
+            sum(len(expected_codes(r.file_id)) for r in results)),
+        "clean_files": {
+            "any_defect_flag": ratio(sum(bool(raised_codes(r)) for r in clean), len(clean)),
+            "not_routed_ready": ratio(sum(r.decision.route is not Route.READY for r in clean), len(clean)),
+            "d2v_trap_false_d2": ratio(sum("D2" in raised_codes(r) for r in traps), len(traps)),
+        },
+        "return_precision": {
+            "strict": ratio(sum(expected_route(r.file_id) is Route.RETURN for r in returned), len(returned)),
+            "lenient": ratio(sum(expected_route(r.file_id) is not Route.READY for r in returned), len(returned)),
+        },
+        "escalation_rate": ratio(len(escalated), n),
+        "escalation_low_conf_only": ratio(sum(low_conf_only_escalation(r) for r in results), n),
+        "files_with_extraction_errors": ratio(len(errored), n),
+        "cost": cost(results) if results else None,
+        "latency": latency(results),
+    }
+
+
+def headline(results: list[RunResult]) -> dict:
+    """All files, and without the Stage 3 development files."""
+    return {"all": summarise(results),
+            "excl_dev": summarise([r for r in results if r.file_id not in DEV_FILES]),
+            "dev_files_in_run": sorted({r.file_id for r in results} & DEV_FILES)}
+
+
+def per_file(results: list[RunResult]) -> list[dict]:
+    rows = []
+    for r in results:
+        lb = label(r.file_id)
+        rows.append({
+            "file_id": r.file_id,
+            "dev": r.file_id in DEV_FILES,
+            "difficulty": lb["difficulty"],
+            "language": lb["language"],
+            "expected": SHORT[expected_route(r.file_id)],
+            "agent": SHORT[r.decision.route],
+            "correct": r.decision.route is expected_route(r.file_id),
+            "expected_defects": sorted(expected_codes(r.file_id), key=lambda c: int(c[1:])),
+            "d2v_trap": lb["d2v_trap"],
+            "flags": sorted({f.code for f in r.decision.flags}),
+            "cost_inr": float(r.cost_inr),
+            "latency_s": None if r.batch else r.latency_s,
+        })
+    return rows
+
+
+# --- text output --------------------------------------------------------------------
+
+def render(s: dict, title: str) -> str:
+    lines = [f"### {title} ({s['files']} files)", "",
+             f"- Route accuracy: {fmt(s['route_accuracy'])}",
+             f"- Defect recall (all defects): {fmt(s['defect_recall_overall'])}",
+             f"- Clean files with any defect flag: {fmt(s['clean_files']['any_defect_flag'])}; "
+             f"not routed READY: {fmt(s['clean_files']['not_routed_ready'])}",
+             f"- D2v traps falsely flagged D2: {fmt(s['clean_files']['d2v_trap_false_d2'])}",
+             f"- Return precision: strict {fmt(s['return_precision']['strict'])}; "
+             f"lenient {fmt(s['return_precision']['lenient'])}",
+             f"- Escalation rate: {fmt(s['escalation_rate'])} (low confidence only: {fmt(s['escalation_low_conf_only'])})",
+             f"- Files with an extraction error: {fmt(s['files_with_extraction_errors'])}"]
+    if c := s["cost"]:
+        lines.append(f"- ₹ per file: mean {c['inr_per_file']['mean']}, median {c['inr_per_file']['median']}, "
+                     f"p90 {c['inr_per_file']['p90']} ({'batch, discount applied' if c['batch'] else 'live'}; "
+                     f"live-equivalent mean ₹{c['live_equivalent_inr_per_file_mean']}); total ₹{c['inr_total']} "
+                     f"(${c['usd_total']})")
+    if lat := s["latency"]:
+        lines.append(f"- Latency per file (live, n={lat['n']}): median {lat['median_s']}s, p90 {lat['p90_s']}s")
+    lines += ["", "| Expected ↓ / Agent → | " + " | ".join(SHORT[p] for p in ROUTES) + " |",
+              "|---|" + "---|" * len(ROUTES)]
+    for e, row in s["confusion"].items():
+        lines.append(f"| {e} | " + " | ".join(str(v) for v in row.values()) + " |")
+    lines += ["", "| Defect | Recall | Precision |", "|---|---|---|"]
+    for code, m in s["per_defect"].items():
+        lines.append(f"| {code} | {fmt(m['recall'])} | {fmt(m['precision'])} |")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m eval.metrics", description=__doc__.splitlines()[0])
+    parser.add_argument("run_dir", type=Path)
+    parser.add_argument("--files", help="restrict to a file set from eval/subsets.json")
+    args = parser.parse_args(argv)
+    results = load_results(args.run_dir)
+    if args.files:
+        keep = set(subsets.get(args.files))
+        results = [r for r in results if r.file_id in keep]
+    if not results:
+        print(f"no results in {args.run_dir}", file=sys.stderr)
+        return 1
+    h = headline(results)
+    print(render(h["all"], "All files"))
+    if h["dev_files_in_run"]:
+        print()
+        print(render(h["excl_dev"], f"Excluding dev files {', '.join(h['dev_files_in_run'])}"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

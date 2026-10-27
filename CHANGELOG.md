@@ -22,5 +22,19 @@
   get the same routes and flags as before.
 
 ### Added
+- **Stage 4 eval harness** (`eval/`), run against saved results without the API except in `run_eval`:
+  - `run_eval`: Message Batches runs for metrics (batch discount applied) and live runs
+    for latency. Resumable: a submitted batch is polled again, never resubmitted, and
+    requests that error or expire are retried in follow-up batches. Every run prints a
+    ₹/USD estimate and needs a typed "yes"; it is refused above `--max-usd` or above the
+    `--budget-usd` total (default $10).
+  - `subsets`: fixed-seed file sets (`latency12`, `sonnet_latency4`, `subset40`).
+  - `metrics`, `calibration` (writes the threshold only with `--write`), `failures`
+    (one cause per wrong decision, plus a language × difficulty table), and `report`
+    (`--snapshot v1` never overwrites).
+- `agent.client.build_batch_params` / `parse_batch_message` and
+  `agent.orchestrator.assemble`: batch requests are the same requests as live ones
+  (checked in a test), and go through the same decision and cost code. `RunResult`
+  gains `batch` and `batch_id`.
 - `python -m agent.run --from-logs [<file_id> ...]` builds the comparison
   table from the run logs in `runs/` without calling the API.
