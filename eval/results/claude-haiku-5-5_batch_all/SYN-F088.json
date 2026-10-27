@@ -1,0 +1,675 @@
+{
+  "run_id": "20261027T115421236586Z_SYN-F088_claude-haiku-5-5",
+  "file_id": "SYN-F088",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-27T11:54:21.236586Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24761,
+    "output_tokens": 6990,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002986",
+  "cost_inr": "0.2830",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5474,
+        "output_tokens": 669,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0418",
+      "request_id": "msg_011CgSh8pcEtHKGkna6tdjav",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4613,
+        "output_tokens": 180,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0261",
+      "request_id": "msg_011CgSh94jJBWwM8dpVVmb3E",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 728,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0391",
+      "request_id": "msg_011CgSh6QEUiFEcJiwkNmVN7",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 4652,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.1344",
+      "request_id": "msg_011CgSh8jccDQnhnJqpACwWR",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 761,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0416",
+      "request_id": "msg_011CgSh8kkZgkZ6ja6koGyrt",
+      "stop_reason": "end_turn",
+      "error": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F088",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Subrata Mondal",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name box",
+            "raw_text": "Subrata Mondal"
+          },
+          "dob": {
+            "value": "1976-08-30",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth box",
+            "raw_text": "30/08/1976"
+          },
+          "address": {
+            "value": "H.No. 80, Ward 6, Village Domkal, District Murshidabad, West Bengal 742251",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address box",
+            "raw_text": "H.No. 80, Ward 6, Village Domkal, District Murshidabad, West Bengal 742251"
+          },
+          "loan_amount": {
+            "value": 75000,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 75,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Subrata M.",
+            "confidence": 0.93,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Subrata M."
+          },
+          "dob": {
+            "value": "1976-08-30",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "30/08/1976"
+          },
+          "id_number": {
+            "value": "SYN-23014943",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-23014943"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Subrata Mondal",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name box, top of page",
+            "raw_text": "Subrata Mondal"
+          },
+          "address": {
+            "value": "H.No. 80, Ward 6, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251",
+            "confidence": 0.92,
+            "source_doc": "address_proof",
+            "source_hint": "supply address box",
+            "raw_text": "H.No. 80, Ward 6, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "The amount column is misaligned with its labels: 17 sits on the Total payable row, while 244 appears on an unlabelled row beneath it. The line items sum to 244, so this looks like a layout offset rather than an altered figure.",
+            "confidence": 0.35
+          }
+        ],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Subrata M.",
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Subrata M."
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-05-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": null,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-05",
+                "particulars": "ATM WDL",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 2040,
+                "confidence": 0.6
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-19",
+                "particulars": "BY CASH",
+                "withdrawal": 1940,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-19",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 2800,
+                "balance": 2900,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-22",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": 480,
+                "deposit": null,
+                "balance": 2420,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-26",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1470,
+                "balance": 3890,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-29",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1140,
+                "balance": 5030,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 4290,
+                "balance": 9320,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-11",
+                "particulars": "UPI/DR",
+                "withdrawal": 5690,
+                "deposit": null,
+                "balance": 3630,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-14",
+                "particulars": "BY CASH",
+                "withdrawal": 780,
+                "deposit": null,
+                "balance": 2850,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 8530,
+                "balance": 11380,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-23",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 2090,
+                "balance": 13470,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 1880,
+                "deposit": null,
+                "balance": 11590,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": 1430,
+                "deposit": null,
+                "balance": 10160,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-03",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2000,
+                "balance": 12160,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 1090,
+                "balance": 13250,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-07",
+                "particulars": "BY CASH",
+                "withdrawal": 1960,
+                "deposit": null,
+                "balance": 11290,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 2220,
+                "balance": 13510,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "CASH WDL",
+                "withdrawal": 1640,
+                "deposit": null,
+                "balance": 11870,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-20",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": 2830,
+                "deposit": null,
+                "balance": 9040,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3520,
+                "balance": 12560,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 2510,
+                "balance": 15070,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "CASH WDL",
+                "withdrawal": 3470,
+                "deposit": null,
+                "balance": 11600,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-05",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": 5450,
+                "deposit": null,
+                "balance": 6150,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-21",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 4510,
+                "balance": 10660,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "CASH WDL",
+                "withdrawal": null,
+                "deposit": 5040,
+                "balance": 15700,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": null,
+                "particulars": "",
+                "withdrawal": 3470,
+                "deposit": null,
+                "balance": 12230,
+                "confidence": 0.4
+              }
+            ],
+            "confidence": 0.4,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              5410,
+              14910,
+              11340,
+              9550
+            ],
+            "confidence": 0.4,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (05/2026: ₹5,410; 06/2026: ₹14,910; 07/2026: ₹11,340; 08/2026: ₹9,550)",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "An undated trailing line shows withdrawal 3,470.00 and balance 12,230.00 below the 22-08-26 CASH WDL row, with no date or particulars printed.",
+            "confidence": 0.5
+          },
+          {
+            "kind": "other",
+            "field": "transactions",
+            "description": "The 05-05-26 ATM WDL row shows a balance of 2,040.00 but no amount in the withdrawal or deposit column.",
+            "confidence": 0.4
+          }
+        ],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 11600,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, bottom of members table",
+            "raw_text": "₹ 11,600"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Subrata Mondal",
+                "relation": "Self",
+                "age": 50,
+                "occupation": "dairy farming",
+                "monthly_income": 3300
+              },
+              {
+                "name": "Rupali Mondal",
+                "relation": "Spouse",
+                "age": 45,
+                "occupation": "dairy farming",
+                "monthly_income": 6600
+              },
+              {
+                "name": "Tapan Mondal",
+                "relation": "Parent-in-law",
+                "age": 76,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Mousumi Mondal",
+                "relation": "Parent-in-law",
+                "age": 83,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Biswajit Mondal",
+                "relation": "Sibling",
+                "age": 57,
+                "occupation": "small farming",
+                "monthly_income": 1700
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F088",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "monthly_inflows on the passbook was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "[5410, 14910, 11340, 9550]",
+            "detail": "confidence 0.40 < threshold 0.75"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "monthly_inflows on the passbook was read with low confidence; a reviewer should check it."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,39,200",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,39,200 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,600",
+            "detail": "₹11,600/month × 12 = ₹1,39,200/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,943.33/month (34.0%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,943.33, 34.0% of household income of ₹11,600; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹910",
+            "detail": "This loan: ₹910 weekly × 52/12 = ₹3,943.33/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,600",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹75,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹75,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹75,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "50 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 50 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1976-08-30",
+            "detail": "age on 2026-09-01: 50"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "11.2%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹11,600/month but passbook inflows average ₹10,302.50/month (11.2% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,600",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹5,410, ₹14,910, ₹11,340, ₹9,550",
+            "detail": "mean ₹10,302.50/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_015DqXeK8SjadsqNiLbRL6a5",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261027T115421236586Z_SYN-F088_claude-haiku-5-5.json"
+}

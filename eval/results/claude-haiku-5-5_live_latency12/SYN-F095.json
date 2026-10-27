@@ -1,0 +1,854 @@
+{
+  "run_id": "20261027T114706761597Z_SYN-F095_claude-haiku-5-5",
+  "file_id": "SYN-F095",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-27T11:47:06.761597Z",
+  "latency_s": 22.037,
+  "usage": {
+    "input_tokens": 24705,
+    "output_tokens": 9059,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.007000",
+  "cost_inr": "0.6635",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 5.782,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 748,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0868",
+      "request_id": "req_011CgSgqQhqniHmEHMWUBs8R",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 2.678,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0516",
+      "request_id": "req_011CgSgqRftS7JyaYtxRoVuA",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 6.499,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 849,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0839",
+      "request_id": "req_011CgSgqRnLaCTXSA2gp32mj",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 22.007,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 6220,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.3430",
+      "request_id": "req_011CgSgqRqoQfvBmenRiKz3G",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 6.346,
+      "usage": {
+        "input_tokens": 5037,
+        "output_tokens": 1065,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0982",
+      "request_id": "req_011CgSgqRk6gf8uaMf6o4rTp",
+      "stop_reason": "end_turn",
+      "error": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F095",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "संगीता देवी",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name box",
+            "raw_text": "संगीता देवी"
+          },
+          "dob": {
+            "value": "1995-10-06",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth box",
+            "raw_text": "06/10/1995"
+          },
+          "address": {
+            "value": "मकान नं. 142, वार्ड 13, ग्राम भगवानपुर, जिला नालंदा, बिहार 803175",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address box",
+            "raw_text": "मकान नं. 142, वार्ड 13, ग्राम भगवानपुर, जिला नालंदा, बिहार 803175"
+          },
+          "loan_amount": {
+            "value": 55000,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 55,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature (संगीता) in applicant signature box"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Sangita Devi",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "name field, top of card body",
+            "raw_text": "Sangita Devi"
+          },
+          "dob": {
+            "value": "1995-10-06",
+            "confidence": 0.93,
+            "source_doc": "identity",
+            "source_hint": "date of birth field, middle of card",
+            "raw_text": "06/10/1995"
+          },
+          "id_number": {
+            "value": "SYN-90767080",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "large number at bottom of card",
+            "raw_text": "SYN-90767080"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Sangita Devi",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name box, top of account details",
+            "raw_text": "Sangita Devi"
+          },
+          "address": {
+            "value": "H.No. 142, Ward 13, Vill- Bhagwanpur, Dist- Nalanda, Bihar - 803175",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "supply address row, account details box",
+            "raw_text": "H.No. 142, Ward 13, Vill- Bhagwanpur, Dist- Nalanda, Bihar - 803175"
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "Amount column is hard to align with row labels: 710 sits beside the 158 kWh units entry, the Electricity duty row shows 910 with no separate duty figure, and Total payable is blank. The three amounts 710, 136 and 64 sum to 910, which matches the 'Pay by' figure.",
+            "confidence": 0.3
+          }
+        ],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Sangita Devi",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "top left, account holder line",
+            "raw_text": "Sangita Devi"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-03-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": 700,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-01",
+                "particulars": "CASH WDL",
+                "withdrawal": null,
+                "deposit": 1510,
+                "balance": 1610,
+                "confidence": 0.7
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-03",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 430,
+                "balance": 2040,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-05",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 570,
+                "balance": 2610,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-07",
+                "particulars": "BY CASH",
+                "withdrawal": 2510,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-07",
+                "particulars": "ATM WDL",
+                "withdrawal": null,
+                "deposit": 2500,
+                "balance": 2600,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-20",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5530,
+                "balance": 8130,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-27",
+                "particulars": "BY CASH",
+                "withdrawal": 1080,
+                "deposit": null,
+                "balance": 7050,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-28",
+                "particulars": "ATM WDL",
+                "withdrawal": null,
+                "deposit": 5820,
+                "balance": 12870,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-06",
+                "particulars": "BY CASH",
+                "withdrawal": 2490,
+                "deposit": null,
+                "balance": 10380,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 4920,
+                "deposit": null,
+                "balance": 5460,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 1290,
+                "deposit": null,
+                "balance": 4170,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-20",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 4360,
+                "balance": 8530,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-23",
+                "particulars": "UPI/CR",
+                "withdrawal": 18,
+                "deposit": null,
+                "balance": 8512,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": null,
+                "deposit": 8950,
+                "balance": 17462,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-06",
+                "particulars": "UPI/CR",
+                "withdrawal": 2960,
+                "deposit": null,
+                "balance": 14502,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 760,
+                "deposit": null,
+                "balance": 13742,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-10",
+                "particulars": "UPI/DR",
+                "withdrawal": 5770,
+                "deposit": null,
+                "balance": 7972,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-16",
+                "particulars": "UPI/DR",
+                "withdrawal": 540,
+                "deposit": null,
+                "balance": 7432,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-24",
+                "particulars": "ATM WDL",
+                "withdrawal": null,
+                "deposit": 1600,
+                "balance": 9032,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-25",
+                "particulars": "UPI/CR",
+                "withdrawal": 15,
+                "deposit": null,
+                "balance": 9017,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": null,
+                "deposit": 4040,
+                "balance": 13057,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-02",
+                "particulars": "UPI/CR",
+                "withdrawal": 8580,
+                "deposit": null,
+                "balance": 4477,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-02",
+                "particulars": "CASH WDL",
+                "withdrawal": null,
+                "deposit": 3050,
+                "balance": 7527,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-07",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1830,
+                "balance": 9357,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1840,
+                "balance": 11197,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-16",
+                "particulars": "UPI/CR",
+                "withdrawal": 2160,
+                "deposit": null,
+                "balance": 9037,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-20",
+                "particulars": "CASH WDL",
+                "withdrawal": 22,
+                "deposit": null,
+                "balance": 9015,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": null,
+                "deposit": 1910,
+                "balance": 10925,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-07",
+                "particulars": "UPI/CR",
+                "withdrawal": 2830,
+                "deposit": null,
+                "balance": 8095,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-13",
+                "particulars": "ATM WDL",
+                "withdrawal": null,
+                "deposit": 2070,
+                "balance": 10165,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-14",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 3130,
+                "balance": 13295,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2240,
+                "balance": 15535,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "UPI/CR",
+                "withdrawal": 6160,
+                "deposit": null,
+                "balance": 9375,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-20",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 1300,
+                "balance": 10675,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-28",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2500,
+                "balance": 13175,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 780,
+                "balance": 13955,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2410,
+                "balance": 16365,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-07",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 1780,
+                "balance": 18145,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-13",
+                "particulars": "BY CASH",
+                "withdrawal": 1270,
+                "deposit": null,
+                "balance": 16875,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-18",
+                "particulars": "UPI/DR",
+                "withdrawal": 5200,
+                "deposit": null,
+                "balance": 11675,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-19",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": 3610,
+                "balance": 15285,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-25",
+                "particulars": "BY CASH",
+                "withdrawal": 1050,
+                "deposit": null,
+                "balance": 14235,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "ATM WDL",
+                "withdrawal": 12,
+                "deposit": null,
+                "balance": 14223,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 2790,
+                "deposit": null,
+                "balance": 11433,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "UPI/DR",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": null,
+                "confidence": 0.4
+              }
+            ],
+            "confidence": 0.4,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              16360,
+              13310,
+              5640,
+              8630,
+              11240,
+              8580
+            ],
+            "confidence": 0.0,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (03/2026: ₹16,360; 04/2026: ₹13,310; 05/2026: ₹5,640; 06/2026: ₹8,630; 07/2026: ₹11,240; 08/2026: ₹8,580); running balance does not reconcile: row 46: balance unreadable",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "transactions",
+            "description": "A figure of 800.00 appears in the balance column above the B/F OPENING BALANCE row with no matching particulars; the opening row balance reads 100.00 (800.00 less 700.00 withdrawal).",
+            "confidence": 0.4
+          },
+          {
+            "kind": "other",
+            "field": "transactions",
+            "description": "Row dated 01-03-26 is particularised as CASH WDL but its amount 1,510.00 sits in the deposit column; the balance 1,610.00 is consistent with a credit.",
+            "confidence": 0.4
+          },
+          {
+            "kind": "other",
+            "field": "transactions",
+            "description": "Final row dated 31-08-26 (UPI/DR) shows no withdrawal, deposit or balance figure; the cells appear blank.",
+            "confidence": 0.5
+          }
+        ],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 11200,
+            "confidence": 0.85,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, bottom right",
+            "raw_text": "₹ 11,200"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "संगीता देवी",
+                "relation": "स्वयं",
+                "age": 30,
+                "occupation": "चाम की दुकान",
+                "monthly_income": 9000
+              },
+              {
+                "name": "मनोज कुमार",
+                "relation": "जीवनसाथी",
+                "age": 35,
+                "occupation": "ऑटो रिक्शा चालक",
+                "monthly_income": 2200
+              },
+              {
+                "name": "रिकू देवी",
+                "relation": "संतान",
+                "age": 10,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "सुनीता कुमारी",
+                "relation": "संतान",
+                "age": 4,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "रमेश कुमार",
+                "relation": "संतान",
+                "age": 9,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.85,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F095",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "monthly_inflows on the passbook was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "[16360, 13310, 5640, 8630, 11240, 8580]",
+            "detail": "confidence 0.00 < threshold 0.75"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "monthly_inflows on the passbook was read with low confidence; a reviewer should check it."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,34,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,34,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,200",
+            "detail": "₹11,200/month × 12 = ₹1,34,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,640/month (32.5%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,640, 32.5% of household income of ₹11,200; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹840",
+            "detail": "This loan: ₹840 weekly × 52/12 = ₹3,640/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,200",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹55,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹55,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹55,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "30 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 30 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1995-10-06",
+            "detail": "age on 2026-09-18: 30"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "5.1%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹11,200/month but passbook inflows average ₹10,626.67/month (5.1% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹11,200",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹16,360, ₹13,310, ₹5,640, ₹8,630, ₹11,240, ₹8,580",
+            "detail": "mean ₹10,626.67/month over 6 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": false,
+  "batch_id": null,
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261027T114706761597Z_SYN-F095_claude-haiku-5-5.json"
+}

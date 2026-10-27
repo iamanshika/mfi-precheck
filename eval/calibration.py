@@ -199,6 +199,41 @@ def two_fold(scores: list[FieldScore]) -> list[dict]:
     return out
 
 
+def _by_field(scores: list[FieldScore]) -> dict[str, dict]:
+    return {f"{d}.{n}": _acc([s for s in scores if s.doc == d and s.field == n])
+            for d, n in sorted({(s.doc, s.field) for s in scores})}
+
+
+def decision(scores: list[FieldScore], buckets_: list[dict], tradeoff_: list[dict], rule_pick: float | None,
+             kept: float) -> dict:
+    """The evidence behind keeping `kept` rather than the cumulative rule's pick:
+    how much the top bucket carries the average, what lowering would let
+    through, and which wrong fields still pass at `kept`."""
+    top = [s for s in scores if s.confidence >= BUCKETS[-1][0]]
+    lower = rule_pick if rule_pick is not None and rule_pick < kept else None
+    newly = [s for s in scores if lower is not None and lower <= s.confidence < kept]
+    silent = [s for s in scores if s.confidence >= kept and not s.correct]
+    rows = {row["threshold"]: row for row in tradeoff_}
+    return {
+        "kept": kept,
+        "rule_pick": rule_pick,
+        "top_bucket": {"from": BUCKETS[-1][0], "share": ratio_of(len(top), len(scores)), **_acc(top)},
+        "buckets_below_top": [b for b in buckets_ if b["n"] and b["bucket"] != buckets_[-1]["bucket"]],
+        "newly_passing_if_lowered": {"to": lower, **_acc(newly),
+                                     "by_field": _by_field(newly)},
+        "silent_errors_at_kept": {"n": len(silent), "by_field": {k: v["n"] for k, v in _by_field(silent).items()},
+                                  "examples": [{"file_id": s.file_id, "field": f"{s.doc}.{s.field}",
+                                                "confidence": s.confidence, "extracted": s.extracted, "true": s.true}
+                                               for s in sorted(silent, key=lambda s: -s.confidence)]},
+        "tradeoff_kept": rows.get(kept),
+        "tradeoff_rule_pick": rows.get(rule_pick) if rule_pick is not None else None,
+    }
+
+
+def ratio_of(k: int, n: int) -> float | None:
+    return round(k / n, 4) if n else None
+
+
 def calibrate(results: list[RunResult], cfg: PolicyConfig | None = None, data_dir: Path | None = None) -> dict:
     cfg = cfg or load_policy_config()
     scores = [s for r in results for s in score_fields(r, cfg)]
@@ -206,19 +241,20 @@ def calibrate(results: list[RunResult], cfg: PolicyConfig | None = None, data_di
     for lang in ("en", "hi"):
         for diff in ("easy", "medium", "hard"):
             by_lang_diff[f"{lang}/{diff}"] = _acc([s for s in scores if s.language == lang and s.difficulty == diff])
+    bks, trade, pick = buckets(scores), tradeoff(results, scores, cfg, data_dir), recommend(scores)
     return {
         "models": sorted({r.model for r in results}),
         "files": len(results),
         "target_accuracy": TARGET_ACCURACY,
         "current_threshold": cfg.confidence_threshold,
         "fields": _acc(scores),
-        "buckets": buckets(scores),
-        "by_field": {f"{d}.{n}": _acc([s for s in scores if s.doc == d and s.field == n])
-                     for d, n in sorted({(s.doc, s.field) for s in scores})},
+        "buckets": bks,
+        "by_field": _by_field(scores),
         "by_language_difficulty": by_lang_diff,
-        "recommended_threshold": recommend(scores),
+        "recommended_threshold": pick,
         "two_fold": two_fold(scores),
-        "tradeoff": tradeoff(results, scores, cfg, data_dir),
+        "tradeoff": trade,
+        "decision": decision(scores, bks, trade, pick, cfg.confidence_threshold),
         "scores": [asdict(s) for s in scores],
     }
 
@@ -264,6 +300,54 @@ def render(c: dict) -> str:
                                            f"{f['held_out_accuracy_at_or_above']['accuracy']}" for f in c["two_fold"]),
               "", "Field accuracy by language/difficulty: " + ", ".join(
                   f"{k} {v['accuracy']:.1%} (n={v['n']})" for k, v in c["by_language_difficulty"].items() if v["n"])]
+    if d := c.get("decision"):
+        lines += ["", render_decision(d, c["target_accuracy"])]
+    return "\n".join(lines)
+
+
+def _pct(x: float | None) -> str:
+    return "–" if x is None else f"{x:.1%}"
+
+
+def render_decision(d: dict, target: float) -> str:
+    kept, pick = d["kept"], d["rule_pick"]
+    lines = ["### Threshold decision", ""]
+    if pick == kept:
+        lines.append(f"The threshold is {kept}, which is also the cumulative rule's pick.")
+        return "\n".join(lines)
+    top, below = d["top_bucket"], d["buckets_below_top"]
+    lines += [
+        f"The threshold stays at **{kept}**. The cumulative rule (lowest threshold with ≥ {target:.0%} accuracy "
+        f"at or above it) picks {pick}; that pick was reviewed and not adopted.",
+        "",
+        f"- **Why the cumulative rule misleads here.** It averages every field at or above the threshold, and "
+        f"{top['n']} of {top['n'] + sum(b['n'] for b in below)} fields ({_pct(top['share'])}) sit at "
+        f"{top['from']} or above, where accuracy is {_pct(top['accuracy'])}. That bucket carries the average, "
+        f"while the buckets below it are "
+        + ", ".join(f"{_pct(b['accuracy'])} ({b['bucket']}, n={b['n']})" for b in below) + " accurate."
+        + (f" Bucket by bucket, no confidence band below {top['from']} reaches {target:.0%}."
+           if all(b["accuracy"] < target for b in below) else ""),
+    ]
+    nl = d["newly_passing_if_lowered"]
+    if nl["to"] is not None:
+        lines.append(
+            f"- **What lowering to {nl['to']} would let through.** {nl['n']} more fields would pass without "
+            f"escalation, {nl['n'] - nl['correct']} of them wrong: "
+            + ", ".join(f"{k} {v['n'] - v['correct']} wrong of {v['n']}" for k, v in nl["by_field"].items()) + ".")
+    s = d["silent_errors_at_kept"]
+    lines.append(f"- **What still passes at {kept}.** {s['n']} wrong fields are confident enough to pass: "
+                 + ", ".join(f"{k} {v}" for k, v in s["by_field"].items()) + ". Examples: "
+                 + "; ".join(f"{e['file_id']} {e['field']} read \"{e['extracted'][:40]}\" for \"{e['true'][:40]}\" "
+                             f"at {e['confidence']:.2f}" for e in s["examples"][:3]) + ".")
+    tk, tp = d["tradeoff_kept"], d["tradeoff_rule_pick"]
+    if tk and tp:
+        lines.append(
+            f"- **Trade-off, measured by re-routing.** At {pick}: route accuracy {_pct(tp['route_accuracy'])}, "
+            f"escalation {_pct(tp['escalation_rate'])}, {tp['ready_files_with_silent_error']} READY files with a "
+            f"silent error. At {kept}: route accuracy {_pct(tk['route_accuracy'])}, escalation "
+            f"{_pct(tk['escalation_rate'])}, {tk['ready_files_with_silent_error']} READY files with a silent error. "
+            f"Lowering buys fewer escalations at the price of {tp['silent_errors'] - tk['silent_errors']} more wrong "
+            "values reaching the rules unflagged; the threshold is kept until extraction itself improves.")
     return "\n".join(lines)
 
 

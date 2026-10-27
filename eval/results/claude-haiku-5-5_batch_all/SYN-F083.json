@@ -1,0 +1,575 @@
+{
+  "run_id": "20261027T115421228639Z_SYN-F083_claude-haiku-5-5",
+  "file_id": "SYN-F083",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-27T11:54:21.228639Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24593,
+    "output_tokens": 4670,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002397",
+  "cost_inr": "0.2272",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 966,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0486",
+      "request_id": "msg_011CgSh5YoPj7fBtiC3fecfp",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 251,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0275",
+      "request_id": "msg_011CgSh5WLK9J8BjygFU3NMy",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 208,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0265",
+      "request_id": "msg_011CgSh5Wm733KwM2zivPucg",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2274,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0780",
+      "request_id": "msg_011CgSh5W6BA1kpgjpLrgfT3",
+      "stop_reason": "end_turn",
+      "error": null
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 971,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0466",
+      "request_id": "msg_011CgSh5dXesEojLnju9qpRx",
+      "stop_reason": "end_turn",
+      "error": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F083",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "दिनेश कुमार पाल",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "दिनेश कुमार पाल"
+          },
+          "dob": {
+            "value": "1976-10-15",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "15/10/1976"
+          },
+          "address": {
+            "value": "मकान नं. 55, वार्ड 7, ग्राम कल्याणपुर, जिला बाराबंकी, उत्तर प्रदेश 225290",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "मकान नं. 55, वार्ड 7, ग्राम कल्याणपुर, जिला बाराबंकी, उत्तर प्रदेश 225290"
+          },
+          "loan_amount": {
+            "value": 55000,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 55,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "thumb impression"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Dinesh Kumar P.",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Dinesh Kumar P."
+          },
+          "dob": {
+            "value": "1976-10-15",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "15/10/1976"
+          },
+          "id_number": {
+            "value": "SYN-62055582",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-62055582"
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "A horizontal grey smear/blur crosses the card over the address block; likely scan noise rather than an alteration.",
+            "confidence": 0.5
+          }
+        ],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Dinesh Kumar Pal",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top box",
+            "raw_text": "Dinesh Kumar Pal"
+          },
+          "address": {
+            "value": "H.No. 55, Ward 7, Vill- Kalyanpur, Dist- Barabanki, Uttar Pradesh - 225290",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field",
+            "raw_text": "H.No. 55, Ward 7, Vill- Kalyanpur, Dist- Barabanki, Uttar Pradesh - 225290"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Dinesh Kumar Pal",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "top left, account holder line",
+            "raw_text": "Dinesh Kumar Pal"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 4300,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-02",
+                "particulars": "UPI/DR",
+                "withdrawal": 2020,
+                "deposit": null,
+                "balance": 2280,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-17",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 10290,
+                "balance": 12570,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-23",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6030,
+                "balance": 18600,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 760,
+                "deposit": null,
+                "balance": 17840,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-29",
+                "particulars": "UPI/DR",
+                "withdrawal": 12690,
+                "deposit": null,
+                "balance": 5150,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 4400,
+                "balance": 9550,
+                "confidence": 0.94
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 2860,
+                "balance": 12410,
+                "confidence": 0.94
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "ATM WDL",
+                "withdrawal": 3090,
+                "deposit": null,
+                "balance": 9320,
+                "confidence": 0.94
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "UPI/DR",
+                "withdrawal": 9170,
+                "deposit": null,
+                "balance": 150,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 50,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-25",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3410,
+                "balance": 3510,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-29",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 10120,
+                "balance": 13630,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "UPI/DR",
+                "withdrawal": 1520,
+                "deposit": null,
+                "balance": 12110,
+                "confidence": 0.94
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-03",
+                "particulars": "UPI/DR",
+                "withdrawal": 12010,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 13310,
+                "balance": 13410,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4450,
+                "balance": 17860,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 12,
+                "deposit": null,
+                "balance": 17848,
+                "confidence": 0.94
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              16320,
+              20790,
+              17760
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹16,320; 07/2026: ₹20,790; 08/2026: ₹17,760)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 20800,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, Total household monthly income",
+            "raw_text": "₹20,800"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "दिनेश कुमार पाल",
+                "relation": "स्वयं",
+                "age": 49,
+                "occupation": "किराना दुकान",
+                "monthly_income": 12600
+              },
+              {
+                "name": "सुरेश पाल",
+                "relation": "माता-पिता",
+                "age": 77,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "सीमा पाल",
+                "relation": "माता-पिता",
+                "age": 84,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "राकेश पाल",
+                "relation": "भाई-बहन",
+                "age": 53,
+                "occupation": "बकरी पालन",
+                "monthly_income": 8200
+              },
+              {
+                "name": "अशोक पाल",
+                "relation": "संतान",
+                "age": 16,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F083",
+    "route": "READY_FOR_REVIEW",
+    "profile": "rbi_mfin",
+    "flags": [],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹2,49,600",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹2,49,600 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹20,800",
+            "detail": "₹20,800/month × 12 = ₹2,49,600/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹6,386.67/month (30.7%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹6,386.67, 30.7% of household income of ₹20,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹2,790",
+            "detail": "Synthetic NBFC Consumer Loan (retail): ₹2,790 monthly = ₹2,790/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹830",
+            "detail": "This loan: ₹830 weekly × 52/12 = ₹3,596.67/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹20,800",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹88,870",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹88,870; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹33,870",
+            "detail": "Synthetic NBFC Consumer Loan (retail)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹55,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "49 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 49 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1976-10-15",
+            "detail": "age on 2026-09-28: 49"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "12.1%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹20,800/month but passbook inflows average ₹18,290/month (12.1% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹20,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹16,320, ₹20,790, ₹17,760",
+            "detail": "mean ₹18,290/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_015DqXeK8SjadsqNiLbRL6a5",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261027T115421228639Z_SYN-F083_claude-haiku-5-5.json"
+}

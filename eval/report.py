@@ -64,6 +64,7 @@ def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None,
         "calibration": {k: v for k, v in cal.items() if k != "scores"},
         "failures": {"haiku": failures.analyse(hb, cfg)},
     }
+    hl: list[RunResult] = []
     if haiku_live:
         hl = load_results(haiku_live)
         runs["haiku_live"] = _run_meta(haiku_live, hl)
@@ -82,12 +83,47 @@ def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None,
     if sonnet_live:
         sl = load_results(sonnet_live)
         runs["sonnet_live"] = _run_meta(sonnet_live, sl)
-        report.setdefault("comparison", {})["sonnet_latency"] = {
-            **(metrics.latency(sl) or {}), "note": f"indicative only (n={len(sl)})"}
+        ids = {r.file_id for r in sl}
+        note = f"indicative only (n={len(sl)})"
+        comp = report.setdefault("comparison", {})
+        comp["sonnet_latency"] = {**(metrics.latency(sl) or {}), "note": note}
+        # The same few files side by side: Haiku from its batch run (routes) and
+        # its live run (latency), Sonnet from its live run.
+        comp["live_files"] = {
+            "files": sorted(ids), "note": note,
+            "haiku": metrics.summarise([r for r in hb if r.file_id in ids]),
+            "sonnet": metrics.summarise(sl),
+            "haiku_latency": metrics.latency([r for r in hl if r.file_id in ids]),
+            "per_file": [{"file_id": f, "expected": metrics.SHORT[metrics.expected_route(f)],
+                          "haiku": h["agent"], "sonnet": s_["agent"],
+                          "haiku_low_conf_only": h["low_conf_only"], "sonnet_low_conf_only": s_["low_conf_only"],
+                          "haiku_latency_s": next((r.latency_s for r in hl if r.file_id == f), None),
+                          "sonnet_latency_s": s_["latency_s"]}
+                         for f in sorted(ids)
+                         for h in [_file_row(hb, f)] for s_ in [_file_row(sl, f)]],
+        }
     return report
 
 
+def _file_row(results: list[RunResult], file_id: str) -> dict:
+    r = next(r for r in results if r.file_id == file_id)
+    return {"agent": metrics.SHORT[r.decision.route], "low_conf_only": metrics.low_conf_only_escalation(r),
+            "latency_s": None if r.batch else r.latency_s}
+
+
 # --- markdown -----------------------------------------------------------------------
+
+def _secs(x: float | None) -> str:
+    return "–" if x is None else f"{x:.1f}s"
+
+
+def _low_conf_rows(h: dict, s: dict) -> list[str]:
+    hb, sb = h["low_conf_breakdown"], s["low_conf_breakdown"]
+    return [f"| Low-confidence-only escalations | {_pct(h['escalation_low_conf_only'])} | "
+            f"{_pct(s['escalation_low_conf_only'])} |",
+            f"| Low-confidence triggers (files) | {metrics._counts(hb['by_trigger']) or 'none'} | "
+            f"{metrics._counts(sb['by_trigger']) or 'none'} |"]
+
 
 def _pct(r: dict) -> str:
     return metrics.fmt(r)
@@ -107,6 +143,9 @@ def render_md(rep: dict) -> str:
            "## Haiku: headline", "", metrics.render(h["all"], "claude-haiku-5-5, all files")]
     if h["dev_files_in_run"]:
         out += ["", metrics.render(h["excl_dev"], "claude-haiku-5-5, excluding dev files")]
+    if h["all"]["low_conf_breakdown"]["files"]:
+        out += ["", "### What drives the low-confidence escalations", "",
+                metrics.render_low_conf(h["all"]["low_conf_breakdown"], rows=True)]
     if lat := rep["haiku"].get("latency"):
         out += ["", f"**Latency** (live run, {lat['n']} files, one file at a time): median {lat['median_s']}s, "
                     f"p90 {lat['p90_s']}s, max {lat['max_s']}s."]
@@ -118,14 +157,35 @@ def render_md(rep: dict) -> str:
                     ("Escalation rate", "escalation_rate")]
             for name, key in rows:
                 out.append(f"| {name} | {_pct(comp['haiku'][key])} | {_pct(comp['sonnet'][key])} |")
+            out += _low_conf_rows(comp["haiku"], comp["sonnet"])
             out.append(f"| Clean files not routed READY | {_pct(comp['haiku']['clean_files']['not_routed_ready'])} | "
                        f"{_pct(comp['sonnet']['clean_files']['not_routed_ready'])} |")
             out.append(f"| Return precision (strict) | {_pct(comp['haiku']['return_precision']['strict'])} | "
                        f"{_pct(comp['sonnet']['return_precision']['strict'])} |")
             hc, sc = comp["haiku"]["cost"], comp["sonnet"]["cost"]
             out.append(f"| ₹ per file (batch, mean) | {hc['inr_per_file']['mean']} | {sc['inr_per_file']['mean']} |")
-        if sl := comp.get("sonnet_latency"):
-            out += ["", f"Sonnet latency, {sl['note']}: median {sl.get('median_s')}s, p90 {sl.get('p90_s')}s."]
+        if lf := comp.get("live_files"):
+            out += ["", f"## Haiku vs Sonnet on the {len(lf['files'])} live files: {lf['note']}", "",
+                    "Haiku routes come from its batch run and its latency from the live run; Sonnet's both come "
+                    "from its live run.", "",
+                    "| Metric | claude-haiku-5-5 | claude-sonnet-5-5 |", "|---|---|---|",
+                    f"| Route accuracy | {_pct(lf['haiku']['route_accuracy'])} | {_pct(lf['sonnet']['route_accuracy'])} |",
+                    f"| Escalation rate | {_pct(lf['haiku']['escalation_rate'])} | "
+                    f"{_pct(lf['sonnet']['escalation_rate'])} |"]
+            out += _low_conf_rows(lf["haiku"], lf["sonnet"])
+            hl_, sl_ = lf["haiku_latency"] or {}, comp["sonnet_latency"]
+            out += [f"| Latency median / max | {hl_.get('median_s')}s / {hl_.get('max_s')}s | "
+                    f"{sl_.get('median_s')}s / {sl_.get('max_s')}s |",
+                    f"| ₹ per file (live, mean) | {lf['haiku']['cost']['live_equivalent_inr_per_file_mean']} | "
+                    f"{lf['sonnet']['cost']['inr_per_file']['mean']} |",
+                    "", "| File | Expected | Haiku | Sonnet | Haiku latency | Sonnet latency |",
+                    "|---|---|---|---|---|---|"]
+            for row in lf["per_file"]:
+                def cell(model: str) -> str:
+                    lc = " (low confidence only)" if row[f"{model}_low_conf_only"] else ""
+                    return f"{row[model]}{' ✓' if row[model] == row['expected'] else ' ✗'}{lc}"
+                out.append(f"| {row['file_id']} | {row['expected']} | {cell('haiku')} | {cell('sonnet')} | "
+                           f"{_secs(row['haiku_latency_s'])} | {_secs(row['sonnet_latency_s'])} |")
     out += ["", "## Confidence calibration", "", calibration.render(rep["calibration"])]
     for model, a in rep["failures"].items():
         out += ["", f"## Failure analysis: {model}", "", failures.render(a)]

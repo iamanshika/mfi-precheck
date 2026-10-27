@@ -32,6 +32,15 @@
   - `metrics`, `calibration` (writes the threshold only with `--write`), `failures`
     (one cause per wrong decision, plus a language × difficulty table), and `report`
     (`--snapshot v1` never overwrites).
+- **Stage 4 Haiku runs** (`eval/results/claude-haiku-5-5_batch_all`, `_live_latency12`) and the
+  Sonnet 4-file live run (`claude-sonnet-5-5_live_sonnet_latency4`), with an interim `eval/report.{json,md}`.
+  The confidence threshold stays at 0.75 after review. The cumulative ≥ 98% rule picked 0.5,
+  and `report.md` ("Threshold decision") records why that pick was not adopted.
+  - `metrics.low_conf_breakdown`: for each low-confidence-only escalation, the triggering
+    field, whether the low confidence came from the passbook balance reconciliation or from
+    the model, and whether the value was really wrong.
+  - `report.py` puts Haiku and Sonnet side by side on the live files: escalation rate,
+    low-confidence escalations and latency.
 - `agent.client.build_batch_params` / `parse_batch_message` and
   `agent.orchestrator.assemble`: batch requests are the same requests as live ones
   (checked in a test), and go through the same decision and cost code. `RunResult`

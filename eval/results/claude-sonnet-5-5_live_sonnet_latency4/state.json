@@ -1,0 +1,16 @@
+{
+  "model": "claude-sonnet-5-5",
+  "mode": "live",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": null,
+  "file_ids": [
+    "SYN-F027",
+    "SYN-F039",
+    "SYN-F043",
+    "SYN-F056"
+  ],
+  "created_at": "2026-10-27T12:44:42.954822+00:00",
+  "batches": [],
+  "errors": {}
+}

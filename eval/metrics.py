@@ -19,6 +19,7 @@ from agent.cost import load_pricing, request_cost_usd, to_inr
 from agent.orchestrator import RunResult
 from agent.schemas import Route, Severity
 from eval import DEV_FILES, label, load_results, subsets
+from eval.calibration import value_matches
 
 DEFECT_CODES = tuple(f"D{i}" for i in range(1, 12))
 ROUTES = (Route.READY, Route.RETURN, Route.ESCALATE)
@@ -112,6 +113,58 @@ def latency(results: list[RunResult]) -> dict | None:
             "max_s": _round(max(live), 1)}
 
 
+def _low_conf_source(hint: str | None) -> str:
+    """Passbook inflows get confidence 0 from code when the running balance
+    doesn't reconcile (agent.crosscheck.passbook_inflows); everything else is
+    the model's own confidence."""
+    h = hint or ""
+    return "balance reconciliation" if "does not reconcile" in h or "unreadable" in h else "model confidence"
+
+
+def low_conf_breakdown(results: list[RunResult]) -> dict:
+    """What triggered each low-confidence-only escalation, and was the field
+    really wrong? One row per triggering field."""
+    rows = []
+    for r in sorted(results, key=lambda r: r.file_id):
+        if not low_conf_only_escalation(r):
+            continue
+        lb = label(r.file_id)
+        for flag in r.decision.flags:
+            if flag.code != LOW_CONF:
+                continue
+            for ev in flag.evidence:
+                doc = r.extraction.documents.get(ev.source_doc)
+                f = doc.fields.get(ev.field) if doc else None
+                got = f.value if f is not None else None
+                true = lb["true_fields"].get(str(ev.source_doc), {}).get(ev.field)
+                rows.append({
+                    "file_id": r.file_id, "dev": r.file_id in DEV_FILES,
+                    "language": lb["language"], "difficulty": lb["difficulty"],
+                    "expected": SHORT[expected_route(r.file_id)],
+                    "trigger": f"{ev.source_doc}.{ev.field}",
+                    "confidence": None if f is None or got is None else f.confidence,
+                    "source": "not extracted" if got is None else _low_conf_source(f.source_hint),
+                    "value_wrong": None if true is None else not value_matches(ev.field, got, true),
+                })
+
+    def count(key) -> dict[str, int]:
+        files: dict[str, set[str]] = {}
+        for row in rows:
+            files.setdefault(key(row), set()).add(row["file_id"])
+        return {k: len(v) for k, v in sorted(files.items(), key=lambda kv: (-len(kv[1]), kv[0]))}
+
+    return {
+        "files": len({row["file_id"] for row in rows}),
+        "rows": rows,
+        "by_trigger": count(lambda x: x["trigger"]),
+        "by_source": count(lambda x: x["source"]),
+        "by_language_difficulty": count(lambda x: f"{x['language']}/{x['difficulty']}"),
+        "by_expected_route": count(lambda x: x["expected"]),
+        "value_wrong": ratio(sum(bool(x["value_wrong"]) for x in rows),
+                             sum(x["value_wrong"] is not None for x in rows)),
+    }
+
+
 def summarise(results: list[RunResult]) -> dict:
     n = len(results)
     clean = [r for r in results if not expected_codes(r.file_id)]
@@ -138,6 +191,7 @@ def summarise(results: list[RunResult]) -> dict:
         },
         "escalation_rate": ratio(len(escalated), n),
         "escalation_low_conf_only": ratio(sum(low_conf_only_escalation(r) for r in results), n),
+        "low_conf_breakdown": low_conf_breakdown(results),
         "files_with_extraction_errors": ratio(len(errored), n),
         "cost": cost(results) if results else None,
         "latency": latency(results),
@@ -199,6 +253,30 @@ def render(s: dict, title: str) -> str:
     lines += ["", "| Defect | Recall | Precision |", "|---|---|---|"]
     for code, m in s["per_defect"].items():
         lines.append(f"| {code} | {fmt(m['recall'])} | {fmt(m['precision'])} |")
+    if s["low_conf_breakdown"]["files"]:
+        lines += ["", render_low_conf(s["low_conf_breakdown"])]
+    return "\n".join(lines)
+
+
+def _counts(d: dict[str, int]) -> str:
+    return ", ".join(f"{k} {v}" for k, v in d.items())
+
+
+def render_low_conf(b: dict, rows: bool = False) -> str:
+    lines = [f"Low-confidence-only escalations: {b['files']} files (counts are files; a file can have several triggers)",
+             f"- Trigger: {_counts(b['by_trigger'])}",
+             f"- Source of the low confidence: {_counts(b['by_source'])}",
+             f"- Language/difficulty: {_counts(b['by_language_difficulty'])}",
+             f"- Expected route: {_counts(b['by_expected_route'])}",
+             f"- Flagged value really wrong (vs label): {fmt(b['value_wrong'])}"]
+    if rows:
+        lines += ["", "| File | Lang / difficulty | Expected | Trigger | Confidence | Source | Value wrong |",
+                  "|---|---|---|---|---|---|---|"]
+        for x in b["rows"]:
+            conf = "–" if x["confidence"] is None else f"{x['confidence']:.2f}"
+            wrong = {True: "yes", False: "no", None: "–"}[x["value_wrong"]]
+            lines.append(f"| {x['file_id']}{' †' if x['dev'] else ''} | {x['language']} / {x['difficulty']} | "
+                         f"{x['expected']} | {x['trigger']} | {conf} | {x['source']} | {wrong} |")
     return "\n".join(lines)
 
 

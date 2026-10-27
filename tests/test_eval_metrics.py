@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from agent.schemas import Evidence, Flag, Route, Severity
+from agent.schemas import DocType, Evidence, Flag, Route, Severity
 from eval import metrics
 from tests import eval_fixtures as ef
 
@@ -110,3 +110,41 @@ def test_cli_prints_tables_with_and_without_dev_files(perfect, tmp_path, capsys)
     out = capsys.readouterr().out
     assert "All files (15 files)" in out and "Excluding dev files" in out and "| D11 |" in out
     assert metrics.main([str(tmp_path / "empty")]) == 1
+
+
+def break_passbook(outputs):
+    """One deposit misread, so the running balance no longer reconciles."""
+    row = next(r for r in outputs[DocType.PASSBOOK].transactions if r.deposit)
+    row.deposit += 1_000
+
+
+def soften_id(outputs):
+    outputs[DocType.IDENTITY].id_number.confidence = 0.40
+
+
+def test_low_conf_breakdown_names_the_trigger_its_source_and_whether_it_was_wrong():
+    results = [ef.result("SYN-F004", edit=break_passbook), ef.result("SYN-F013", edit=soften_id),
+               ef.result("SYN-F063")]
+    b = metrics.low_conf_breakdown(results)
+    assert b["files"] == 2
+    rows = {x["file_id"]: x for x in b["rows"]}
+    assert rows["SYN-F004"]["trigger"] == "passbook.monthly_inflows"
+    assert rows["SYN-F004"]["source"] == "balance reconciliation" and rows["SYN-F004"]["confidence"] == 0.0
+    assert rows["SYN-F004"]["value_wrong"] is True  # the misread deposit changed a monthly total
+    assert rows["SYN-F013"] | {"trigger": "identity.id_number", "source": "model confidence", "confidence": 0.4,
+                               "value_wrong": False} == rows["SYN-F013"]
+    assert b["by_trigger"] == {"identity.id_number": 1, "passbook.monthly_inflows": 1}
+    # F004 needed RETURN: the passbook escalation outranks its real breach, as in the Haiku run.
+    assert b["by_expected_route"] == {"READY": 1, "RETURN": 1}
+    assert b["value_wrong"] == {"k": 1, "n": 2, "pct": 50.0}
+    s = metrics.summarise(results)
+    assert s["escalation_low_conf_only"]["k"] == 2
+    text = metrics.render(s, "t")
+    assert "Low-confidence-only escalations: 2 files" in text and "balance reconciliation 1" in text
+    assert "| SYN-F004 | " in metrics.render_low_conf(b, rows=True)
+
+
+def test_low_conf_breakdown_ignores_files_with_a_real_escalate_defect():
+    # SYN-F012 is a labelled D10 file: its escalation is not low-confidence-only.
+    r = ef.result("SYN-F012", edit=soften_id)
+    assert metrics.low_conf_breakdown([r])["files"] == 0

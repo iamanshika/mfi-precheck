@@ -147,3 +147,31 @@ def test_revive_turns_stored_dates_back_into_dates():
     assert not isinstance(revived.documents[DocType.IDENTITY].fields["dob"].value, str)
     assert isinstance(r.extraction.documents[DocType.IDENTITY].fields["dob"].value, str)  # original untouched
     assert Route.READY is r.decision.route
+
+
+def test_decision_explains_a_kept_threshold_against_the_cumulative_pick():
+    # Top bucket carries the average; 0.8–0.9 is 90% accurate; one wrong field at 0.6.
+    scores = ([score(0.95, True)] * 95 + [score(0.85, True)] * 9 + [score(0.85, False)]
+              + [score(0.6, False)] + [score(0.6, True)])
+    bks = cal.buckets(scores)
+    trade = [{"threshold": t, "silent_errors": n, "ready_files_with_silent_error": 0, "escalation_rate": e,
+              "route_accuracy": a, "fields_at_or_above": {}} for t, n, e, a in ((0.5, 2, 0.1, 0.9), (0.75, 1, 0.2, 0.8))]
+    pick = cal.recommend(scores)
+    assert pick == 0.5
+    d = cal.decision(scores, bks, trade, pick, kept=0.75)
+    assert d["top_bucket"]["n"] == 95 and d["top_bucket"]["accuracy"] == 1.0
+    assert [b["bucket"] for b in d["buckets_below_top"]] == ["0.5–0.7", "0.8–0.9"]  # empty buckets left out
+    assert d["newly_passing_if_lowered"] | {"to": 0.5, "n": 2, "correct": 1} == d["newly_passing_if_lowered"]
+    assert d["silent_errors_at_kept"]["n"] == 1 and d["silent_errors_at_kept"]["by_field"] == {"d.f": 1}
+    text = cal.render_decision(d, cal.TARGET_ACCURACY)
+    assert "stays at **0.75**" in text and "picks 0.5" in text
+    assert "no confidence band below 0.9 reaches 98%" in text
+    assert "1 more wrong values" in text
+    assert cal.render_decision(cal.decision(scores, bks, trade, 0.75, kept=0.75), 0.98).endswith(
+        "also the cumulative rule's pick.")
+
+
+def test_calibrate_records_the_decision_at_the_configured_threshold():
+    c = cal.calibrate([ef.result("SYN-F004")])
+    assert c["decision"]["kept"] == load_policy_config().confidence_threshold
+    assert "### Threshold decision" in cal.render(c)

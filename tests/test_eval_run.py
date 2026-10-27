@@ -293,9 +293,17 @@ def test_report_builds_json_and_markdown_and_snapshots_never_overwrite(tmp_path,
     assert rep["comparison"]["files"] == sorted(ids[:3]) and not rep["comparison"]["is_subset40"]
     assert rep["comparison"]["sonnet_latency"]["note"] == "indicative only (n=2)"
     assert "scores" not in rep["calibration"] and rep["failures"]["haiku"]["wrong_routes"] == 0
+    assert rep["calibration"]["decision"]["kept"] == 0.75
+    lf = rep["comparison"]["live_files"]
+    assert lf["files"] == sorted(ids[:2]) and lf["haiku_latency"]["n"] == 2
+    assert [row["haiku_latency_s"] for row in lf["per_file"]] == [11.0, 10.0]  # F012, F013 from the Haiku live run
+    assert lf["haiku"]["escalation_low_conf_only"]["n"] == lf["sonnet"]["escalation_low_conf_only"]["n"] == 2
     md = (tmp_path / "report.md").read_text()
     for section in ("## Haiku: headline", "excluding dev files", "## Haiku vs Sonnet on the same 3 files",
-                    "## Confidence calibration", "## Failure analysis: haiku", "| SYN-F012 † |"):
+                    "## Haiku vs Sonnet on the 2 live files: indicative only (n=2)",
+                    "| Low-confidence-only escalations | 0/3 = 0.0% | 0/3 = 0.0% |", "| SYN-F012 | ESCALATE | ",
+                    "### Threshold decision", "## Confidence calibration", "## Failure analysis: haiku",
+                    "| SYN-F012 † |"):
         assert section in md
 
     assert report.main(["--snapshot", "v1"]) == 0
