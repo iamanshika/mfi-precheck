@@ -59,6 +59,20 @@
 - **Passbook-only arms on `medium_hard`** (79 passbooks, Haiku batch, $0.30): deskew only, high-res only,
   and high-res + deskew. `eval/whatif/splice.py` compares them with v1 and records the comparison
   in `eval/whatif/options.json`.
+- **Haiku v2 run** (`eval/results/claude-haiku-5-5_batch_all_v2`, deskew on all five document types, $0.30),
+  compared with v1 on the same 120 files:
+  - route accuracy 93 → 116, escalation 62 → 39, low-confidence-only escalations 25 → 2;
+  - passbook inflows read right 205/238 → 238/238 fields;
+  - 6 fields went right → wrong (application_form address ×4 and name ×1, income_assessment members ×1;
+    digit and letter confusions) against 40 that went wrong → right.
+  - `eval/compare.py` (v1 vs v2, field accuracy per document type and every flipped field) and
+    `calibration.doc_accuracy`. `report.py --v1-batch` adds it to the report, and refuses a `--docs`-limited
+    run as the headline.
+- **Report v2 sections** (`eval/report.{json,md}`): v1 → v2; why deskewed passbooks cost less (the saving is
+  adaptive thinking, measured by `eval/whatif/tokens.py`); the passbook ablation; options evaluated, not
+  shipped (high-res + deskew, (a), (d), with (c) in reserve); limitations. `eval/whatif/options.json` is
+  copied into `report.json`, so every published number has one source. `eval/whatif/deskew_check.py`
+  records the angles applied, the skew left after and the time per page.
 - `agent.client.build_batch_params` / `parse_batch_message` and
   `agent.orchestrator.assemble`: batch requests are the same requests as live ones
   (checked in a test), and go through the same decision and cost code. `RunResult`

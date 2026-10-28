@@ -131,6 +131,16 @@ def _acc(scores: list[FieldScore]) -> dict:
     return {"n": n, "correct": k, "accuracy": round(k / n, 4) if n else None}
 
 
+def doc_accuracy(scores: list[FieldScore]) -> dict[str, dict]:
+    """Field accuracy per document type, and per doc.field."""
+    out: dict[str, dict] = {}
+    for doc in sorted({s.doc for s in scores}):
+        mine = [s for s in scores if s.doc == doc]
+        out[doc] = {**_acc(mine), "fields": {f: _acc([s for s in mine if s.field == f])
+                                             for f in sorted({s.field for s in mine})}}
+    return out
+
+
 def buckets(scores: list[FieldScore]) -> list[dict]:
     rows = []
     for lo, hi in BUCKETS:

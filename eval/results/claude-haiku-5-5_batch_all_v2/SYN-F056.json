@@ -1,0 +1,614 @@
+{
+  "run_id": "20261028T122743551530Z_SYN-F056_claude-haiku-5-5",
+  "file_id": "SYN-F056",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T12:27:43.551530Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24593,
+    "output_tokens": 4817,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002434",
+  "cost_inr": "0.2307",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 899,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0470",
+      "request_id": "msg_011CgUdFnvXBL9M76ukEYVwV",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 1.3
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 253,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0276",
+      "request_id": "msg_011CgUdFcGKUs7z3pbX1RTe2",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.6
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 201,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0263",
+      "request_id": "msg_011CgUdFujntY51UuWEC27MX",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 1.3
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2413,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0813",
+      "request_id": "msg_011CgUdFjMi4zTFxy2pt4qzu",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.2
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 1051,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0485",
+      "request_id": "msg_011CgUdFuAKaGMzgJvRyog9N",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.95
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F056",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "गोपाल कुशवाहा",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "गोपाल कुशवाहा"
+          },
+          "dob": {
+            "value": "1980-01-30",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "30/01/1980"
+          },
+          "address": {
+            "value": "मकान नं. 199, वार्ड 12, ग्राम पथरिया, जिला दमोह, मध्य प्रदेश 470081",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field (two lines)",
+            "raw_text": "मकान नं. 199, वार्ड 12, ग्राम पथरिया, जिला दमोह, मध्य प्रदेश 470081"
+          },
+          "loan_amount": {
+            "value": 75000,
+            "confidence": 0.92,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 75,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature (name written in Devanagari in applicant signature box)"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Gopal Kushwaha",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME label",
+            "raw_text": "Gopal Kushwaha"
+          },
+          "dob": {
+            "value": "1980-01-30",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH label",
+            "raw_text": "30/01/1980"
+          },
+          "id_number": {
+            "value": "SYN-31309208",
+            "confidence": 0.96,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-31309208"
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "Vertical fold or crease line runs down the centre of the card and page; scan artifact, not an alteration of printed fields.",
+            "confidence": 0.6
+          }
+        ],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Gopal Kushwaha",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of account box",
+            "raw_text": "Gopal Kushwaha"
+          },
+          "address": {
+            "value": "H.No. 199, Ward 12, Vill- Patharia, Dist- Damoh, Madhya Pradesh - 470081",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, account box",
+            "raw_text": "H.No. 199, Ward 12, Vill- Patharia, Dist- Damoh, Madhya Pradesh - 470081"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Gopal K.",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Gopal K."
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 2970,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-01",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3640,
+                "balance": 6610,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-03",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 2340,
+                "balance": 8950,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-08",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 9540,
+                "balance": 18490,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 10300,
+                "deposit": null,
+                "balance": 8190,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-11",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6280,
+                "balance": 14470,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-19",
+                "particulars": "ATM WDL",
+                "withdrawal": 3520,
+                "deposit": null,
+                "balance": 10950,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-29",
+                "particulars": "CASH WDL",
+                "withdrawal": 6480,
+                "deposit": null,
+                "balance": 4470,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4950,
+                "balance": 9420,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 4160,
+                "deposit": null,
+                "balance": 5260,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-12",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 11730,
+                "balance": 16990,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "CASH WDL",
+                "withdrawal": 12090,
+                "deposit": null,
+                "balance": 4900,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2650,
+                "balance": 7550,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6040,
+                "balance": 13590,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-07",
+                "particulars": "UPI/DR",
+                "withdrawal": 560,
+                "deposit": null,
+                "balance": 13030,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 1310,
+                "deposit": null,
+                "balance": 11720,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3550,
+                "balance": 15270,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 15170,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 410,
+                "balance": 510,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5180,
+                "balance": 5690,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5190,
+                "balance": 10880,
+                "confidence": 0.9
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              21800,
+              19330,
+              20370
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹21,800; 07/2026: ₹19,330; 08/2026: ₹20,370)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 24200,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, total household monthly income",
+            "raw_text": "₹ 24,200"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "गोपाल कुशवाहा",
+                "relation": "स्वयं",
+                "age": 46,
+                "occupation": "किराना दुकान",
+                "monthly_income": 11600
+              },
+              {
+                "name": "लक्ष्मी कुशवाहा",
+                "relation": "जीवनसाथी",
+                "age": 46,
+                "occupation": "चाय की दुकान",
+                "monthly_income": 1700
+              },
+              {
+                "name": "ज्योति कुशवाहा",
+                "relation": "संतान",
+                "age": 1,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "मुकेश कुशवाहा",
+                "relation": "संतान",
+                "age": 21,
+                "occupation": "बकरी पालन",
+                "monthly_income": 10900
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "font_mismatch",
+            "field": "household_monthly_income",
+            "description": "The total ₹ 24,200 appears in a bolder, larger blue numeral style than the monthly income entries in the member rows above it.",
+            "confidence": 0.35
+          }
+        ],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F056",
+    "route": "READY_FOR_REVIEW",
+    "profile": "rbi_mfin",
+    "flags": [],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹2,90,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹2,90,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,200",
+            "detail": "₹24,200/month × 12 = ₹2,90,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹6,616.67/month (27.3%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹6,616.67, 27.3% of household income of ₹24,200; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹760",
+            "detail": "Synthetic MFI K (microfinance): ₹760 fortnightly × 26/12 = ₹1,646.67/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹4,970",
+            "detail": "This loan: ₹4,970 monthly = ₹4,970/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,200",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "2 microfinance lenders: Synthetic MFI K, Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 2 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].lender",
+            "value": "Synthetic MFI K",
+            "detail": ""
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹83,500",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹83,500; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹8,500",
+            "detail": "Synthetic MFI K (microfinance)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹75,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "46 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 46 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1980-01-30",
+            "detail": "age on 2026-09-21: 46"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "15.3%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹24,200/month but passbook inflows average ₹20,500/month (15.3% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,200",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹21,800, ₹19,330, ₹20,370",
+            "detail": "mean ₹20,500/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01PJeX1KqtfoBZ9U8jGmCxm3",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T122743551530Z_SYN-F056_claude-haiku-5-5.json"
+}

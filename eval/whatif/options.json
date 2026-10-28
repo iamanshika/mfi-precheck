@@ -140,6 +140,37 @@
       }
     }
   },
+  "deskew_check": {
+    "easy": {
+      "applied_deg_max": 0.8,
+      "applied_deg_median": 0.55,
+      "deskewed": 202,
+      "pages": 202,
+      "residual_deg_max": 0.1,
+      "residual_deg_median": 0.05
+    },
+    "hard": {
+      "applied_deg_max": 3.05,
+      "applied_deg_median": 2.45,
+      "deskewed": 192,
+      "pages": 192,
+      "residual_deg_max": 0.2,
+      "residual_deg_median": 0.05
+    },
+    "medium": {
+      "applied_deg_max": 1.8,
+      "applied_deg_median": 1.35,
+      "deskewed": 197,
+      "pages": 197,
+      "residual_deg_max": 0.1,
+      "residual_deg_median": 0.05
+    },
+    "seconds_per_page": {
+      "max": 0.18,
+      "median": 0.12,
+      "pages": 591
+    }
+  },
   "passbook_arms": {
     "files": [
       "SYN-F003",
@@ -409,6 +440,82 @@
         "inr_per_file": 0.279,
         "route_correct": 52
       }
+    },
+    "tokens_per_passbook_request": {
+      "deskew only": {
+        "input": 5088,
+        "output": 3227
+      },
+      "high-res + deskew": {
+        "input": 7568,
+        "output": 3158
+      },
+      "high-res only": {
+        "input": 7568,
+        "output": 4785
+      },
+      "v1 Haiku": {
+        "input": 5088,
+        "output": 4772
+      }
+    }
+  },
+  "passbook_token_split": {
+    "means": {
+      "all": {
+        "deskew": {
+          "input": 5088,
+          "json": 1991,
+          "output": 3227,
+          "requests": 79,
+          "thinking": 1236
+        },
+        "v1": {
+          "input": 5088,
+          "json": 2076,
+          "output": 4772,
+          "requests": 79,
+          "thinking": 2696
+        }
+      },
+      "hard": {
+        "deskew": {
+          "input": 5090,
+          "json": 2084,
+          "output": 3406,
+          "requests": 39,
+          "thinking": 1323
+        },
+        "v1": {
+          "input": 5090,
+          "json": 2227,
+          "output": 5473,
+          "requests": 39,
+          "thinking": 3246
+        }
+      },
+      "medium": {
+        "deskew": {
+          "input": 5085,
+          "json": 1901,
+          "output": 3052,
+          "requests": 40,
+          "thinking": 1151
+        },
+        "v1": {
+          "input": 5085,
+          "json": 1929,
+          "output": 4088,
+          "requests": 40,
+          "thinking": 2159
+        }
+      }
+    },
+    "method": "JSON tokens by count_tokens on the response text; thinking = output_tokens - JSON tokens",
+    "model": "claude-haiku-5-5",
+    "runs": {
+      "deskew": "claude-haiku-5-5_batch_medium_hard_pb_deskew",
+      "v1": "claude-haiku-5-5_batch_all"
     }
   }
 }

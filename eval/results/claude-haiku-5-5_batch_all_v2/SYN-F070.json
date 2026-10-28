@@ -1,0 +1,625 @@
+{
+  "run_id": "20261028T122743611409Z_SYN-F070_claude-haiku-5-5",
+  "file_id": "SYN-F070",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T12:27:43.611409Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24481,
+    "output_tokens": 4701,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002399",
+  "cost_inr": "0.2274",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 897,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0469",
+      "request_id": "msg_011CgUdQQg4kgeMmyusC4xt9",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.55
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4501,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0255",
+      "request_id": "msg_011CgUdQgBiXKL5WTq54aunF",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.35
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 198,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0262",
+      "request_id": "msg_011CgUdQs1LeLCpHw2c46ng7",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.55
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5033,
+        "output_tokens": 2698,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0878",
+      "request_id": "msg_011CgUdQMhUQPyU5MtzjFosh",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.75
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 731,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0409",
+      "request_id": "msg_011CgUdQmuFwUpdYAynJ9JQo",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.75
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F070",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Pradeep Nayak",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name",
+            "raw_text": "Pradeep Nayak"
+          },
+          "dob": {
+            "value": "1973-08-26",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth",
+            "raw_text": "26/08/1973"
+          },
+          "address": {
+            "value": "H.No. 78, Ward 5, Village Aska, District Ganjam, Odisha 761209",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address",
+            "raw_text": "H.No. 78, Ward 5, Village Aska, District Ganjam, Odisha 761209"
+          },
+          "loan_amount": {
+            "value": 50000,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 50,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Pradeep Nayak",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "name field, card body",
+            "raw_text": "Pradeep Nayak"
+          },
+          "dob": {
+            "value": "1973-08-26",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "date of birth field, card body",
+            "raw_text": "26/08/1973"
+          },
+          "id_number": {
+            "value": "SYN-19136167",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "large number at bottom of card",
+            "raw_text": "SYN-19136167"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Pradeep Nayak",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of account box",
+            "raw_text": "Pradeep Nayak"
+          },
+          "address": {
+            "value": "H.No. 78, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, account details box",
+            "raw_text": "H.No. 78, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Pradeep Nayak",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Pradeep Nayak"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-07-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 1620,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "UPI/DR",
+                "withdrawal": 1470,
+                "deposit": null,
+                "balance": 150,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-10",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 1380,
+                "balance": 1530,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-14",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 1280,
+                "balance": 2810,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-15",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1520,
+                "balance": 4330,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-25",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 3690,
+                "balance": 8020,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 5180,
+                "deposit": null,
+                "balance": 2840,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "UPI/DR",
+                "withdrawal": 1790,
+                "deposit": null,
+                "balance": 1050,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 940,
+                "balance": 1990,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-02",
+                "particulars": "ATM WDL",
+                "withdrawal": 1140,
+                "deposit": null,
+                "balance": 850,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-03",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1110,
+                "balance": 1960,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4640,
+                "balance": 6600,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-09",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 1940,
+                "balance": 8540,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-16",
+                "particulars": "UPI/DR",
+                "withdrawal": 3310,
+                "deposit": null,
+                "balance": 5230,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-19",
+                "particulars": "ATM WDL",
+                "withdrawal": 3030,
+                "deposit": null,
+                "balance": 2200,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 1970,
+                "balance": 4170,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "UPI/DR",
+                "withdrawal": 1270,
+                "deposit": null,
+                "balance": 2900,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 19,
+                "deposit": null,
+                "balance": 2881,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-13",
+                "particulars": "ATM WDL",
+                "withdrawal": 1110,
+                "deposit": null,
+                "balance": 1771,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-17",
+                "particulars": "ATM WDL",
+                "withdrawal": 1670,
+                "deposit": null,
+                "balance": 101,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-18",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 7630,
+                "balance": 7731,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-21",
+                "particulars": "UPI/DR",
+                "withdrawal": 670,
+                "deposit": null,
+                "balance": 7061,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-27",
+                "particulars": "ATM WDL",
+                "withdrawal": 5320,
+                "deposit": null,
+                "balance": 1741,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-30",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 1410,
+                "balance": 3151,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              8810,
+              9660,
+              9040
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (07/2026: ₹8,810; 08/2026: ₹9,660; 09/2026: ₹9,040)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 9200,
+            "confidence": 0.95,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, right-hand income column",
+            "raw_text": "₹ 9,200"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Pradeep Nayak",
+                "relation": "Self",
+                "age": 53,
+                "occupation": "small farming",
+                "monthly_income": 9200
+              },
+              {
+                "name": "Sabitri Nayak",
+                "relation": "Spouse",
+                "age": 50,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "font_mismatch",
+            "field": "household_monthly_income",
+            "description": "The total amount 9,200 in the total row appears bolder and in a slightly different ink weight than the member income figure 9,200 above it.",
+            "confidence": 0.3
+          }
+        ],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F070",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D11",
+        "rule_id": "X-ADDR",
+        "severity": "escalate",
+        "message": "The address proof is for a different address from the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "address",
+            "value": "H.No. 78, Ward 5, Village Aska, District Ganjam, Odisha 761209",
+            "detail": "PIN 761209 vs 754272"
+          },
+          {
+            "source_doc": "address_proof",
+            "field": "address",
+            "value": "H.No. 78, Ward 5, Vill- Rajkanika, Dist- Kendrapara, Odisha - 754272",
+            "detail": "PIN 761209 vs 754272"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "The address proof is for a different address from the application form."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,10,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,10,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹9,200",
+            "detail": "₹9,200/month × 12 = ₹1,10,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹2,600/month (28.3%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹2,600, 28.3% of household income of ₹9,200; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹600",
+            "detail": "This loan: ₹600 weekly × 52/12 = ₹2,600/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹9,200",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹50,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹50,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹50,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "53 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 53 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1973-08-26",
+            "detail": "age on 2026-10-07: 53"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "0.3%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹9,200/month but passbook inflows average ₹9,170/month (0.3% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹9,200",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹8,810, ₹9,660, ₹9,040",
+            "detail": "mean ₹9,170/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01DC8ktxQ1eYAcshSGmRecWD",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T122743611409Z_SYN-F070_claude-haiku-5-5.json"
+}

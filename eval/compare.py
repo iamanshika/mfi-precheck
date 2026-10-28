@@ -1,0 +1,132 @@
+"""v1 vs v2 on the same files: headline metrics side by side, field accuracy per
+document type, and every field that flipped between the runs. Pure code, no API.
+
+    python -m eval.compare eval/results/<v1_run> eval/results/<v2_run>
+
+A document type is flagged as worse in v2 if its field accuracy fell or if any
+of its fields went from right to wrong on some file. Each regressed field is
+listed with the deskew angle applied to that page in v2 (0.0 = left as is).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from agent.orchestrator import RunResult
+from eval import DEV_FILES, label, load_results
+from eval import metrics
+from eval.calibration import FieldScore, doc_accuracy, score_fields
+from rules.config import load_policy_config
+
+ROWS = (  # (label, path into summarise())
+    ("Route accuracy", ("route_accuracy",)),
+    ("Escalation rate", ("escalation_rate",)),
+    ("Low-confidence-only escalations", ("escalation_low_conf_only",)),
+    ("Defect recall", ("defect_recall_overall",)),
+    ("Return precision (strict)", ("return_precision", "strict")),
+    ("Clean files with any defect flag (false flags)", ("clean_files", "any_defect_flag")),
+    ("Clean files not routed READY", ("clean_files", "not_routed_ready")),
+    ("D2v traps flagged D2", ("clean_files", "d2v_trap_false_d2")),
+)
+
+
+def _get(d: dict, path: tuple[str, ...]):
+    for k in path:
+        d = d[k]
+    return d
+
+
+def _scores(results: list[RunResult]) -> dict[tuple[str, str, str], FieldScore]:
+    cfg = load_policy_config()
+    return {(s.file_id, s.doc, s.field): s for r in results for s in score_fields(r, cfg)}
+
+
+def regressions(v1: list[RunResult], v2: list[RunResult]) -> dict:
+    """Fields scored in both runs that flipped, and per-document-type verdicts."""
+    a, b = _scores(v1), _scores(v2)
+    angle = {(r.file_id, d.doc_type.value): d.deskew_deg for r in v2 for d in r.documents}
+    worse, better = [], []
+    for key in sorted(set(a) & set(b)):
+        if a[key].correct == b[key].correct:
+            continue
+        f, doc, field = key
+        row = {"file_id": f, "doc": doc, "field": field, "difficulty": label(f)["difficulty"],
+               "language": label(f)["language"], "deskew_deg": angle.get((f, doc)),
+               "v1": a[key].extracted, "v2": b[key].extracted, "true": b[key].true}
+        (worse if a[key].correct else better).append(row)
+    acc1 = doc_accuracy(list(a.values()))
+    acc2 = doc_accuracy(list(b.values()))
+    docs = {}
+    for doc in sorted(set(acc1) | set(acc2)):
+        lost = [w for w in worse if w["doc"] == doc]
+        x1, x2 = acc1.get(doc, {}).get("accuracy"), acc2.get(doc, {}).get("accuracy")
+        docs[doc] = {"v1": acc1.get(doc), "v2": acc2.get(doc),
+                     "right_to_wrong": len(lost), "wrong_to_right": sum(w["doc"] == doc for w in better),
+                     "worse": bool(lost) or (x1 is not None and x2 is not None and x2 < x1)}
+    return {"by_doc": docs, "right_to_wrong": worse, "wrong_to_right": better}
+
+
+def compare(v1: list[RunResult], v2: list[RunResult]) -> dict:
+    ids = {r.file_id for r in v1} & {r.file_id for r in v2}
+    v1 = [r for r in v1 if r.file_id in ids]
+    v2 = [r for r in v2 if r.file_id in ids]
+    out = {"files": len(ids)}
+    for name, keep in (("all", lambda f: True), ("excl_dev", lambda f: f not in DEV_FILES)):
+        s1 = metrics.summarise([r for r in v1 if keep(r.file_id)])
+        s2 = metrics.summarise([r for r in v2 if keep(r.file_id)])
+        out[name] = {"rows": {lbl: {"v1": _get(s1, p), "v2": _get(s2, p)} for lbl, p in ROWS},
+                     "per_defect": {c: {"v1": s1["per_defect"][c], "v2": s2["per_defect"][c]}
+                                    for c in s1["per_defect"]},
+                     "inr_per_file": {"v1": s1["cost"]["inr_per_file"]["mean"],
+                                      "v2": s2["cost"]["inr_per_file"]["mean"]},
+                     "passbook_reading": {"v1": s1["passbook_reading"], "v2": s2["passbook_reading"]},
+                     "low_conf_triggers": {"v1": s1["low_conf_breakdown"]["by_trigger"],
+                                           "v2": s2["low_conf_breakdown"]["by_trigger"]}}
+    out["fields"] = regressions(v1, v2)
+    return out
+
+
+def render(c: dict) -> str:
+    lines = [f"Same {c['files']} files. Rates are k/n = %.", "",
+             "| Metric | v1 (all) | v2 (all) | v1 (excl. dev) | v2 (excl. dev) |", "|---|---|---|---|---|"]
+    for lbl in c["all"]["rows"]:
+        a, e = c["all"]["rows"][lbl], c["excl_dev"]["rows"][lbl]
+        lines.append(f"| {lbl} | {metrics.fmt(a['v1'])} | {metrics.fmt(a['v2'])} | "
+                     f"{metrics.fmt(e['v1'])} | {metrics.fmt(e['v2'])} |")
+    a, e = c["all"]["inr_per_file"], c["excl_dev"]["inr_per_file"]
+    lines.append(f"| ₹ per file (batch) | {a['v1']:.3f} | {a['v2']:.3f} | {e['v1']:.3f} | {e['v2']:.3f} |")
+    lines += ["", "Defect recall by code (all files):", "", "| Code | v1 | v2 |", "|---|---|---|"]
+    for code, d in c["all"]["per_defect"].items():
+        lines.append(f"| {code} | {metrics.fmt(d['v1']['recall'])} | {metrics.fmt(d['v2']['recall'])} |")
+    f = c["fields"]
+    lines += ["", "Field accuracy by document type (all files):", "",
+              "| Document | v1 | v2 | Right → wrong | Wrong → right | Worse in v2 |", "|---|---|---|---|---|---|"]
+    for doc, d in f["by_doc"].items():
+        def acc(x):
+            return f"{x['correct']}/{x['n']} = {100 * x['accuracy']:.1f}%" if x and x["n"] else "–"
+        lines.append(f"| {doc} | {acc(d['v1'])} | {acc(d['v2'])} | {d['right_to_wrong']} | "
+                     f"{d['wrong_to_right']} | {'**yes**' if d['worse'] else 'no'} |")
+    if f["right_to_wrong"]:
+        lines += ["", "Fields that went right → wrong in v2:", "",
+                  "| File | Lang / difficulty | Field | Deskew applied | v1 | v2 | True |",
+                  "|---|---|---|---|---|---|---|"]
+        for w in f["right_to_wrong"]:
+            deg = "–" if w["deskew_deg"] is None else f"{w['deskew_deg']:+.2f}°"
+            lines.append(f"| {w['file_id']} | {w['language']} / {w['difficulty']} | {w['doc']}.{w['field']} | {deg} | "
+                         f"{w['v1'][:40]} | {w['v2'][:40]} | {w['true'][:40]} |")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="python -m eval.compare", description=__doc__.splitlines()[0])
+    p.add_argument("v1", type=Path)
+    p.add_argument("v2", type=Path)
+    args = p.parse_args(argv)
+    print(render(compare(load_results(args.v1), load_results(args.v2))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

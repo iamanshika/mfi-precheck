@@ -1,6 +1,6 @@
 {
-  "version": "v1",
-  "generated_at": "2026-10-27T14:09:51+00:00",
+  "version": "v2",
+  "generated_at": "2026-10-28T12:29:03+00:00",
   "dev_files": [
     "SYN-F003",
     "SYN-F011",
@@ -19,6 +19,23 @@
   },
   "runs": {
     "haiku_batch": {
+      "dir": "eval/results/claude-haiku-5-5_batch_all_v2",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "files": 120,
+      "batch": true,
+      "prompt_versions": [
+        "extract_v1+c81cdedb"
+      ],
+      "efforts": [
+        "medium"
+      ],
+      "preprocess": [
+        "deskew_v1"
+      ]
+    },
+    "v1_haiku_batch": {
       "dir": "eval/results/claude-haiku-5-5_batch_all",
       "models": [
         "claude-haiku-5-5"
@@ -30,6 +47,9 @@
       ],
       "efforts": [
         "medium"
+      ],
+      "preprocess": [
+        "none"
       ]
     },
     "haiku_live": {
@@ -44,6 +64,9 @@
       ],
       "efforts": [
         "medium"
+      ],
+      "preprocess": [
+        "none"
       ]
     },
     "sonnet_batch": {
@@ -58,6 +81,9 @@
       ],
       "efforts": [
         "medium"
+      ],
+      "preprocess": [
+        "none"
       ]
     },
     "sonnet_live": {
@@ -72,6 +98,9 @@
       ],
       "efforts": [
         "medium"
+      ],
+      "preprocess": [
+        "none"
       ]
     }
   },
@@ -80,20 +109,20 @@
       "all": {
         "files": 120,
         "route_accuracy": {
-          "k": 93,
+          "k": 116,
           "n": 120,
-          "pct": 77.5
+          "pct": 96.7
         },
         "confusion": {
           "READY": {
-            "READY": 33,
+            "READY": 46,
             "RETURN": 0,
-            "ESCALATE": 15
+            "ESCALATE": 2
           },
           "RETURN": {
             "READY": 0,
-            "RETURN": 25,
-            "ESCALATE": 12
+            "RETURN": 35,
+            "ESCALATE": 2
           },
           "ESCALATE": {
             "READY": 0,
@@ -122,8 +151,8 @@
             },
             "precision": {
               "k": 9,
-              "n": 12,
-              "pct": 75.0
+              "n": 10,
+              "pct": 90.0
             }
           },
           "D3": {
@@ -212,14 +241,14 @@
           },
           "D10": {
             "recall": {
-              "k": 7,
+              "k": 8,
               "n": 9,
-              "pct": 77.8
+              "pct": 88.9
             },
             "precision": {
-              "k": 7,
-              "n": 7,
-              "pct": 100.0
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
             }
           },
           "D11": {
@@ -236,351 +265,92 @@
           }
         },
         "defect_recall_overall": {
-          "k": 96,
+          "k": 97,
           "n": 99,
-          "pct": 97.0
+          "pct": 98.0
         },
         "clean_files": {
           "any_defect_flag": {
+            "k": 1,
+            "n": 48,
+            "pct": 2.1
+          },
+          "not_routed_ready": {
             "k": 2,
             "n": 48,
             "pct": 4.2
           },
-          "not_routed_ready": {
-            "k": 15,
-            "n": 48,
-            "pct": 31.2
-          },
           "d2v_trap_false_d2": {
-            "k": 0,
+            "k": 1,
             "n": 17,
-            "pct": 0.0
+            "pct": 5.9
           }
         },
         "return_precision": {
           "strict": {
-            "k": 25,
-            "n": 25,
+            "k": 35,
+            "n": 35,
             "pct": 100.0
           },
           "lenient": {
-            "k": 25,
-            "n": 25,
+            "k": 35,
+            "n": 35,
             "pct": 100.0
           }
         },
         "escalation_rate": {
-          "k": 62,
+          "k": 39,
           "n": 120,
-          "pct": 51.7
+          "pct": 32.5
         },
         "escalation_low_conf_only": {
-          "k": 25,
+          "k": 2,
           "n": 120,
-          "pct": 20.8
+          "pct": 1.7
         },
         "low_conf_breakdown": {
-          "files": 25,
+          "files": 2,
           "rows": [
             {
-              "file_id": "SYN-F006",
+              "file_id": "SYN-F100",
               "dev": false,
               "language": "hi",
               "difficulty": "hard",
               "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
+              "trigger": "application_form.address",
+              "confidence": 0.7,
               "source": "model confidence",
               "value_wrong": true
             },
             {
-              "file_id": "SYN-F014",
+              "file_id": "SYN-F117",
               "dev": false,
               "language": "hi",
               "difficulty": "hard",
               "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F015",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F019",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F023",
-              "dev": true,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F026",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "ESCALATE",
-              "trigger": "income_assessment.household_monthly_income",
+              "trigger": "application_form.address",
               "confidence": 0.7,
               "source": "model confidence",
               "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F030",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F039",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F045",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F047",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F048",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F050",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F051",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F066",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.55,
-              "source": "model confidence",
-              "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F069",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F073",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F075",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F081",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F085",
-              "dev": false,
-              "language": "en",
-              "difficulty": "medium",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F088",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F095",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F108",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F110",
-              "dev": false,
-              "language": "en",
-              "difficulty": "medium",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F114",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F116",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
             }
           ],
           "by_trigger": {
-            "passbook.monthly_inflows": 24,
-            "income_assessment.household_monthly_income": 1
+            "application_form.address": 2
           },
           "by_source": {
-            "balance reconciliation": 17,
-            "model confidence": 8
+            "model confidence": 2
           },
           "by_language_difficulty": {
-            "en/hard": 14,
-            "hi/hard": 6,
-            "hi/medium": 3,
-            "en/medium": 2
+            "hi/hard": 2
           },
           "by_expected_route": {
-            "READY": 13,
-            "RETURN": 11,
-            "ESCALATE": 1
+            "READY": 1,
+            "RETURN": 1
           },
           "value_wrong": {
-            "k": 22,
-            "n": 25,
-            "pct": 88.0
+            "k": 1,
+            "n": 2,
+            "pct": 50.0
           }
         },
         "passbook_reading": {
@@ -598,37 +368,37 @@
             },
             "medium": {
               "passbooks": 40,
-              "right": 35,
+              "right": 40,
               "right, held back by low confidence": 0,
-              "wrong, failed reconciliation": 4,
-              "wrong, low model confidence": 1,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
               "wrong, passed unflagged": 0,
               "not extracted": 0,
-              "failed_reconciliation": 4,
-              "date_shift_explains": 4
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
             },
             "hard": {
               "passbooks": 39,
-              "right": 7,
-              "right, held back by low confidence": 4,
-              "wrong, failed reconciliation": 22,
-              "wrong, low model confidence": 6,
+              "right": 39,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
               "wrong, passed unflagged": 0,
               "not extracted": 0,
-              "failed_reconciliation": 22,
-              "date_shift_explains": 23
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
             }
           },
           "total": {
             "passbooks": 119,
-            "right": 82,
-            "right, held back by low confidence": 4,
-            "wrong, failed reconciliation": 26,
-            "wrong, low model confidence": 7,
+            "right": 119,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 26,
-            "date_shift_explains": 27
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           }
         },
         "files_with_extraction_errors": {
@@ -639,16 +409,16 @@
         "cost": {
           "batch": true,
           "inr_per_file": {
-            "mean": 0.265,
-            "median": 0.258,
-            "p90": 0.324
+            "mean": 0.239,
+            "median": 0.24,
+            "p90": 0.269
           },
-          "inr_total": 31.817,
-          "usd_total": 0.3357,
-          "live_equivalent_inr_per_file_mean": 0.53,
+          "inr_total": 28.658,
+          "usd_total": 0.3023,
+          "live_equivalent_inr_per_file_mean": 0.478,
           "tokens_per_file_mean": {
             "input": 24220,
-            "output": 6345
+            "output": 5234
           }
         },
         "latency": null
@@ -656,20 +426,20 @@
       "excl_dev": {
         "files": 115,
         "route_accuracy": {
-          "k": 89,
+          "k": 111,
           "n": 115,
-          "pct": 77.4
+          "pct": 96.5
         },
         "confusion": {
           "READY": {
-            "READY": 31,
+            "READY": 44,
             "RETURN": 0,
-            "ESCALATE": 15
+            "ESCALATE": 2
           },
           "RETURN": {
             "READY": 0,
-            "RETURN": 25,
-            "ESCALATE": 11
+            "RETURN": 34,
+            "ESCALATE": 2
           },
           "ESCALATE": {
             "READY": 0,
@@ -698,8 +468,8 @@
             },
             "precision": {
               "k": 9,
-              "n": 12,
-              "pct": 75.0
+              "n": 10,
+              "pct": 90.0
             }
           },
           "D3": {
@@ -788,14 +558,14 @@
           },
           "D10": {
             "recall": {
-              "k": 5,
+              "k": 6,
               "n": 7,
-              "pct": 71.4
+              "pct": 85.7
             },
             "precision": {
-              "k": 5,
-              "n": 5,
-              "pct": 100.0
+              "k": 6,
+              "n": 7,
+              "pct": 85.7
             }
           },
           "D11": {
@@ -812,340 +582,92 @@
           }
         },
         "defect_recall_overall": {
-          "k": 93,
+          "k": 94,
           "n": 96,
-          "pct": 96.9
+          "pct": 97.9
         },
         "clean_files": {
           "any_defect_flag": {
+            "k": 1,
+            "n": 46,
+            "pct": 2.2
+          },
+          "not_routed_ready": {
             "k": 2,
             "n": 46,
             "pct": 4.3
           },
-          "not_routed_ready": {
-            "k": 15,
-            "n": 46,
-            "pct": 32.6
-          },
           "d2v_trap_false_d2": {
-            "k": 0,
+            "k": 1,
             "n": 16,
-            "pct": 0.0
+            "pct": 6.2
           }
         },
         "return_precision": {
           "strict": {
-            "k": 25,
-            "n": 25,
+            "k": 34,
+            "n": 34,
             "pct": 100.0
           },
           "lenient": {
-            "k": 25,
-            "n": 25,
+            "k": 34,
+            "n": 34,
             "pct": 100.0
           }
         },
         "escalation_rate": {
-          "k": 59,
+          "k": 37,
           "n": 115,
-          "pct": 51.3
+          "pct": 32.2
         },
         "escalation_low_conf_only": {
-          "k": 24,
+          "k": 2,
           "n": 115,
-          "pct": 20.9
+          "pct": 1.7
         },
         "low_conf_breakdown": {
-          "files": 24,
+          "files": 2,
           "rows": [
             {
-              "file_id": "SYN-F006",
+              "file_id": "SYN-F100",
               "dev": false,
               "language": "hi",
               "difficulty": "hard",
               "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
+              "trigger": "application_form.address",
+              "confidence": 0.7,
               "source": "model confidence",
               "value_wrong": true
             },
             {
-              "file_id": "SYN-F014",
+              "file_id": "SYN-F117",
               "dev": false,
               "language": "hi",
               "difficulty": "hard",
               "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F015",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F019",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F026",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "ESCALATE",
-              "trigger": "income_assessment.household_monthly_income",
+              "trigger": "application_form.address",
               "confidence": 0.7,
               "source": "model confidence",
               "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F030",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F039",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F045",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F047",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F048",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F050",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F051",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "medium",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F066",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.55,
-              "source": "model confidence",
-              "value_wrong": false
-            },
-            {
-              "file_id": "SYN-F069",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F073",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F075",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F081",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F085",
-              "dev": false,
-              "language": "en",
-              "difficulty": "medium",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.5,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F088",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.4,
-              "source": "model confidence",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F095",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F108",
-              "dev": false,
-              "language": "hi",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F110",
-              "dev": false,
-              "language": "en",
-              "difficulty": "medium",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F114",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            },
-            {
-              "file_id": "SYN-F116",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "READY",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
             }
           ],
           "by_trigger": {
-            "passbook.monthly_inflows": 23,
-            "income_assessment.household_monthly_income": 1
+            "application_form.address": 2
           },
           "by_source": {
-            "balance reconciliation": 16,
-            "model confidence": 8
+            "model confidence": 2
           },
           "by_language_difficulty": {
-            "en/hard": 13,
-            "hi/hard": 6,
-            "hi/medium": 3,
-            "en/medium": 2
+            "hi/hard": 2
           },
           "by_expected_route": {
-            "READY": 13,
-            "RETURN": 10,
-            "ESCALATE": 1
+            "READY": 1,
+            "RETURN": 1
           },
           "value_wrong": {
-            "k": 21,
-            "n": 24,
-            "pct": 87.5
+            "k": 1,
+            "n": 2,
+            "pct": 50.0
           }
         },
         "passbook_reading": {
@@ -1163,37 +685,37 @@
             },
             "medium": {
               "passbooks": 39,
-              "right": 35,
+              "right": 39,
               "right, held back by low confidence": 0,
-              "wrong, failed reconciliation": 3,
-              "wrong, low model confidence": 1,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
               "wrong, passed unflagged": 0,
               "not extracted": 0,
-              "failed_reconciliation": 3,
-              "date_shift_explains": 3
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
             },
             "hard": {
               "passbooks": 37,
-              "right": 6,
-              "right, held back by low confidence": 4,
-              "wrong, failed reconciliation": 21,
-              "wrong, low model confidence": 6,
+              "right": 37,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
               "wrong, passed unflagged": 0,
               "not extracted": 0,
-              "failed_reconciliation": 21,
-              "date_shift_explains": 23
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
             }
           },
           "total": {
             "passbooks": 114,
-            "right": 79,
-            "right, held back by low confidence": 4,
-            "wrong, failed reconciliation": 24,
-            "wrong, low model confidence": 7,
+            "right": 114,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 24,
-            "date_shift_explains": 26
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           }
         },
         "files_with_extraction_errors": {
@@ -1204,16 +726,16 @@
         "cost": {
           "batch": true,
           "inr_per_file": {
-            "mean": 0.265,
-            "median": 0.258,
-            "p90": 0.327
+            "mean": 0.239,
+            "median": 0.24,
+            "p90": 0.269
           },
-          "inr_total": 30.529,
-          "usd_total": 0.3221,
-          "live_equivalent_inr_per_file_mean": 0.531,
+          "inr_total": 27.516,
+          "usd_total": 0.2903,
+          "live_equivalent_inr_per_file_mean": 0.479,
           "tokens_per_file_mean": {
             "input": 24203,
-            "output": 6362
+            "output": 5256
           }
         },
         "latency": null
@@ -1242,7 +764,7 @@
         "flags": [
           "D6"
         ],
-        "cost_inr": 0.2247,
+        "cost_inr": 0.2243,
         "latency_s": null
       },
       {
@@ -1260,7 +782,7 @@
         "flags": [
           "D11"
         ],
-        "cost_inr": 0.2308,
+        "cost_inr": 0.2344,
         "latency_s": null
       },
       {
@@ -1274,7 +796,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2398,
+        "cost_inr": 0.223,
         "latency_s": null
       },
       {
@@ -1292,7 +814,7 @@
         "flags": [
           "D9"
         ],
-        "cost_inr": 0.3072,
+        "cost_inr": 0.2378,
         "latency_s": null
       },
       {
@@ -1310,7 +832,7 @@
         "flags": [
           "D6"
         ],
-        "cost_inr": 0.2459,
+        "cost_inr": 0.248,
         "latency_s": null
       },
       {
@@ -1319,17 +841,16 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D5"
         ],
         "d2v_trap": false,
         "flags": [
-          "D5",
-          "LOW_CONF"
+          "D5"
         ],
-        "cost_inr": 0.2967,
+        "cost_inr": 0.2414,
         "latency_s": null
       },
       {
@@ -1345,10 +866,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D8",
-          "LOW_CONF"
+          "D8"
         ],
-        "cost_inr": 0.3292,
+        "cost_inr": 0.2743,
         "latency_s": null
       },
       {
@@ -1364,10 +884,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D8",
-          "LOW_CONF"
+          "D8"
         ],
-        "cost_inr": 0.3182,
+        "cost_inr": 0.275,
         "latency_s": null
       },
       {
@@ -1383,10 +902,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D8",
-          "LOW_CONF"
+          "D8"
         ],
-        "cost_inr": 0.2721,
+        "cost_inr": 0.2428,
         "latency_s": null
       },
       {
@@ -1406,7 +924,7 @@
           "D2",
           "D4"
         ],
-        "cost_inr": 0.2422,
+        "cost_inr": 0.2507,
         "latency_s": null
       },
       {
@@ -1422,10 +940,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D10",
-          "LOW_CONF"
+          "D10"
         ],
-        "cost_inr": 0.3132,
+        "cost_inr": 0.236,
         "latency_s": null
       },
       {
@@ -1444,7 +961,7 @@
           "D10",
           "LOW_CONF"
         ],
-        "cost_inr": 0.212,
+        "cost_inr": 0.2099,
         "latency_s": null
       },
       {
@@ -1458,7 +975,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2166,
+        "cost_inr": 0.2159,
         "latency_s": null
       },
       {
@@ -1467,14 +984,12 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3294,
+        "flags": [],
+        "cost_inr": 0.2725,
         "latency_s": null
       },
       {
@@ -1483,8 +998,8 @@
         "difficulty": "medium",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D1",
           "D6"
@@ -1492,10 +1007,9 @@
         "d2v_trap": false,
         "flags": [
           "D1",
-          "D6",
-          "LOW_CONF"
+          "D6"
         ],
-        "cost_inr": 0.2464,
+        "cost_inr": 0.2164,
         "latency_s": null
       },
       {
@@ -1513,7 +1027,7 @@
         "flags": [
           "D9"
         ],
-        "cost_inr": 0.3574,
+        "cost_inr": 0.2573,
         "latency_s": null
       },
       {
@@ -1531,10 +1045,9 @@
         "d2v_trap": false,
         "flags": [
           "D10",
-          "D6",
-          "LOW_CONF"
+          "D6"
         ],
-        "cost_inr": 0.3396,
+        "cost_inr": 0.2536,
         "latency_s": null
       },
       {
@@ -1552,9 +1065,10 @@
         "d2v_trap": false,
         "flags": [
           "D10",
-          "D8"
+          "D8",
+          "LOW_CONF"
         ],
-        "cost_inr": 0.2976,
+        "cost_inr": 0.2249,
         "latency_s": null
       },
       {
@@ -1563,14 +1077,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.2902,
+        "flags": [],
+        "cost_inr": 0.2613,
         "latency_s": null
       },
       {
@@ -1588,7 +1100,7 @@
         "flags": [
           "D2"
         ],
-        "cost_inr": 0.2394,
+        "cost_inr": 0.2289,
         "latency_s": null
       },
       {
@@ -1602,7 +1114,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.3353,
+        "cost_inr": 0.2269,
         "latency_s": null
       },
       {
@@ -1616,7 +1128,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2236,
+        "cost_inr": 0.221,
         "latency_s": null
       },
       {
@@ -1625,17 +1137,16 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D5"
         ],
         "d2v_trap": false,
         "flags": [
-          "D5",
-          "LOW_CONF"
+          "D5"
         ],
-        "cost_inr": 0.3067,
+        "cost_inr": 0.2569,
         "latency_s": null
       },
       {
@@ -1653,7 +1164,7 @@
         "flags": [
           "D1"
         ],
-        "cost_inr": 0.1956,
+        "cost_inr": 0.1949,
         "latency_s": null
       },
       {
@@ -1667,7 +1178,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2203,
+        "cost_inr": 0.2207,
         "latency_s": null
       },
       {
@@ -1683,9 +1194,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "LOW_CONF"
+          "D10"
         ],
-        "cost_inr": 0.3021,
+        "cost_inr": 0.2686,
         "latency_s": null
       },
       {
@@ -1703,7 +1214,7 @@
         "flags": [
           "D8"
         ],
-        "cost_inr": 0.2296,
+        "cost_inr": 0.2241,
         "latency_s": null
       },
       {
@@ -1721,7 +1232,7 @@
         "flags": [
           "D7"
         ],
-        "cost_inr": 0.2265,
+        "cost_inr": 0.2178,
         "latency_s": null
       },
       {
@@ -1741,7 +1252,7 @@
           "D2",
           "D4"
         ],
-        "cost_inr": 0.2227,
+        "cost_inr": 0.217,
         "latency_s": null
       },
       {
@@ -1750,17 +1261,16 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D7"
         ],
         "d2v_trap": false,
         "flags": [
-          "D7",
-          "LOW_CONF"
+          "D7"
         ],
-        "cost_inr": 0.4963,
+        "cost_inr": 0.2585,
         "latency_s": null
       },
       {
@@ -1780,7 +1290,7 @@
           "D1",
           "D3"
         ],
-        "cost_inr": 0.142,
+        "cost_inr": 0.1385,
         "latency_s": null
       },
       {
@@ -1794,7 +1304,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2277,
+        "cost_inr": 0.2244,
         "latency_s": null
       },
       {
@@ -1808,7 +1318,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2618,
+        "cost_inr": 0.2572,
         "latency_s": null
       },
       {
@@ -1826,7 +1336,7 @@
         "flags": [
           "D5"
         ],
-        "cost_inr": 0.2626,
+        "cost_inr": 0.2582,
         "latency_s": null
       },
       {
@@ -1840,7 +1350,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2364,
+        "cost_inr": 0.2252,
         "latency_s": null
       },
       {
@@ -1854,7 +1364,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2572,
+        "cost_inr": 0.2513,
         "latency_s": null
       },
       {
@@ -1874,7 +1384,7 @@
           "D8",
           "D9"
         ],
-        "cost_inr": 0.2128,
+        "cost_inr": 0.2137,
         "latency_s": null
       },
       {
@@ -1892,10 +1402,9 @@
         "d2v_trap": false,
         "flags": [
           "D2",
-          "D3",
-          "LOW_CONF"
+          "D3"
         ],
-        "cost_inr": 0.3002,
+        "cost_inr": 0.2532,
         "latency_s": null
       },
       {
@@ -1904,17 +1413,16 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D1"
         ],
         "d2v_trap": false,
         "flags": [
-          "D1",
-          "LOW_CONF"
+          "D1"
         ],
-        "cost_inr": 0.33,
+        "cost_inr": 0.1972,
         "latency_s": null
       },
       {
@@ -1932,7 +1440,7 @@
         "flags": [
           "D1"
         ],
-        "cost_inr": 0.2232,
+        "cost_inr": 0.1949,
         "latency_s": null
       },
       {
@@ -1941,15 +1449,12 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "D2",
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3144,
+        "flags": [],
+        "cost_inr": 0.2812,
         "latency_s": null
       },
       {
@@ -1963,7 +1468,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2476,
+        "cost_inr": 0.2479,
         "latency_s": null
       },
       {
@@ -1977,7 +1482,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2574,
+        "cost_inr": 0.2645,
         "latency_s": null
       },
       {
@@ -1995,7 +1500,7 @@
         "flags": [
           "D4"
         ],
-        "cost_inr": 0.2601,
+        "cost_inr": 0.2638,
         "latency_s": null
       },
       {
@@ -2004,17 +1509,16 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D6"
         ],
         "d2v_trap": false,
         "flags": [
-          "D6",
-          "LOW_CONF"
+          "D6"
         ],
-        "cost_inr": 0.2786,
+        "cost_inr": 0.2432,
         "latency_s": null
       },
       {
@@ -2023,12 +1527,14 @@
         "difficulty": "medium",
         "language": "hi",
         "expected": "READY",
-        "agent": "READY",
-        "correct": true,
+        "agent": "ESCALATE",
+        "correct": false,
         "expected_defects": [],
         "d2v_trap": true,
-        "flags": [],
-        "cost_inr": 0.2549,
+        "flags": [
+          "D2"
+        ],
+        "cost_inr": 0.2463,
         "latency_s": null
       },
       {
@@ -2037,14 +1543,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": true,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.285,
+        "flags": [],
+        "cost_inr": 0.2605,
         "latency_s": null
       },
       {
@@ -2053,14 +1557,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.2977,
+        "flags": [],
+        "cost_inr": 0.2201,
         "latency_s": null
       },
       {
@@ -2080,7 +1582,7 @@
           "D4",
           "D9"
         ],
-        "cost_inr": 0.2375,
+        "cost_inr": 0.2315,
         "latency_s": null
       },
       {
@@ -2089,14 +1591,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3079,
+        "flags": [],
+        "cost_inr": 0.2685,
         "latency_s": null
       },
       {
@@ -2105,8 +1605,8 @@
         "difficulty": "medium",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D3",
           "D7"
@@ -2114,10 +1614,9 @@
         "d2v_trap": false,
         "flags": [
           "D3",
-          "D7",
-          "LOW_CONF"
+          "D7"
         ],
-        "cost_inr": 0.3006,
+        "cost_inr": 0.2464,
         "latency_s": null
       },
       {
@@ -2137,7 +1636,7 @@
           "D2",
           "D3"
         ],
-        "cost_inr": 0.2495,
+        "cost_inr": 0.246,
         "latency_s": null
       },
       {
@@ -2157,7 +1656,7 @@
           "D1",
           "D6"
         ],
-        "cost_inr": 0.2447,
+        "cost_inr": 0.2419,
         "latency_s": null
       },
       {
@@ -2171,7 +1670,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2757,
+        "cost_inr": 0.2429,
         "latency_s": null
       },
       {
@@ -2185,7 +1684,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2326,
+        "cost_inr": 0.2274,
         "latency_s": null
       },
       {
@@ -2199,7 +1698,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2832,
+        "cost_inr": 0.2307,
         "latency_s": null
       },
       {
@@ -2213,7 +1712,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2571,
+        "cost_inr": 0.255,
         "latency_s": null
       },
       {
@@ -2227,7 +1726,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2321,
+        "cost_inr": 0.2306,
         "latency_s": null
       },
       {
@@ -2241,7 +1740,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.248,
+        "cost_inr": 0.2469,
         "latency_s": null
       },
       {
@@ -2255,7 +1754,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2592,
+        "cost_inr": 0.2508,
         "latency_s": null
       },
       {
@@ -2275,7 +1774,7 @@
           "D8",
           "D9"
         ],
-        "cost_inr": 0.2175,
+        "cost_inr": 0.2111,
         "latency_s": null
       },
       {
@@ -2291,10 +1790,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D11",
-          "LOW_CONF"
+          "D11"
         ],
-        "cost_inr": 0.2778,
+        "cost_inr": 0.238,
         "latency_s": null
       },
       {
@@ -2312,7 +1810,7 @@
         "flags": [
           "D3"
         ],
-        "cost_inr": 0.2378,
+        "cost_inr": 0.2385,
         "latency_s": null
       },
       {
@@ -2326,7 +1824,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2707,
+        "cost_inr": 0.246,
         "latency_s": null
       },
       {
@@ -2344,7 +1842,7 @@
         "flags": [
           "D7"
         ],
-        "cost_inr": 0.2454,
+        "cost_inr": 0.2404,
         "latency_s": null
       },
       {
@@ -2353,14 +1851,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": true,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.2753,
+        "flags": [],
+        "cost_inr": 0.2498,
         "latency_s": null
       },
       {
@@ -2374,7 +1870,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2367,
+        "cost_inr": 0.2177,
         "latency_s": null
       },
       {
@@ -2392,7 +1888,7 @@
         "flags": [
           "D7"
         ],
-        "cost_inr": 0.3706,
+        "cost_inr": 0.2401,
         "latency_s": null
       },
       {
@@ -2401,8 +1897,8 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D1",
           "D4"
@@ -2410,10 +1906,9 @@
         "d2v_trap": false,
         "flags": [
           "D1",
-          "D4",
-          "LOW_CONF"
+          "D4"
         ],
-        "cost_inr": 0.26,
+        "cost_inr": 0.1813,
         "latency_s": null
       },
       {
@@ -2431,7 +1926,7 @@
         "flags": [
           "D11"
         ],
-        "cost_inr": 0.2215,
+        "cost_inr": 0.2274,
         "latency_s": null
       },
       {
@@ -2445,7 +1940,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2078,
+        "cost_inr": 0.2016,
         "latency_s": null
       },
       {
@@ -2463,7 +1958,7 @@
         "flags": [
           "D11"
         ],
-        "cost_inr": 0.2512,
+        "cost_inr": 0.2372,
         "latency_s": null
       },
       {
@@ -2472,17 +1967,16 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D5"
         ],
         "d2v_trap": false,
         "flags": [
-          "D5",
-          "LOW_CONF"
+          "D5"
         ],
-        "cost_inr": 0.2476,
+        "cost_inr": 0.2191,
         "latency_s": null
       },
       {
@@ -2500,7 +1994,7 @@
         "flags": [
           "D8"
         ],
-        "cost_inr": 0.2493,
+        "cost_inr": 0.2397,
         "latency_s": null
       },
       {
@@ -2509,14 +2003,12 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3157,
+        "flags": [],
+        "cost_inr": 0.2753,
         "latency_s": null
       },
       {
@@ -2530,7 +2022,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2309,
+        "cost_inr": 0.227,
         "latency_s": null
       },
       {
@@ -2548,7 +2040,7 @@
         "flags": [
           "D4"
         ],
-        "cost_inr": 0.2227,
+        "cost_inr": 0.2122,
         "latency_s": null
       },
       {
@@ -2566,9 +2058,10 @@
         "d2v_trap": false,
         "flags": [
           "D3",
-          "D5"
+          "D5",
+          "LOW_CONF"
         ],
-        "cost_inr": 0.2611,
+        "cost_inr": 0.2559,
         "latency_s": null
       },
       {
@@ -2586,7 +2079,7 @@
         "flags": [
           "D9"
         ],
-        "cost_inr": 0.2836,
+        "cost_inr": 0.2191,
         "latency_s": null
       },
       {
@@ -2600,7 +2093,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2858,
+        "cost_inr": 0.2778,
         "latency_s": null
       },
       {
@@ -2609,8 +2102,8 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D3",
           "D7"
@@ -2618,10 +2111,9 @@
         "d2v_trap": false,
         "flags": [
           "D3",
-          "D7",
-          "LOW_CONF"
+          "D7"
         ],
-        "cost_inr": 0.2804,
+        "cost_inr": 0.2653,
         "latency_s": null
       },
       {
@@ -2641,7 +2133,7 @@
           "D10",
           "LOW_CONF"
         ],
-        "cost_inr": 0.2365,
+        "cost_inr": 0.2219,
         "latency_s": null
       },
       {
@@ -2655,7 +2147,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2272,
+        "cost_inr": 0.222,
         "latency_s": null
       },
       {
@@ -2673,7 +2165,7 @@
         "flags": [
           "D2"
         ],
-        "cost_inr": 0.2511,
+        "cost_inr": 0.2543,
         "latency_s": null
       },
       {
@@ -2682,14 +2174,12 @@
         "difficulty": "medium",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3359,
+        "flags": [],
+        "cost_inr": 0.2356,
         "latency_s": null
       },
       {
@@ -2703,7 +2193,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2661,
+        "cost_inr": 0.2637,
         "latency_s": null
       },
       {
@@ -2721,10 +2211,9 @@
         "d2v_trap": false,
         "flags": [
           "D2",
-          "D3",
-          "LOW_CONF"
+          "D3"
         ],
-        "cost_inr": 0.2579,
+        "cost_inr": 0.2207,
         "latency_s": null
       },
       {
@@ -2733,14 +2222,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": true,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.283,
+        "flags": [],
+        "cost_inr": 0.2405,
         "latency_s": null
       },
       {
@@ -2754,7 +2241,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2639,
+        "cost_inr": 0.2581,
         "latency_s": null
       },
       {
@@ -2768,7 +2255,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2295,
+        "cost_inr": 0.2393,
         "latency_s": null
       },
       {
@@ -2788,7 +2275,7 @@
           "D1",
           "D11"
         ],
-        "cost_inr": 0.1974,
+        "cost_inr": 0.1927,
         "latency_s": null
       },
       {
@@ -2806,7 +2293,7 @@
         "flags": [
           "D5"
         ],
-        "cost_inr": 0.2567,
+        "cost_inr": 0.2518,
         "latency_s": null
       },
       {
@@ -2820,7 +2307,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2682,
+        "cost_inr": 0.268,
         "latency_s": null
       },
       {
@@ -2838,7 +2325,7 @@
         "flags": [
           "D5"
         ],
-        "cost_inr": 0.2638,
+        "cost_inr": 0.2611,
         "latency_s": null
       },
       {
@@ -2847,14 +2334,12 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.386,
+        "flags": [],
+        "cost_inr": 0.2795,
         "latency_s": null
       },
       {
@@ -2874,7 +2359,7 @@
           "D7",
           "D9"
         ],
-        "cost_inr": 0.2134,
+        "cost_inr": 0.2158,
         "latency_s": null
       },
       {
@@ -2892,7 +2377,7 @@
         "flags": [
           "D7"
         ],
-        "cost_inr": 0.2666,
+        "cost_inr": 0.2646,
         "latency_s": null
       },
       {
@@ -2910,7 +2395,7 @@
         "flags": [
           "D9"
         ],
-        "cost_inr": 0.2395,
+        "cost_inr": 0.2371,
         "latency_s": null
       },
       {
@@ -2928,7 +2413,7 @@
         "flags": [
           "D6"
         ],
-        "cost_inr": 0.2891,
+        "cost_inr": 0.2198,
         "latency_s": null
       },
       {
@@ -2937,16 +2422,17 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "RETURN",
-        "correct": true,
+        "agent": "ESCALATE",
+        "correct": false,
         "expected_defects": [
           "D4"
         ],
         "d2v_trap": false,
         "flags": [
-          "D4"
+          "D4",
+          "LOW_CONF"
         ],
-        "cost_inr": 0.345,
+        "cost_inr": 0.2434,
         "latency_s": null
       },
       {
@@ -2960,7 +2446,7 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [],
-        "cost_inr": 0.2456,
+        "cost_inr": 0.2517,
         "latency_s": null
       },
       {
@@ -2974,7 +2460,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2227,
+        "cost_inr": 0.2205,
         "latency_s": null
       },
       {
@@ -2992,7 +2478,7 @@
         "flags": [
           "D6"
         ],
-        "cost_inr": 0.2418,
+        "cost_inr": 0.2376,
         "latency_s": null
       },
       {
@@ -3006,7 +2492,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2692,
+        "cost_inr": 0.2705,
         "latency_s": null
       },
       {
@@ -3020,7 +2506,7 @@
         "expected_defects": [],
         "d2v_trap": true,
         "flags": [],
-        "cost_inr": 0.2576,
+        "cost_inr": 0.2714,
         "latency_s": null
       },
       {
@@ -3038,10 +2524,9 @@
         "d2v_trap": false,
         "flags": [
           "D11",
-          "D9",
-          "LOW_CONF"
+          "D9"
         ],
-        "cost_inr": 0.3575,
+        "cost_inr": 0.2286,
         "latency_s": null
       },
       {
@@ -3061,7 +2546,7 @@
           "D11",
           "LOW_CONF"
         ],
-        "cost_inr": 0.2489,
+        "cost_inr": 0.2207,
         "latency_s": null
       },
       {
@@ -3070,8 +2555,8 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D1",
           "D7"
@@ -3079,10 +2564,9 @@
         "d2v_trap": false,
         "flags": [
           "D1",
-          "D7",
-          "LOW_CONF"
+          "D7"
         ],
-        "cost_inr": 0.1987,
+        "cost_inr": 0.1853,
         "latency_s": null
       },
       {
@@ -3100,7 +2584,7 @@
         "flags": [
           "D2"
         ],
-        "cost_inr": 0.2138,
+        "cost_inr": 0.2218,
         "latency_s": null
       },
       {
@@ -3109,14 +2593,12 @@
         "difficulty": "medium",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.2779,
+        "flags": [],
+        "cost_inr": 0.2541,
         "latency_s": null
       },
       {
@@ -3125,18 +2607,19 @@
         "difficulty": "easy",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "RETURN",
-        "correct": true,
+        "agent": "ESCALATE",
+        "correct": false,
         "expected_defects": [
           "D5",
           "D6"
         ],
         "d2v_trap": false,
         "flags": [
+          "D10",
           "D5",
           "D6"
         ],
-        "cost_inr": 0.2283,
+        "cost_inr": 0.2349,
         "latency_s": null
       },
       {
@@ -3154,7 +2637,7 @@
         "flags": [
           "D3"
         ],
-        "cost_inr": 0.2527,
+        "cost_inr": 0.2483,
         "latency_s": null
       },
       {
@@ -3170,10 +2653,9 @@
         ],
         "d2v_trap": false,
         "flags": [
-          "D2",
-          "LOW_CONF"
+          "D2"
         ],
-        "cost_inr": 0.2465,
+        "cost_inr": 0.2399,
         "latency_s": null
       },
       {
@@ -3182,14 +2664,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": true,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.3239,
+        "flags": [],
+        "cost_inr": 0.2802,
         "latency_s": null
       },
       {
@@ -3207,9 +2687,10 @@
         "d2v_trap": false,
         "flags": [
           "D10",
-          "D8"
+          "D8",
+          "LOW_CONF"
         ],
-        "cost_inr": 0.2644,
+        "cost_inr": 0.2588,
         "latency_s": null
       },
       {
@@ -3218,14 +2699,12 @@
         "difficulty": "hard",
         "language": "en",
         "expected": "READY",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "READY",
+        "correct": true,
         "expected_defects": [],
         "d2v_trap": false,
-        "flags": [
-          "LOW_CONF"
-        ],
-        "cost_inr": 0.2457,
+        "flags": [],
+        "cost_inr": 0.2331,
         "latency_s": null
       },
       {
@@ -3239,10 +2718,9 @@
         "expected_defects": [],
         "d2v_trap": false,
         "flags": [
-          "D2",
           "LOW_CONF"
         ],
-        "cost_inr": 0.2579,
+        "cost_inr": 0.2227,
         "latency_s": null
       },
       {
@@ -3251,18 +2729,16 @@
         "difficulty": "hard",
         "language": "hi",
         "expected": "RETURN",
-        "agent": "ESCALATE",
-        "correct": false,
+        "agent": "RETURN",
+        "correct": true,
         "expected_defects": [
           "D4"
         ],
         "d2v_trap": false,
         "flags": [
-          "D2",
-          "D4",
-          "LOW_CONF"
+          "D4"
         ],
-        "cost_inr": 0.3212,
+        "cost_inr": 0.2633,
         "latency_s": null
       },
       {
@@ -3283,7 +2759,7 @@
           "D4",
           "LOW_CONF"
         ],
-        "cost_inr": 0.2736,
+        "cost_inr": 0.2757,
         "latency_s": null
       },
       {
@@ -3303,7 +2779,7 @@
           "D11",
           "D5"
         ],
-        "cost_inr": 0.2582,
+        "cost_inr": 0.2335,
         "latency_s": null
       }
     ],
@@ -3323,39 +2799,39 @@
     "current_threshold": 0.75,
     "fields": {
       "n": 1656,
-      "correct": 1610,
-      "accuracy": 0.9722
+      "correct": 1644,
+      "accuracy": 0.9928
     },
     "buckets": [
       {
         "bucket": "0.0–0.5",
-        "n": 30,
+        "n": 0,
         "correct": 0,
-        "accuracy": 0.0
+        "accuracy": null
       },
       {
         "bucket": "0.5–0.7",
-        "n": 10,
-        "correct": 6,
-        "accuracy": 0.6
+        "n": 4,
+        "correct": 4,
+        "accuracy": 1.0
       },
       {
         "bucket": "0.7–0.8",
-        "n": 13,
-        "correct": 12,
-        "accuracy": 0.9231
+        "n": 10,
+        "correct": 7,
+        "accuracy": 0.7
       },
       {
         "bucket": "0.8–0.9",
-        "n": 128,
-        "correct": 120,
-        "accuracy": 0.9375
+        "n": 131,
+        "correct": 122,
+        "accuracy": 0.9313
       },
       {
         "bucket": "0.9–1.0",
-        "n": 1475,
-        "correct": 1472,
-        "accuracy": 0.998
+        "n": 1511,
+        "correct": 1511,
+        "accuracy": 1.0
       }
     ],
     "by_field": {
@@ -3371,13 +2847,13 @@
       },
       "application_form.address": {
         "n": 119,
-        "correct": 110,
-        "accuracy": 0.9244
+        "correct": 109,
+        "accuracy": 0.916
       },
       "application_form.applicant_name": {
         "n": 119,
-        "correct": 115,
-        "accuracy": 0.9664
+        "correct": 118,
+        "accuracy": 0.9916
       },
       "application_form.dob": {
         "n": 119,
@@ -3416,8 +2892,8 @@
       },
       "income_assessment.members": {
         "n": 116,
-        "correct": 116,
-        "accuracy": 1.0
+        "correct": 115,
+        "accuracy": 0.9914
       },
       "passbook.account_holder": {
         "n": 119,
@@ -3426,40 +2902,40 @@
       },
       "passbook.monthly_inflows": {
         "n": 119,
-        "correct": 86,
-        "accuracy": 0.7227
+        "correct": 119,
+        "accuracy": 1.0
       }
     },
     "by_language_difficulty": {
       "en/easy": {
         "n": 425,
-        "correct": 425,
-        "accuracy": 1.0
+        "correct": 424,
+        "accuracy": 0.9976
       },
       "en/medium": {
         "n": 303,
-        "correct": 300,
-        "accuracy": 0.9901
+        "correct": 303,
+        "accuracy": 1.0
       },
       "en/hard": {
         "n": 330,
-        "correct": 308,
-        "accuracy": 0.9333
+        "correct": 327,
+        "accuracy": 0.9909
       },
       "hi/easy": {
         "n": 140,
-        "correct": 140,
-        "accuracy": 1.0
+        "correct": 139,
+        "accuracy": 0.9929
       },
       "hi/medium": {
         "n": 250,
-        "correct": 245,
-        "accuracy": 0.98
+        "correct": 247,
+        "accuracy": 0.988
       },
       "hi/hard": {
         "n": 208,
-        "correct": 192,
-        "accuracy": 0.9231
+        "correct": 204,
+        "accuracy": 0.9808
       }
     },
     "recommended_threshold": 0.5,
@@ -3468,18 +2944,18 @@
         "fit_on": "half 1",
         "threshold": 0.5,
         "held_out_accuracy_at_or_above": {
-          "n": 818,
-          "correct": 810,
-          "accuracy": 0.9902
+          "n": 831,
+          "correct": 823,
+          "accuracy": 0.9904
         }
       },
       {
         "fit_on": "half 2",
         "threshold": 0.5,
         "held_out_accuracy_at_or_above": {
-          "n": 808,
-          "correct": 800,
-          "accuracy": 0.9901
+          "n": 825,
+          "correct": 821,
+          "accuracy": 0.9952
         }
       }
     ],
@@ -3487,116 +2963,116 @@
       {
         "threshold": 0.5,
         "fields_at_or_above": {
-          "n": 1626,
-          "correct": 1610,
-          "accuracy": 0.9902
+          "n": 1656,
+          "correct": 1644,
+          "accuracy": 0.9928
         },
-        "silent_errors": 16,
+        "silent_errors": 12,
         "ready_files_with_silent_error": 4,
-        "escalation_rate": 0.4833,
-        "route_accuracy": 0.8083
+        "escalation_rate": 0.3167,
+        "route_accuracy": 0.975
       },
       {
         "threshold": 0.55,
         "fields_at_or_above": {
-          "n": 1621,
-          "correct": 1607,
-          "accuracy": 0.9914
+          "n": 1656,
+          "correct": 1644,
+          "accuracy": 0.9928
         },
-        "silent_errors": 14,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5083,
-        "route_accuracy": 0.7833
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.3083,
+        "route_accuracy": 0.9833
       },
       {
         "threshold": 0.6,
         "fields_at_or_above": {
-          "n": 1620,
-          "correct": 1606,
-          "accuracy": 0.9914
+          "n": 1656,
+          "correct": 1644,
+          "accuracy": 0.9928
         },
-        "silent_errors": 14,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5167,
-        "route_accuracy": 0.775
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.3083,
+        "route_accuracy": 0.9833
       },
       {
         "threshold": 0.65,
         "fields_at_or_above": {
-          "n": 1616,
-          "correct": 1604,
-          "accuracy": 0.9926
+          "n": 1652,
+          "correct": 1640,
+          "accuracy": 0.9927
         },
         "silent_errors": 12,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5167,
-        "route_accuracy": 0.775
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.3083,
+        "route_accuracy": 0.9833
       },
       {
         "threshold": 0.7,
         "fields_at_or_above": {
-          "n": 1616,
-          "correct": 1604,
-          "accuracy": 0.9926
+          "n": 1652,
+          "correct": 1640,
+          "accuracy": 0.9927
         },
         "silent_errors": 12,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5167,
-        "route_accuracy": 0.775
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.3083,
+        "route_accuracy": 0.9833
       },
       {
         "threshold": 0.75,
         "fields_at_or_above": {
-          "n": 1612,
-          "correct": 1600,
-          "accuracy": 0.9926
+          "n": 1647,
+          "correct": 1637,
+          "accuracy": 0.9939
         },
-        "silent_errors": 12,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5167,
-        "route_accuracy": 0.775
+        "silent_errors": 10,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.325,
+        "route_accuracy": 0.9667
       },
       {
         "threshold": 0.8,
         "fields_at_or_above": {
-          "n": 1603,
-          "correct": 1592,
-          "accuracy": 0.9931
+          "n": 1642,
+          "correct": 1633,
+          "accuracy": 0.9945
         },
-        "silent_errors": 11,
+        "silent_errors": 9,
         "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5417,
-        "route_accuracy": 0.75
+        "escalation_rate": 0.3417,
+        "route_accuracy": 0.95
       },
       {
         "threshold": 0.85,
         "fields_at_or_above": {
-          "n": 1579,
-          "correct": 1571,
-          "accuracy": 0.9949
+          "n": 1615,
+          "correct": 1610,
+          "accuracy": 0.9969
         },
-        "silent_errors": 8,
-        "ready_files_with_silent_error": 0,
-        "escalation_rate": 0.5917,
-        "route_accuracy": 0.7
+        "silent_errors": 5,
+        "ready_files_with_silent_error": 1,
+        "escalation_rate": 0.475,
+        "route_accuracy": 0.8167
       },
       {
         "threshold": 0.9,
         "fields_at_or_above": {
-          "n": 1475,
-          "correct": 1472,
-          "accuracy": 0.998
+          "n": 1511,
+          "correct": 1511,
+          "accuracy": 1.0
         },
-        "silent_errors": 3,
+        "silent_errors": 0,
         "ready_files_with_silent_error": 0,
-        "escalation_rate": 0.7917,
-        "route_accuracy": 0.5
+        "escalation_rate": 0.7583,
+        "route_accuracy": 0.5333
       },
       {
         "threshold": 0.95,
         "fields_at_or_above": {
-          "n": 846,
-          "correct": 846,
+          "n": 964,
+          "correct": 964,
           "accuracy": 1.0
         },
         "silent_errors": 0,
@@ -3610,93 +3086,62 @@
       "rule_pick": 0.5,
       "top_bucket": {
         "from": 0.9,
-        "share": 0.8907,
-        "n": 1475,
-        "correct": 1472,
-        "accuracy": 0.998
+        "share": 0.9124,
+        "n": 1511,
+        "correct": 1511,
+        "accuracy": 1.0
       },
       "buckets_below_top": [
         {
-          "bucket": "0.0–0.5",
-          "n": 30,
-          "correct": 0,
-          "accuracy": 0.0
-        },
-        {
           "bucket": "0.5–0.7",
-          "n": 10,
-          "correct": 6,
-          "accuracy": 0.6
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1.0
         },
         {
           "bucket": "0.7–0.8",
-          "n": 13,
-          "correct": 12,
-          "accuracy": 0.9231
+          "n": 10,
+          "correct": 7,
+          "accuracy": 0.7
         },
         {
           "bucket": "0.8–0.9",
-          "n": 128,
-          "correct": 120,
-          "accuracy": 0.9375
+          "n": 131,
+          "correct": 122,
+          "accuracy": 0.9313
         }
       ],
       "newly_passing_if_lowered": {
         "to": 0.5,
-        "n": 14,
-        "correct": 10,
-        "accuracy": 0.7143,
+        "n": 9,
+        "correct": 7,
+        "accuracy": 0.7778,
         "by_field": {
           "application_form.address": {
-            "n": 3,
+            "n": 4,
             "correct": 2,
-            "accuracy": 0.6667
+            "accuracy": 0.5
           },
           "application_form.loan_amount": {
-            "n": 2,
-            "correct": 2,
+            "n": 4,
+            "correct": 4,
             "accuracy": 1.0
           },
           "income_assessment.household_monthly_income": {
-            "n": 2,
-            "correct": 2,
+            "n": 1,
+            "correct": 1,
             "accuracy": 1.0
-          },
-          "passbook.monthly_inflows": {
-            "n": 7,
-            "correct": 4,
-            "accuracy": 0.5714
           }
         }
       },
       "silent_errors_at_kept": {
-        "n": 12,
+        "n": 10,
         "by_field": {
           "application_form.address": 8,
-          "application_form.applicant_name": 4
+          "application_form.applicant_name": 1,
+          "income_assessment.members": 1
         },
         "examples": [
-          {
-            "file_id": "SYN-F041",
-            "field": "application_form.applicant_name",
-            "confidence": 0.9,
-            "extracted": "फूलमनी उराव",
-            "true": "फूलमनी उरांव"
-          },
-          {
-            "file_id": "SYN-F068",
-            "field": "application_form.address",
-            "confidence": 0.9,
-            "extracted": "H.No. 231, Ward I, Village Kandhar, District Nanded, Maharashtra 431298",
-            "true": "H.No. 231, Ward 1, Village Kandhar, District Nanded, Maharashtra 431298"
-          },
-          {
-            "file_id": "SYN-F118",
-            "field": "application_form.applicant_name",
-            "confidence": 0.9,
-            "extracted": "रिकू कुमारी",
-            "true": "रिंकू कुमारी"
-          },
           {
             "file_id": "SYN-F003",
             "field": "application_form.address",
@@ -3705,11 +3150,11 @@
             "true": "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026"
           },
           {
-            "file_id": "SYN-F009",
-            "field": "application_form.address",
+            "file_id": "SYN-F046",
+            "field": "application_form.applicant_name",
             "confidence": 0.85,
-            "extracted": "H.No. 140, Ward I, Village Talwandi Sabo, District Bathinda, Punjab 151288",
-            "true": "H.No. 140, Ward 1, Village Talwandi Sabo, District Bathinda, Punjab 151288"
+            "extracted": "मनोज माधव",
+            "true": "मनोज यादव"
           },
           {
             "file_id": "SYN-F079",
@@ -3726,18 +3171,18 @@
             "true": "H.No. 90, Ward 11, Village Domkal, District Murshidabad, West Bengal 742251"
           },
           {
-            "file_id": "SYN-F117",
-            "field": "application_form.applicant_name",
+            "file_id": "SYN-F118",
+            "field": "application_form.address",
             "confidence": 0.85,
-            "extracted": "मंगल कुमार",
-            "true": "मंगल कुजूर"
+            "extracted": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गमा, बिहार 823089",
+            "true": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गया, बिहार 823089"
           },
           {
-            "file_id": "SYN-F046",
+            "file_id": "SYN-F050",
             "field": "application_form.address",
-            "confidence": 0.8,
-            "extracted": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गमा, बिहार 823025",
-            "true": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गया, बिहार 823025"
+            "confidence": 0.82,
+            "extracted": "H.No. S8, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+            "true": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229"
           },
           {
             "file_id": "SYN-F054",
@@ -3747,44 +3192,51 @@
             "true": "मकान नं. 28, वार्ड 11, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026"
           },
           {
-            "file_id": "SYN-F087",
-            "field": "application_form.applicant_name",
+            "file_id": "SYN-F111",
+            "field": "income_assessment.members",
             "confidence": 0.8,
-            "extracted": "भंवरी सौनी",
-            "true": "भंवरी सैनी"
+            "extracted": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name':",
+            "true": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name':"
           },
           {
-            "file_id": "SYN-F118",
+            "file_id": "SYN-F112",
+            "field": "application_form.address",
+            "confidence": 0.8,
+            "extracted": "मकान नं. 31, वाई S, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+            "true": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169"
+          },
+          {
+            "file_id": "SYN-F033",
             "field": "application_form.address",
             "confidence": 0.75,
-            "extracted": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गमा, बिहार 823089",
-            "true": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गया, बिहार 823089"
+            "extracted": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka S91035",
+            "true": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035"
           }
         ]
       },
       "tradeoff_kept": {
         "threshold": 0.75,
         "fields_at_or_above": {
-          "n": 1612,
-          "correct": 1600,
-          "accuracy": 0.9926
+          "n": 1647,
+          "correct": 1637,
+          "accuracy": 0.9939
         },
-        "silent_errors": 12,
-        "ready_files_with_silent_error": 3,
-        "escalation_rate": 0.5167,
-        "route_accuracy": 0.775
+        "silent_errors": 10,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.325,
+        "route_accuracy": 0.9667
       },
       "tradeoff_rule_pick": {
         "threshold": 0.5,
         "fields_at_or_above": {
-          "n": 1626,
-          "correct": 1610,
-          "accuracy": 0.9902
+          "n": 1656,
+          "correct": 1644,
+          "accuracy": 0.9928
         },
-        "silent_errors": 16,
+        "silent_errors": 12,
         "ready_files_with_silent_error": 4,
-        "escalation_rate": 0.4833,
-        "route_accuracy": 0.8083
+        "escalation_rate": 0.3167,
+        "route_accuracy": 0.975
       }
     }
   },
@@ -3792,184 +3244,22 @@
     "haiku": {
       "items": [
         {
-          "file_id": "SYN-F006",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[6810, 7270, 5770, 6940]' (conf 0.40), printed '[6810, 7270, 6330, 6380]'"
-        },
-        {
-          "file_id": "SYN-F014",
+          "file_id": "SYN-F046",
           "kind": "wrong_route",
           "code": "READY→ESCALATE",
-          "cause": "over_flagging",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.50 < threshold 0.75)"
-        },
-        {
-          "file_id": "SYN-F015",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
           "cause": "hindi",
           "difficulty": "medium",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[10940, 12830, 15890, 15790, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
-        },
-        {
-          "file_id": "SYN-F019",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[10850, 10150, 6750, 11460, 8760, 12560]' (conf 0.40), printed '[10850, 10150, 9250, 10520, 9260, 10500]'"
-        },
-        {
-          "file_id": "SYN-F023",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[5170, 12970, 8620, 11000, 5890]' (conf 0.00), printed '[9600, 9750, 10560, 10150, 8020]'"
-        },
-        {
-          "file_id": "SYN-F026",
-          "kind": "missed_defect",
-          "code": "D10",
-          "cause": "rule_edge_case",
-          "difficulty": "medium",
-          "language": "hi",
-          "evidence": "fields read correctly; check did not fire"
-        },
-        {
-          "file_id": "SYN-F030",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[36450, 8330, 20980, 21640, 20880]' (conf 0.00), printed '[23480, 21300, 20980, 21640, 20880]'"
-        },
-        {
-          "file_id": "SYN-F039",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[20400, 20830, 9480]' (conf 0.00), printed '[20400, 20830, 18270]'"
-        },
-        {
-          "file_id": "SYN-F041",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
           "language": "hi",
           "evidence": "from false_flag D2"
         },
         {
-          "file_id": "SYN-F041",
+          "file_id": "SYN-F046",
           "kind": "false_flag",
           "code": "D2",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'; application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'; application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'"
-        },
-        {
-          "file_id": "SYN-F045",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[23160, 31410, 13020, 37180, 7870]' (conf 0.00), printed '[23160, 25080, 19350, 22170, 22880]'"
-        },
-        {
-          "file_id": "SYN-F047",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[7020, 10250, 6440, 7550, 8760, 7180]' (conf 0.00), printed '[8740, 8530, 7730, 8700, 8800, 7820]'"
-        },
-        {
-          "file_id": "SYN-F048",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[9100, 13910, 7990]' (conf 0.00), printed '[11260, 11750, 9510]'"
-        },
-        {
-          "file_id": "SYN-F050",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[6200, 6230, 6810, 10500, 5710, 5280]' (conf 0.00), printed '[6650, 6230, 6810, 7810, 7080, 6600]'"
-        },
-        {
-          "file_id": "SYN-F051",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
           "cause": "hindi",
           "difficulty": "medium",
           "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[26900, 16720, 31270, 13720, 23540, 17790]' (conf 0.00), printed '[21530, 22090, 22740, 22250, 20860, 20470]'"
-        },
-        {
-          "file_id": "SYN-F066",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "over_flagging",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.55 < threshold 0.75)"
-        },
-        {
-          "file_id": "SYN-F069",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[25460, 25820, 41380]' (conf 0.50), printed '[32800, 29920, 29940]'"
-        },
-        {
-          "file_id": "SYN-F073",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[12700, 12870, 10220]' (conf 0.00), printed '[10410, 11050, 14330]'"
-        },
-        {
-          "file_id": "SYN-F075",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[8710, 8950, 12630, 5500, 14990, 3130]' (conf 0.00), printed '[8710, 8610, 7980, 10490, 8920, 9200]'"
-        },
-        {
-          "file_id": "SYN-F081",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
+          "evidence": "application_form.applicant_name read 'मनोज माधव' (conf 0.85), printed 'मनोज यादव'; application_form.applicant_name read 'मनोज माधव' (conf 0.85), printed 'मनोज यादव'; application_form.applicant_name read 'मनोज माधव' (conf 0.85), printed 'मनोज यादव'"
         },
         {
           "file_id": "SYN-F082",
@@ -3978,34 +3268,16 @@
           "cause": "hindi",
           "difficulty": "medium",
           "language": "hi",
-          "evidence": "application_form.address read 'मकान नं. ISS, वार्ड I, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185' (conf 0.60), printed 'मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185'"
+          "evidence": "application_form.address read 'मकान नं. 185, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185' (conf 0.70), printed 'मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185'"
         },
         {
-          "file_id": "SYN-F085",
+          "file_id": "SYN-F100",
           "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "extraction_miss",
-          "difficulty": "medium",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[10870, 8820, 13170]' (conf 0.50), printed '[10870, 10880, 11110]'"
-        },
-        {
-          "file_id": "SYN-F088",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[5410, 14910, 11340, 9550]' (conf 0.40), printed '[9700, 10620, 11340, 9550]'"
-        },
-        {
-          "file_id": "SYN-F095",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
+          "code": "RETURN→ESCALATE",
           "cause": "ocr_hard_scan",
           "difficulty": "hard",
           "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[16360, 13310, 5640, 8630, 11240, 8580]' (conf 0.00), printed '[10540, 10180, 10550, 10760, 10650, 11080]'"
+          "evidence": "application_form.address read 'मकान नं. 23S, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197' (conf 0.70), printed 'मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197'"
         },
         {
           "file_id": "SYN-F107",
@@ -4017,147 +3289,94 @@
           "evidence": "fields read correctly; check did not fire"
         },
         {
-          "file_id": "SYN-F108",
+          "file_id": "SYN-F111",
           "kind": "wrong_route",
           "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
+          "cause": "over_flagging",
+          "difficulty": "easy",
           "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[14000, 19710, 14870]' (conf 0.00), printed '[15730, 17550, 17030]'"
+          "evidence": "from false_flag D10"
         },
         {
-          "file_id": "SYN-F110",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "extraction_miss",
-          "difficulty": "medium",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[15020, 10650, 7240, 10380, 10150]' (conf 0.00), printed '[10460, 10970, 11480, 10380, 10150]'"
-        },
-        {
-          "file_id": "SYN-F114",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[4670, 4550, 5090, 4850, 4430, 2280]' (conf 0.00), printed '[4670, 4550, 5090, 4850, 4430, 4460]'"
-        },
-        {
-          "file_id": "SYN-F116",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[6260, 6880, 6390, 2770]' (conf 0.00), printed '[6260, 6880, 6390, 7100]'"
+          "file_id": "SYN-F111",
+          "kind": "false_flag",
+          "code": "D10",
+          "cause": "over_flagging",
+          "difficulty": "easy",
+          "language": "hi",
+          "evidence": "The household income total (₹13,100) does not equal the sum of the members' incomes (₹9,100); check for alteration."
         },
         {
           "file_id": "SYN-F117",
           "kind": "wrong_route",
           "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
+          "cause": "over_flagging",
           "difficulty": "hard",
           "language": "hi",
-          "evidence": "from false_flag D2"
-        },
-        {
-          "file_id": "SYN-F117",
-          "kind": "false_flag",
-          "code": "D2",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'; application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'; application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'"
-        },
-        {
-          "file_id": "SYN-F118",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "from false_flag D2"
-        },
-        {
-          "file_id": "SYN-F118",
-          "kind": "false_flag",
-          "code": "D2",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'; application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'; application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'"
+          "evidence": "low confidence on correctly read fields: application_form.address (confidence 0.70 < threshold 0.75)"
         }
       ],
       "by_cause": {
         "ocr_hard_scan": {
           "label": "Extraction miss on a hard scan",
-          "items": 24,
-          "wrong_routes": 21,
+          "items": 1,
+          "wrong_routes": 1,
           "example": {
-            "file_id": "SYN-F006",
+            "file_id": "SYN-F100",
             "kind": "wrong_route",
             "code": "RETURN→ESCALATE",
             "cause": "ocr_hard_scan",
             "difficulty": "hard",
             "language": "hi",
-            "evidence": "passbook.monthly_inflows read '[6810, 7270, 5770, 6940]' (conf 0.40), printed '[6810, 7270, 6330, 6380]'"
+            "evidence": "application_form.address read 'मकान नं. 23S, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197' (conf 0.70), printed 'मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197'"
           }
         },
         "hindi": {
           "label": "Extraction miss on a Hindi file",
           "items": 3,
-          "wrong_routes": 2,
+          "wrong_routes": 1,
           "example": {
-            "file_id": "SYN-F015",
+            "file_id": "SYN-F046",
             "kind": "wrong_route",
-            "code": "RETURN→ESCALATE",
+            "code": "READY→ESCALATE",
             "cause": "hindi",
             "difficulty": "medium",
             "language": "hi",
-            "evidence": "passbook.monthly_inflows read '[10940, 12830, 15890, 15790, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
+            "evidence": "from false_flag D2"
           }
         },
         "extraction_miss": {
           "label": "Extraction miss (other)",
-          "items": 2,
-          "wrong_routes": 2,
-          "example": {
-            "file_id": "SYN-F085",
-            "kind": "wrong_route",
-            "code": "READY→ESCALATE",
-            "cause": "extraction_miss",
-            "difficulty": "medium",
-            "language": "en",
-            "evidence": "passbook.monthly_inflows read '[10870, 8820, 13170]' (conf 0.50), printed '[10870, 10880, 11110]'"
-          }
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
         },
         "rule_edge_case": {
           "label": "Rule or cross-check edge case",
-          "items": 2,
+          "items": 1,
           "wrong_routes": 0,
           "example": {
-            "file_id": "SYN-F026",
+            "file_id": "SYN-F107",
             "kind": "missed_defect",
             "code": "D10",
             "cause": "rule_edge_case",
-            "difficulty": "medium",
-            "language": "hi",
+            "difficulty": "hard",
+            "language": "en",
             "evidence": "fields read correctly; check did not fire"
           }
         },
         "over_flagging": {
           "label": "Over-flagging / over-escalation",
-          "items": 2,
+          "items": 3,
           "wrong_routes": 2,
           "example": {
-            "file_id": "SYN-F014",
+            "file_id": "SYN-F111",
             "kind": "wrong_route",
-            "code": "READY→ESCALATE",
+            "code": "RETURN→ESCALATE",
             "cause": "over_flagging",
-            "difficulty": "hard",
+            "difficulty": "easy",
             "language": "hi",
-            "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.50 < threshold 0.75)"
+            "evidence": "from false_flag D10"
           }
         }
       },
@@ -4166,51 +3385,51 @@
           "files": 31,
           "wrong_routes": 0,
           "missed_or_false_defects": 0,
-          "misread_fields": 0,
+          "misread_fields": 1,
           "fields": 425
         },
         "en/medium": {
           "files": 22,
-          "wrong_routes": 2,
+          "wrong_routes": 0,
           "missed_or_false_defects": 0,
-          "misread_fields": 3,
+          "misread_fields": 0,
           "fields": 303
         },
         "en/hard": {
           "files": 24,
-          "wrong_routes": 14,
+          "wrong_routes": 0,
           "missed_or_false_defects": 1,
-          "misread_fields": 22,
+          "misread_fields": 3,
           "fields": 330
         },
         "hi/easy": {
           "files": 10,
-          "wrong_routes": 0,
-          "missed_or_false_defects": 0,
-          "misread_fields": 0,
+          "wrong_routes": 1,
+          "missed_or_false_defects": 1,
+          "misread_fields": 1,
           "fields": 140
         },
         "hi/medium": {
           "files": 18,
-          "wrong_routes": 2,
+          "wrong_routes": 1,
           "missed_or_false_defects": 2,
-          "misread_fields": 5,
+          "misread_fields": 3,
           "fields": 250
         },
         "hi/hard": {
           "files": 15,
-          "wrong_routes": 9,
-          "missed_or_false_defects": 3,
-          "misread_fields": 16,
+          "wrong_routes": 2,
+          "missed_or_false_defects": 0,
+          "misread_fields": 4,
           "fields": 208
         }
       },
       "counts": {
-        "wrong_route": 27,
-        "missed_defect": 3,
-        "false_flag": 3
+        "wrong_route": 4,
+        "false_flag": 2,
+        "missed_defect": 2
       },
-      "wrong_routes": 27
+      "wrong_routes": 4
     },
     "sonnet": {
       "items": [
@@ -4366,6 +3585,2277 @@
       "wrong_routes": 5
     }
   },
+  "offline": {
+    "a_balance_derived": {
+      "adds_up_but_a_balance_blank": 17,
+      "after": {
+        "escalated": 62,
+        "files": 120,
+        "route_correct": 93
+      },
+      "arithmetic_adds_up": 32,
+      "before": {
+        "escalated": 62,
+        "files": 120,
+        "route_correct": 93
+      },
+      "routes_changed": [],
+      "run": "claude-haiku-5-5_batch_all",
+      "wrong_series": 33
+    },
+    "c_hybrid": {
+      "c_plus_d": {
+        "escalated": 17,
+        "files": 40,
+        "inr_per_file": 1.673,
+        "route_correct": 37
+      },
+      "c_sonnet_passbook": {
+        "escalated": 20,
+        "files": 40,
+        "inr_per_file": 1.673,
+        "route_correct": 34
+      },
+      "files": [
+        "SYN-F009",
+        "SYN-F010",
+        "SYN-F015",
+        "SYN-F017",
+        "SYN-F019",
+        "SYN-F021",
+        "SYN-F024",
+        "SYN-F025",
+        "SYN-F029",
+        "SYN-F031",
+        "SYN-F034",
+        "SYN-F038",
+        "SYN-F048",
+        "SYN-F051",
+        "SYN-F052",
+        "SYN-F056",
+        "SYN-F057",
+        "SYN-F059",
+        "SYN-F061",
+        "SYN-F062",
+        "SYN-F064",
+        "SYN-F069",
+        "SYN-F080",
+        "SYN-F081",
+        "SYN-F082",
+        "SYN-F085",
+        "SYN-F087",
+        "SYN-F089",
+        "SYN-F090",
+        "SYN-F092",
+        "SYN-F093",
+        "SYN-F095",
+        "SYN-F096",
+        "SYN-F103",
+        "SYN-F106",
+        "SYN-F111",
+        "SYN-F114",
+        "SYN-F115",
+        "SYN-F117",
+        "SYN-F120"
+      ],
+      "haiku_as_run": {
+        "escalated": 24,
+        "files": 40,
+        "inr_per_file": 0.267,
+        "route_correct": 30
+      },
+      "haiku_plus_d": {
+        "escalated": 19,
+        "files": 40,
+        "inr_per_file": 0.267,
+        "route_correct": 35
+      },
+      "haiku_run": "claude-haiku-5-5_batch_all",
+      "sonnet_all_documents": {
+        "escalated": 19,
+        "files": 40,
+        "inr_per_file": 3.859,
+        "route_correct": 35
+      },
+      "sonnet_run": "claude-sonnet-5-5_batch_subset40"
+    },
+    "d_realign": {
+      "claude-haiku-5-5_batch_all": {
+        "after": {
+          "escalated": 50,
+          "files": 120,
+          "route_correct": 105
+        },
+        "before": {
+          "escalated": 62,
+          "files": 120,
+          "route_correct": 93
+        },
+        "passbooks": 119,
+        "right_and_passing": {
+          "after": 101,
+          "before": 82
+        },
+        "run": "claude-haiku-5-5_batch_all",
+        "verify": true,
+        "wrong_and_passing": {
+          "after": 0,
+          "before": 0
+        }
+      },
+      "claude-sonnet-5-5_batch_subset40": {
+        "after": {
+          "escalated": 16,
+          "files": 40,
+          "route_correct": 38
+        },
+        "before": {
+          "escalated": 19,
+          "files": 40,
+          "route_correct": 35
+        },
+        "passbooks": 39,
+        "right_and_passing": {
+          "after": 37,
+          "before": 33
+        },
+        "run": "claude-sonnet-5-5_batch_subset40",
+        "verify": true,
+        "wrong_and_passing": {
+          "after": 0,
+          "before": 0
+        }
+      }
+    },
+    "deskew_check": {
+      "easy": {
+        "applied_deg_max": 0.8,
+        "applied_deg_median": 0.55,
+        "deskewed": 202,
+        "pages": 202,
+        "residual_deg_max": 0.1,
+        "residual_deg_median": 0.05
+      },
+      "hard": {
+        "applied_deg_max": 3.05,
+        "applied_deg_median": 2.45,
+        "deskewed": 192,
+        "pages": 192,
+        "residual_deg_max": 0.2,
+        "residual_deg_median": 0.05
+      },
+      "medium": {
+        "applied_deg_max": 1.8,
+        "applied_deg_median": 1.35,
+        "deskewed": 197,
+        "pages": 197,
+        "residual_deg_max": 0.1,
+        "residual_deg_median": 0.05
+      },
+      "seconds_per_page": {
+        "max": 0.18,
+        "median": 0.12,
+        "pages": 591
+      }
+    },
+    "passbook_arms": {
+      "files": [
+        "SYN-F003",
+        "SYN-F004",
+        "SYN-F006",
+        "SYN-F007",
+        "SYN-F008",
+        "SYN-F009",
+        "SYN-F011",
+        "SYN-F014",
+        "SYN-F015",
+        "SYN-F016",
+        "SYN-F017",
+        "SYN-F018",
+        "SYN-F019",
+        "SYN-F020",
+        "SYN-F021",
+        "SYN-F022",
+        "SYN-F023",
+        "SYN-F026",
+        "SYN-F027",
+        "SYN-F029",
+        "SYN-F030",
+        "SYN-F032",
+        "SYN-F034",
+        "SYN-F035",
+        "SYN-F036",
+        "SYN-F037",
+        "SYN-F038",
+        "SYN-F039",
+        "SYN-F040",
+        "SYN-F041",
+        "SYN-F045",
+        "SYN-F046",
+        "SYN-F047",
+        "SYN-F048",
+        "SYN-F049",
+        "SYN-F050",
+        "SYN-F051",
+        "SYN-F052",
+        "SYN-F053",
+        "SYN-F054",
+        "SYN-F056",
+        "SYN-F062",
+        "SYN-F064",
+        "SYN-F065",
+        "SYN-F066",
+        "SYN-F067",
+        "SYN-F068",
+        "SYN-F069",
+        "SYN-F071",
+        "SYN-F072",
+        "SYN-F073",
+        "SYN-F074",
+        "SYN-F075",
+        "SYN-F077",
+        "SYN-F079",
+        "SYN-F080",
+        "SYN-F081",
+        "SYN-F082",
+        "SYN-F083",
+        "SYN-F085",
+        "SYN-F086",
+        "SYN-F087",
+        "SYN-F088",
+        "SYN-F095",
+        "SYN-F099",
+        "SYN-F100",
+        "SYN-F102",
+        "SYN-F103",
+        "SYN-F106",
+        "SYN-F107",
+        "SYN-F108",
+        "SYN-F110",
+        "SYN-F112",
+        "SYN-F113",
+        "SYN-F114",
+        "SYN-F116",
+        "SYN-F117",
+        "SYN-F118",
+        "SYN-F120"
+      ],
+      "inr_per_passbook_request": {
+        "deskew only": 0.101,
+        "high-res + deskew": 0.111,
+        "high-res only": 0.149,
+        "v1 Haiku": 0.137
+      },
+      "passbook_reading": {
+        "deskew only": {
+          "by_difficulty": {
+            "hard": {
+              "date_shift_explains": 0,
+              "failed_reconciliation": 0,
+              "not extracted": 0,
+              "passbooks": 39,
+              "right": 38,
+              "right, held back by low confidence": 1,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0
+            },
+            "medium": {
+              "date_shift_explains": 0,
+              "failed_reconciliation": 0,
+              "not extracted": 0,
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0
+            }
+          },
+          "total": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 79,
+            "right": 78,
+            "right, held back by low confidence": 1,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "high-res + deskew": {
+          "by_difficulty": {
+            "hard": {
+              "date_shift_explains": 0,
+              "failed_reconciliation": 0,
+              "not extracted": 0,
+              "passbooks": 39,
+              "right": 39,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0
+            },
+            "medium": {
+              "date_shift_explains": 0,
+              "failed_reconciliation": 0,
+              "not extracted": 0,
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0
+            }
+          },
+          "total": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 79,
+            "right": 79,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "high-res only": {
+          "by_difficulty": {
+            "hard": {
+              "date_shift_explains": 25,
+              "failed_reconciliation": 23,
+              "not extracted": 0,
+              "passbooks": 39,
+              "right": 5,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 23,
+              "wrong, low model confidence": 7,
+              "wrong, passed unflagged": 0
+            },
+            "medium": {
+              "date_shift_explains": 0,
+              "failed_reconciliation": 2,
+              "not extracted": 0,
+              "passbooks": 40,
+              "right": 38,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 2,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0
+            }
+          },
+          "total": {
+            "date_shift_explains": 25,
+            "failed_reconciliation": 25,
+            "not extracted": 0,
+            "passbooks": 79,
+            "right": 43,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 25,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "v1 Haiku": {
+          "by_difficulty": {
+            "hard": {
+              "date_shift_explains": 23,
+              "failed_reconciliation": 22,
+              "not extracted": 0,
+              "passbooks": 39,
+              "right": 7,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 22,
+              "wrong, low model confidence": 6,
+              "wrong, passed unflagged": 0
+            },
+            "medium": {
+              "date_shift_explains": 4,
+              "failed_reconciliation": 4,
+              "not extracted": 0,
+              "passbooks": 40,
+              "right": 35,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 4,
+              "wrong, low model confidence": 1,
+              "wrong, passed unflagged": 0
+            }
+          },
+          "total": {
+            "date_shift_explains": 27,
+            "failed_reconciliation": 26,
+            "not extracted": 0,
+            "passbooks": 79,
+            "right": 42,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 26,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0
+          }
+        }
+      },
+      "runs": {
+        "deskew only": "claude-haiku-5-5_batch_medium_hard_pb_deskew",
+        "high-res + deskew": "claude-haiku-5-5_batch_medium_hard_pb_hires_deskew",
+        "high-res only": "claude-haiku-5-5_batch_medium_hard_pb_hires",
+        "v1 Haiku": "claude-haiku-5-5_batch_all"
+      },
+      "spliced_routes": {
+        "deskew only": {
+          "escalated": 26,
+          "files": 79,
+          "inr_per_file": 0.242,
+          "route_correct": 76
+        },
+        "high-res + deskew": {
+          "escalated": 26,
+          "files": 79,
+          "inr_per_file": 0.252,
+          "route_correct": 76
+        },
+        "high-res only": {
+          "escalated": 49,
+          "files": 79,
+          "inr_per_file": 0.291,
+          "route_correct": 53
+        },
+        "v1 Haiku": {
+          "escalated": 50,
+          "files": 79,
+          "inr_per_file": 0.279,
+          "route_correct": 52
+        }
+      },
+      "tokens_per_passbook_request": {
+        "deskew only": {
+          "input": 5088,
+          "output": 3227
+        },
+        "high-res + deskew": {
+          "input": 7568,
+          "output": 3158
+        },
+        "high-res only": {
+          "input": 7568,
+          "output": 4785
+        },
+        "v1 Haiku": {
+          "input": 5088,
+          "output": 4772
+        }
+      }
+    },
+    "passbook_token_split": {
+      "means": {
+        "all": {
+          "deskew": {
+            "input": 5088,
+            "json": 1991,
+            "output": 3227,
+            "requests": 79,
+            "thinking": 1236
+          },
+          "v1": {
+            "input": 5088,
+            "json": 2076,
+            "output": 4772,
+            "requests": 79,
+            "thinking": 2696
+          }
+        },
+        "hard": {
+          "deskew": {
+            "input": 5090,
+            "json": 2084,
+            "output": 3406,
+            "requests": 39,
+            "thinking": 1323
+          },
+          "v1": {
+            "input": 5090,
+            "json": 2227,
+            "output": 5473,
+            "requests": 39,
+            "thinking": 3246
+          }
+        },
+        "medium": {
+          "deskew": {
+            "input": 5085,
+            "json": 1901,
+            "output": 3052,
+            "requests": 40,
+            "thinking": 1151
+          },
+          "v1": {
+            "input": 5085,
+            "json": 1929,
+            "output": 4088,
+            "requests": 40,
+            "thinking": 2159
+          }
+        }
+      },
+      "method": "JSON tokens by count_tokens on the response text; thinking = output_tokens - JSON tokens",
+      "model": "claude-haiku-5-5",
+      "runs": {
+        "deskew": "claude-haiku-5-5_batch_medium_hard_pb_deskew",
+        "v1": "claude-haiku-5-5_batch_all"
+      }
+    }
+  },
+  "v1_vs_v2": {
+    "files": 120,
+    "all": {
+      "rows": {
+        "Route accuracy": {
+          "v1": {
+            "k": 93,
+            "n": 120,
+            "pct": 77.5
+          },
+          "v2": {
+            "k": 116,
+            "n": 120,
+            "pct": 96.7
+          }
+        },
+        "Escalation rate": {
+          "v1": {
+            "k": 62,
+            "n": 120,
+            "pct": 51.7
+          },
+          "v2": {
+            "k": 39,
+            "n": 120,
+            "pct": 32.5
+          }
+        },
+        "Low-confidence-only escalations": {
+          "v1": {
+            "k": 25,
+            "n": 120,
+            "pct": 20.8
+          },
+          "v2": {
+            "k": 2,
+            "n": 120,
+            "pct": 1.7
+          }
+        },
+        "Defect recall": {
+          "v1": {
+            "k": 96,
+            "n": 99,
+            "pct": 97.0
+          },
+          "v2": {
+            "k": 97,
+            "n": 99,
+            "pct": 98.0
+          }
+        },
+        "Return precision (strict)": {
+          "v1": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          },
+          "v2": {
+            "k": 35,
+            "n": 35,
+            "pct": 100.0
+          }
+        },
+        "Clean files with any defect flag (false flags)": {
+          "v1": {
+            "k": 2,
+            "n": 48,
+            "pct": 4.2
+          },
+          "v2": {
+            "k": 1,
+            "n": 48,
+            "pct": 2.1
+          }
+        },
+        "Clean files not routed READY": {
+          "v1": {
+            "k": 15,
+            "n": 48,
+            "pct": 31.2
+          },
+          "v2": {
+            "k": 2,
+            "n": 48,
+            "pct": 4.2
+          }
+        },
+        "D2v traps flagged D2": {
+          "v1": {
+            "k": 0,
+            "n": 17,
+            "pct": 0.0
+          },
+          "v2": {
+            "k": 1,
+            "n": 17,
+            "pct": 5.9
+          }
+        }
+      },
+      "per_defect": {
+        "D1": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D2": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 12,
+              "pct": 75.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 10,
+              "pct": 90.0
+            }
+          }
+        },
+        "D3": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D4": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D5": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D6": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D7": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D8": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D9": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D10": {
+          "v1": {
+            "recall": {
+              "k": 7,
+              "n": 9,
+              "pct": 77.8
+            },
+            "precision": {
+              "k": 7,
+              "n": 7,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            }
+          }
+        },
+        "D11": {
+          "v1": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          }
+        }
+      },
+      "inr_per_file": {
+        "v1": 0.265,
+        "v2": 0.239
+      },
+      "passbook_reading": {
+        "v1": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 40,
+              "right": 35,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 4,
+              "wrong, low model confidence": 1,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 4,
+              "date_shift_explains": 4
+            },
+            "hard": {
+              "passbooks": 39,
+              "right": 7,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 22,
+              "wrong, low model confidence": 6,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 22,
+              "date_shift_explains": 23
+            }
+          },
+          "total": {
+            "passbooks": 119,
+            "right": 82,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 26,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 26,
+            "date_shift_explains": 27
+          }
+        },
+        "v2": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "hard": {
+              "passbooks": 39,
+              "right": 39,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            }
+          },
+          "total": {
+            "passbooks": 119,
+            "right": 119,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
+          }
+        }
+      },
+      "low_conf_triggers": {
+        "v1": {
+          "passbook.monthly_inflows": 24,
+          "income_assessment.household_monthly_income": 1
+        },
+        "v2": {
+          "application_form.address": 2
+        }
+      }
+    },
+    "excl_dev": {
+      "rows": {
+        "Route accuracy": {
+          "v1": {
+            "k": 89,
+            "n": 115,
+            "pct": 77.4
+          },
+          "v2": {
+            "k": 111,
+            "n": 115,
+            "pct": 96.5
+          }
+        },
+        "Escalation rate": {
+          "v1": {
+            "k": 59,
+            "n": 115,
+            "pct": 51.3
+          },
+          "v2": {
+            "k": 37,
+            "n": 115,
+            "pct": 32.2
+          }
+        },
+        "Low-confidence-only escalations": {
+          "v1": {
+            "k": 24,
+            "n": 115,
+            "pct": 20.9
+          },
+          "v2": {
+            "k": 2,
+            "n": 115,
+            "pct": 1.7
+          }
+        },
+        "Defect recall": {
+          "v1": {
+            "k": 93,
+            "n": 96,
+            "pct": 96.9
+          },
+          "v2": {
+            "k": 94,
+            "n": 96,
+            "pct": 97.9
+          }
+        },
+        "Return precision (strict)": {
+          "v1": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          },
+          "v2": {
+            "k": 34,
+            "n": 34,
+            "pct": 100.0
+          }
+        },
+        "Clean files with any defect flag (false flags)": {
+          "v1": {
+            "k": 2,
+            "n": 46,
+            "pct": 4.3
+          },
+          "v2": {
+            "k": 1,
+            "n": 46,
+            "pct": 2.2
+          }
+        },
+        "Clean files not routed READY": {
+          "v1": {
+            "k": 15,
+            "n": 46,
+            "pct": 32.6
+          },
+          "v2": {
+            "k": 2,
+            "n": 46,
+            "pct": 4.3
+          }
+        },
+        "D2v traps flagged D2": {
+          "v1": {
+            "k": 0,
+            "n": 16,
+            "pct": 0.0
+          },
+          "v2": {
+            "k": 1,
+            "n": 16,
+            "pct": 6.2
+          }
+        }
+      },
+      "per_defect": {
+        "D1": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D2": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 12,
+              "pct": 75.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 10,
+              "pct": 90.0
+            }
+          }
+        },
+        "D3": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D4": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D5": {
+          "v1": {
+            "recall": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          }
+        },
+        "D6": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D7": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D8": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D9": {
+          "v1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          }
+        },
+        "D10": {
+          "v1": {
+            "recall": {
+              "k": 5,
+              "n": 7,
+              "pct": 71.4
+            },
+            "precision": {
+              "k": 5,
+              "n": 5,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 6,
+              "n": 7,
+              "pct": 85.7
+            },
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "pct": 85.7
+            }
+          }
+        },
+        "D11": {
+          "v1": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          },
+          "v2": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          }
+        }
+      },
+      "inr_per_file": {
+        "v1": 0.265,
+        "v2": 0.239
+      },
+      "passbook_reading": {
+        "v1": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 38,
+              "right": 38,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 39,
+              "right": 35,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 3,
+              "wrong, low model confidence": 1,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 3,
+              "date_shift_explains": 3
+            },
+            "hard": {
+              "passbooks": 37,
+              "right": 6,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 21,
+              "wrong, low model confidence": 6,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 21,
+              "date_shift_explains": 23
+            }
+          },
+          "total": {
+            "passbooks": 114,
+            "right": 79,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 24,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 24,
+            "date_shift_explains": 26
+          }
+        },
+        "v2": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 38,
+              "right": 38,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 39,
+              "right": 39,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "hard": {
+              "passbooks": 37,
+              "right": 37,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            }
+          },
+          "total": {
+            "passbooks": 114,
+            "right": 114,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
+          }
+        }
+      },
+      "low_conf_triggers": {
+        "v1": {
+          "passbook.monthly_inflows": 23,
+          "income_assessment.household_monthly_income": 1
+        },
+        "v2": {
+          "application_form.address": 2
+        }
+      }
+    },
+    "fields": {
+      "by_doc": {
+        "address_proof": {
+          "v1": {
+            "n": 240,
+            "correct": 240,
+            "accuracy": 1.0,
+            "fields": {
+              "address": {
+                "n": 120,
+                "correct": 120,
+                "accuracy": 1.0
+              },
+              "name": {
+                "n": 120,
+                "correct": 120,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "v2": {
+            "n": 240,
+            "correct": 240,
+            "accuracy": 1.0,
+            "fields": {
+              "address": {
+                "n": 120,
+                "correct": 120,
+                "accuracy": 1.0
+              },
+              "name": {
+                "n": 120,
+                "correct": 120,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "right_to_wrong": 0,
+          "wrong_to_right": 0,
+          "worse": false
+        },
+        "application_form": {
+          "v1": {
+            "n": 595,
+            "correct": 582,
+            "accuracy": 0.9782,
+            "fields": {
+              "address": {
+                "n": 119,
+                "correct": 110,
+                "accuracy": 0.9244
+              },
+              "applicant_name": {
+                "n": 119,
+                "correct": 115,
+                "accuracy": 0.9664
+              },
+              "dob": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "loan_amount": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "signature_present": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "v2": {
+            "n": 595,
+            "correct": 584,
+            "accuracy": 0.9815,
+            "fields": {
+              "address": {
+                "n": 119,
+                "correct": 109,
+                "accuracy": 0.916
+              },
+              "applicant_name": {
+                "n": 119,
+                "correct": 118,
+                "accuracy": 0.9916
+              },
+              "dob": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "loan_amount": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "signature_present": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "right_to_wrong": 5,
+          "wrong_to_right": 7,
+          "worse": true
+        },
+        "identity": {
+          "v1": {
+            "n": 351,
+            "correct": 351,
+            "accuracy": 1.0,
+            "fields": {
+              "dob": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              },
+              "id_number": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              },
+              "name": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "v2": {
+            "n": 351,
+            "correct": 351,
+            "accuracy": 1.0,
+            "fields": {
+              "dob": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              },
+              "id_number": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              },
+              "name": {
+                "n": 117,
+                "correct": 117,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "right_to_wrong": 0,
+          "wrong_to_right": 0,
+          "worse": false
+        },
+        "income_assessment": {
+          "v1": {
+            "n": 232,
+            "correct": 232,
+            "accuracy": 1.0,
+            "fields": {
+              "household_monthly_income": {
+                "n": 116,
+                "correct": 116,
+                "accuracy": 1.0
+              },
+              "members": {
+                "n": 116,
+                "correct": 116,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "v2": {
+            "n": 232,
+            "correct": 231,
+            "accuracy": 0.9957,
+            "fields": {
+              "household_monthly_income": {
+                "n": 116,
+                "correct": 116,
+                "accuracy": 1.0
+              },
+              "members": {
+                "n": 116,
+                "correct": 115,
+                "accuracy": 0.9914
+              }
+            }
+          },
+          "right_to_wrong": 1,
+          "wrong_to_right": 0,
+          "worse": true
+        },
+        "passbook": {
+          "v1": {
+            "n": 238,
+            "correct": 205,
+            "accuracy": 0.8613,
+            "fields": {
+              "account_holder": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "monthly_inflows": {
+                "n": 119,
+                "correct": 86,
+                "accuracy": 0.7227
+              }
+            }
+          },
+          "v2": {
+            "n": 238,
+            "correct": 238,
+            "accuracy": 1.0,
+            "fields": {
+              "account_holder": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              },
+              "monthly_inflows": {
+                "n": 119,
+                "correct": 119,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "right_to_wrong": 0,
+          "wrong_to_right": 33,
+          "worse": false
+        }
+      },
+      "right_to_wrong": [
+        {
+          "file_id": "SYN-F033",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "easy",
+          "language": "en",
+          "deskew_deg": -0.7,
+          "v1": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+          "v2": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka S91035",
+          "true": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035"
+        },
+        {
+          "file_id": "SYN-F046",
+          "doc": "application_form",
+          "field": "applicant_name",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": 1.75,
+          "v1": "मनोज यादव",
+          "v2": "मनोज माधव",
+          "true": "मनोज यादव"
+        },
+        {
+          "file_id": "SYN-F050",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.2,
+          "v1": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+          "v2": "H.No. S8, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+          "true": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229"
+        },
+        {
+          "file_id": "SYN-F100",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.8,
+          "v1": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+          "v2": "मकान नं. 23S, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+          "true": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197"
+        },
+        {
+          "file_id": "SYN-F111",
+          "doc": "income_assessment",
+          "field": "members",
+          "difficulty": "easy",
+          "language": "hi",
+          "deskew_deg": -0.75,
+          "v1": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name':",
+          "v2": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name':",
+          "true": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name':"
+        },
+        {
+          "file_id": "SYN-F112",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": -1.35,
+          "v1": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+          "v2": "मकान नं. 31, वाई S, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+          "true": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169"
+        }
+      ],
+      "wrong_to_right": [
+        {
+          "file_id": "SYN-F006",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.35,
+          "v1": "[6810, 7270, 5770, 6940]",
+          "v2": "[6810, 7270, 6330, 6380]",
+          "true": "[6810, 7270, 6330, 6380]"
+        },
+        {
+          "file_id": "SYN-F007",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.35,
+          "v1": "[16070, 23650, 21470, 17790, 17610, 15370]",
+          "v2": "[19250, 20470, 21470, 17790, 17610, 19090]",
+          "true": "[19250, 20470, 21470, 17790, 17610, 19090]"
+        },
+        {
+          "file_id": "SYN-F008",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.65,
+          "v1": "[3980, 4080, 4310, 3830, 3620, 4930]",
+          "v2": "[3980, 4080, 4310, 3830, 4420, 4130]",
+          "true": "[3980, 4080, 4310, 3830, 4420, 4130]"
+        },
+        {
+          "file_id": "SYN-F009",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.6,
+          "v1": "H.No. 140, Ward I, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+          "v2": "H.No. 140, Ward 1, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+          "true": "H.No. 140, Ward 1, Village Talwandi Sabo, District Bathinda, Punjab 151288"
+        },
+        {
+          "file_id": "SYN-F009",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.55,
+          "v1": "[5620, 5570, 6630, 4770]",
+          "v2": "[5620, 5570, 5980, 5420]",
+          "true": "[5620, 5570, 5980, 5420]"
+        },
+        {
+          "file_id": "SYN-F011",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": -1.55,
+          "v1": "[15010, 15180, 15910, 3370]",
+          "v2": "[15010, 15180, 15910, 16470]",
+          "true": "[15010, 15180, 15910, 16470]"
+        },
+        {
+          "file_id": "SYN-F015",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": 1.8,
+          "v1": "[10940, 12830, 15890, 15790, 10070]",
+          "v2": "[14060, 12830, 13320, 15430, 13000]",
+          "true": "[14060, 12830, 13320, 15430, 13000]"
+        },
+        {
+          "file_id": "SYN-F019",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.15,
+          "v1": "[10850, 10150, 6750, 11460, 8760, 12560]",
+          "v2": "[10850, 10150, 9250, 10520, 9260, 10500]",
+          "true": "[10850, 10150, 9250, 10520, 9260, 10500]"
+        },
+        {
+          "file_id": "SYN-F023",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 3.0,
+          "v1": "[5170, 12970, 8620, 11000, 5890]",
+          "v2": "[9600, 9750, 10560, 10150, 8020]",
+          "true": "[9600, 9750, 10560, 10150, 8020]"
+        },
+        {
+          "file_id": "SYN-F030",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.9,
+          "v1": "[36450, 8330, 20980, 21640, 20880]",
+          "v2": "[23480, 21300, 20980, 21640, 20880]",
+          "true": "[23480, 21300, 20980, 21640, 20880]"
+        },
+        {
+          "file_id": "SYN-F038",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -1.85,
+          "v1": "[23830, 16340, 29380, 16770, 27280]",
+          "v2": "[23830, 24770, 20950, 24910, 24520]",
+          "true": "[23830, 24770, 20950, 24910, 24520]"
+        },
+        {
+          "file_id": "SYN-F039",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.85,
+          "v1": "[20400, 20830, 9480]",
+          "v2": "[20400, 20830, 18270]",
+          "true": "[20400, 20830, 18270]"
+        },
+        {
+          "file_id": "SYN-F041",
+          "doc": "application_form",
+          "field": "applicant_name",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.85,
+          "v1": "फूलमनी उराव",
+          "v2": "फूलमनी उरांव",
+          "true": "फूलमनी उरांव"
+        },
+        {
+          "file_id": "SYN-F041",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.35,
+          "v1": "[7300, 6520, 5750, 6120, 8890, 6820]",
+          "v2": "[7840, 6130, 7370, 7070, 8270, 7440]",
+          "true": "[7840, 6130, 7370, 7070, 8270, 7440]"
+        },
+        {
+          "file_id": "SYN-F045",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.3,
+          "v1": "[23160, 31410, 13020, 37180, 7870]",
+          "v2": "[23160, 25080, 19350, 22170, 22880]",
+          "true": "[23160, 25080, 19350, 22170, 22880]"
+        },
+        {
+          "file_id": "SYN-F046",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": 1.75,
+          "v1": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गमा, बिहार 823025",
+          "v2": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गया, बिहार 823025",
+          "true": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गया, बिहार 823025"
+        },
+        {
+          "file_id": "SYN-F047",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.35,
+          "v1": "[7020, 10250, 6440, 7550, 8760, 7180]",
+          "v2": "[8740, 8530, 7730, 8700, 8800, 7820]",
+          "true": "[8740, 8530, 7730, 8700, 8800, 7820]"
+        },
+        {
+          "file_id": "SYN-F048",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -1.85,
+          "v1": "[9100, 13910, 7990]",
+          "v2": "[11260, 11750, 9510]",
+          "true": "[11260, 11750, 9510]"
+        },
+        {
+          "file_id": "SYN-F050",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.95,
+          "v1": "[6200, 6230, 6810, 10500, 5710, 5280]",
+          "v2": "[6650, 6230, 6810, 7810, 7080, 6600]",
+          "true": "[6650, 6230, 6810, 7810, 7080, 6600]"
+        },
+        {
+          "file_id": "SYN-F051",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "medium",
+          "language": "hi",
+          "deskew_deg": 1.8,
+          "v1": "[26900, 16720, 31270, 13720, 23540, 17790]",
+          "v2": "[21530, 22090, 22740, 22250, 20860, 20470]",
+          "true": "[21530, 22090, 22740, 22250, 20860, 20470]"
+        },
+        {
+          "file_id": "SYN-F062",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.9,
+          "v1": "[11640, 24870, 11610, 26140]",
+          "v2": "[17120, 19390, 17440, 20310]",
+          "true": "[17120, 19390, 17440, 20310]"
+        },
+        {
+          "file_id": "SYN-F068",
+          "doc": "application_form",
+          "field": "address",
+          "difficulty": "medium",
+          "language": "en",
+          "deskew_deg": -1.7,
+          "v1": "H.No. 231, Ward I, Village Kandhar, District Nanded, Maharashtra 431298",
+          "v2": "H.No. 231, Ward 1, Village Kandhar, District Nanded, Maharashtra 431298",
+          "true": "H.No. 231, Ward 1, Village Kandhar, District Nanded, Maharashtra 431298"
+        },
+        {
+          "file_id": "SYN-F069",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.75,
+          "v1": "[25460, 25820, 41380]",
+          "v2": "[32800, 29920, 29940]",
+          "true": "[32800, 29920, 29940]"
+        },
+        {
+          "file_id": "SYN-F073",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.45,
+          "v1": "[12700, 12870, 10220]",
+          "v2": "[10410, 11050, 14330]",
+          "true": "[10410, 11050, 14330]"
+        },
+        {
+          "file_id": "SYN-F075",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 1.85,
+          "v1": "[8710, 8950, 12630, 5500, 14990, 3130]",
+          "v2": "[8710, 8610, 7980, 10490, 8920, 9200]",
+          "true": "[8710, 8610, 7980, 10490, 8920, 9200]"
+        },
+        {
+          "file_id": "SYN-F081",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.05,
+          "v1": "[19980, 19350, 18870, 19730, 19460, 18560]",
+          "v2": "[19980, 19350, 18870, 19730, 19460, 20010]",
+          "true": "[19980, 19350, 18870, 19730, 19460, 20010]"
+        },
+        {
+          "file_id": "SYN-F085",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "medium",
+          "language": "en",
+          "deskew_deg": -1.75,
+          "v1": "[10870, 8820, 13170]",
+          "v2": "[10870, 10880, 11110]",
+          "true": "[10870, 10880, 11110]"
+        },
+        {
+          "file_id": "SYN-F087",
+          "doc": "application_form",
+          "field": "applicant_name",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.05,
+          "v1": "भंवरी सौनी",
+          "v2": "भंवरी सैनी",
+          "true": "भंवरी सैनी"
+        },
+        {
+          "file_id": "SYN-F088",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.45,
+          "v1": "[5410, 14910, 11340, 9550]",
+          "v2": "[9700, 10620, 11340, 9550]",
+          "true": "[9700, 10620, 11340, 9550]"
+        },
+        {
+          "file_id": "SYN-F095",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.65,
+          "v1": "[16360, 13310, 5640, 8630, 11240, 8580]",
+          "v2": "[10540, 10180, 10550, 10760, 10650, 11080]",
+          "true": "[10540, 10180, 10550, 10760, 10650, 11080]"
+        },
+        {
+          "file_id": "SYN-F106",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.05,
+          "v1": "[11400, 4360, 12550, 14590]",
+          "v2": "[11400, 12040, 10260, 11110]",
+          "true": "[11400, 12040, 10260, 11110]"
+        },
+        {
+          "file_id": "SYN-F108",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.05,
+          "v1": "[14000, 19710, 14870]",
+          "v2": "[15730, 17550, 17030]",
+          "true": "[15730, 17550, 17030]"
+        },
+        {
+          "file_id": "SYN-F110",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "medium",
+          "language": "en",
+          "deskew_deg": 1.65,
+          "v1": "[15020, 10650, 7240, 10380, 10150]",
+          "v2": "[10460, 10970, 11480, 10380, 10150]",
+          "true": "[10460, 10970, 11480, 10380, 10150]"
+        },
+        {
+          "file_id": "SYN-F113",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": 2.65,
+          "v1": "[7940, 15240, 15620, 11180]",
+          "v2": "[13610, 15240, 14500, 12300]",
+          "true": "[13610, 15240, 14500, 12300]"
+        },
+        {
+          "file_id": "SYN-F114",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -1.85,
+          "v1": "[4670, 4550, 5090, 4850, 4430, 2280]",
+          "v2": "[4670, 4550, 5090, 4850, 4430, 4460]",
+          "true": "[4670, 4550, 5090, 4850, 4430, 4460]"
+        },
+        {
+          "file_id": "SYN-F116",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "en",
+          "deskew_deg": -2.85,
+          "v1": "[6260, 6880, 6390, 2770]",
+          "v2": "[6260, 6880, 6390, 7100]",
+          "true": "[6260, 6880, 6390, 7100]"
+        },
+        {
+          "file_id": "SYN-F117",
+          "doc": "application_form",
+          "field": "applicant_name",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.3,
+          "v1": "मंगल कुमार",
+          "v2": "मंगल कुजूर",
+          "true": "मंगल कुजूर"
+        },
+        {
+          "file_id": "SYN-F117",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": -2.2,
+          "v1": "[16360, 15080, 11520]",
+          "v2": "[16360, 15080, 15720]",
+          "true": "[16360, 15080, 15720]"
+        },
+        {
+          "file_id": "SYN-F118",
+          "doc": "application_form",
+          "field": "applicant_name",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.5,
+          "v1": "रिकू कुमारी",
+          "v2": "रिंकू कुमारी",
+          "true": "रिंकू कुमारी"
+        },
+        {
+          "file_id": "SYN-F118",
+          "doc": "passbook",
+          "field": "monthly_inflows",
+          "difficulty": "hard",
+          "language": "hi",
+          "deskew_deg": 2.95,
+          "v1": "[36480, 24630, 26740, 43390, 23030]",
+          "v2": "[30520, 30590, 26740, 33850, 32570]",
+          "true": "[30520, 30590, 26740, 33850, 32570]"
+        }
+      ]
+    }
+  },
   "comparison": {
     "files": [
       "SYN-F009",
@@ -4413,20 +5903,20 @@
     "haiku": {
       "files": 40,
       "route_accuracy": {
-        "k": 30,
+        "k": 38,
         "n": 40,
-        "pct": 75.0
+        "pct": 95.0
       },
       "confusion": {
         "READY": {
-          "READY": 10,
+          "READY": 15,
           "RETURN": 0,
-          "ESCALATE": 6
+          "ESCALATE": 1
         },
         "RETURN": {
           "READY": 0,
-          "RETURN": 6,
-          "ESCALATE": 4
+          "RETURN": 9,
+          "ESCALATE": 1
         },
         "ESCALATE": {
           "READY": 0,
@@ -4455,8 +5945,8 @@
           },
           "precision": {
             "k": 5,
-            "n": 6,
-            "pct": 83.3
+            "n": 5,
+            "pct": 100.0
           }
         },
         "D3": {
@@ -4551,8 +6041,8 @@
           },
           "precision": {
             "k": 3,
-            "n": 3,
-            "pct": 100.0
+            "n": 4,
+            "pct": 75.0
           }
         },
         "D11": {
@@ -4575,14 +6065,14 @@
       },
       "clean_files": {
         "any_defect_flag": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "not_routed_ready": {
           "k": 1,
           "n": 16,
           "pct": 6.2
-        },
-        "not_routed_ready": {
-          "k": 6,
-          "n": 16,
-          "pct": 37.5
         },
         "d2v_trap_false_d2": {
           "k": 0,
@@ -4592,150 +6082,57 @@
       },
       "return_precision": {
         "strict": {
-          "k": 6,
-          "n": 6,
+          "k": 9,
+          "n": 9,
           "pct": 100.0
         },
         "lenient": {
-          "k": 6,
-          "n": 6,
+          "k": 9,
+          "n": 9,
           "pct": 100.0
         }
       },
       "escalation_rate": {
-        "k": 24,
+        "k": 16,
         "n": 40,
-        "pct": 60.0
+        "pct": 40.0
       },
       "escalation_low_conf_only": {
-        "k": 9,
+        "k": 1,
         "n": 40,
-        "pct": 22.5
+        "pct": 2.5
       },
       "low_conf_breakdown": {
-        "files": 9,
+        "files": 1,
         "rows": [
           {
-            "file_id": "SYN-F015",
-            "dev": false,
-            "language": "hi",
-            "difficulty": "medium",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F019",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.4,
-            "source": "model confidence",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F048",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F051",
-            "dev": false,
-            "language": "hi",
-            "difficulty": "medium",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F069",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.5,
-            "source": "model confidence",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F081",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F085",
-            "dev": false,
-            "language": "en",
-            "difficulty": "medium",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.5,
-            "source": "model confidence",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F095",
+            "file_id": "SYN-F117",
             "dev": false,
             "language": "hi",
             "difficulty": "hard",
             "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F114",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
+            "trigger": "application_form.address",
+            "confidence": 0.7,
+            "source": "model confidence",
+            "value_wrong": false
           }
         ],
         "by_trigger": {
-          "passbook.monthly_inflows": 9
+          "application_form.address": 1
         },
         "by_source": {
-          "balance reconciliation": 6,
-          "model confidence": 3
+          "model confidence": 1
         },
         "by_language_difficulty": {
-          "en/hard": 5,
-          "hi/medium": 2,
-          "en/medium": 1,
           "hi/hard": 1
         },
         "by_expected_route": {
-          "READY": 5,
-          "RETURN": 4
+          "READY": 1
         },
         "value_wrong": {
-          "k": 9,
-          "n": 9,
-          "pct": 100.0
+          "k": 0,
+          "n": 1,
+          "pct": 0.0
         }
       },
       "passbook_reading": {
@@ -4753,37 +6150,37 @@
           },
           "medium": {
             "passbooks": 13,
-            "right": 10,
+            "right": 13,
             "right, held back by low confidence": 0,
-            "wrong, failed reconciliation": 2,
-            "wrong, low model confidence": 1,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 2,
-            "date_shift_explains": 2
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           },
           "hard": {
             "passbooks": 13,
-            "right": 1,
-            "right, held back by low confidence": 1,
-            "wrong, failed reconciliation": 8,
-            "wrong, low model confidence": 3,
+            "right": 13,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 8,
-            "date_shift_explains": 11
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           }
         },
         "total": {
           "passbooks": 39,
-          "right": 24,
-          "right, held back by low confidence": 1,
-          "wrong, failed reconciliation": 10,
-          "wrong, low model confidence": 4,
+          "right": 39,
+          "right, held back by low confidence": 0,
+          "wrong, failed reconciliation": 0,
+          "wrong, low model confidence": 0,
           "wrong, passed unflagged": 0,
           "not extracted": 0,
-          "failed_reconciliation": 10,
-          "date_shift_explains": 13
+          "failed_reconciliation": 0,
+          "date_shift_explains": 0
         }
       },
       "files_with_extraction_errors": {
@@ -4794,16 +6191,16 @@
       "cost": {
         "batch": true,
         "inr_per_file": {
-          "mean": 0.267,
-          "median": 0.261,
-          "p90": 0.335
+          "mean": 0.237,
+          "median": 0.239,
+          "p90": 0.266
         },
-        "inr_total": 10.678,
-        "usd_total": 0.1126,
-        "live_equivalent_inr_per_file_mean": 0.534,
+        "inr_total": 9.486,
+        "usd_total": 0.1001,
+        "live_equivalent_inr_per_file_mean": 0.474,
         "tokens_per_file_mean": {
           "input": 24093,
-          "output": 6446
+          "output": 5189
         }
       },
       "latency": null
@@ -5179,9 +6576,9 @@
       "haiku": {
         "files": 4,
         "route_accuracy": {
-          "k": 3,
+          "k": 4,
           "n": 4,
-          "pct": 75.0
+          "pct": 100.0
         },
         "confusion": {
           "READY": {
@@ -5191,8 +6588,8 @@
           },
           "RETURN": {
             "READY": 0,
-            "RETURN": 0,
-            "ESCALATE": 1
+            "RETURN": 1,
+            "ESCALATE": 0
           },
           "ESCALATE": {
             "READY": 0,
@@ -5358,57 +6755,37 @@
         },
         "return_precision": {
           "strict": {
-            "k": 0,
-            "n": 0,
-            "pct": null
+            "k": 1,
+            "n": 1,
+            "pct": 100.0
           },
           "lenient": {
-            "k": 0,
-            "n": 0,
-            "pct": null
+            "k": 1,
+            "n": 1,
+            "pct": 100.0
           }
         },
         "escalation_rate": {
-          "k": 2,
-          "n": 4,
-          "pct": 50.0
-        },
-        "escalation_low_conf_only": {
           "k": 1,
           "n": 4,
           "pct": 25.0
         },
+        "escalation_low_conf_only": {
+          "k": 0,
+          "n": 4,
+          "pct": 0.0
+        },
         "low_conf_breakdown": {
-          "files": 1,
-          "rows": [
-            {
-              "file_id": "SYN-F039",
-              "dev": false,
-              "language": "en",
-              "difficulty": "hard",
-              "expected": "RETURN",
-              "trigger": "passbook.monthly_inflows",
-              "confidence": 0.0,
-              "source": "balance reconciliation",
-              "value_wrong": true
-            }
-          ],
-          "by_trigger": {
-            "passbook.monthly_inflows": 1
-          },
-          "by_source": {
-            "balance reconciliation": 1
-          },
-          "by_language_difficulty": {
-            "en/hard": 1
-          },
-          "by_expected_route": {
-            "RETURN": 1
-          },
+          "files": 0,
+          "rows": [],
+          "by_trigger": {},
+          "by_source": {},
+          "by_language_difficulty": {},
+          "by_expected_route": {},
           "value_wrong": {
-            "k": 1,
-            "n": 1,
-            "pct": 100.0
+            "k": 0,
+            "n": 0,
+            "pct": null
           }
         },
         "passbook_reading": {
@@ -5437,26 +6814,26 @@
             },
             "hard": {
               "passbooks": 1,
-              "right": 0,
+              "right": 1,
               "right, held back by low confidence": 0,
-              "wrong, failed reconciliation": 1,
+              "wrong, failed reconciliation": 0,
               "wrong, low model confidence": 0,
               "wrong, passed unflagged": 0,
               "not extracted": 0,
-              "failed_reconciliation": 1,
-              "date_shift_explains": 1
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
             }
           },
           "total": {
             "passbooks": 4,
-            "right": 3,
+            "right": 4,
             "right, held back by low confidence": 0,
-            "wrong, failed reconciliation": 1,
+            "wrong, failed reconciliation": 0,
             "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 1,
-            "date_shift_explains": 1
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           }
         },
         "files_with_extraction_errors": {
@@ -5467,16 +6844,16 @@
         "cost": {
           "batch": true,
           "inr_per_file": {
-            "mean": 0.275,
-            "median": 0.27,
-            "p90": 0.316
+            "mean": 0.229,
+            "median": 0.227,
+            "p90": 0.254
           },
-          "inr_total": 1.1,
-          "usd_total": 0.0116,
-          "live_equivalent_inr_per_file_mean": 0.55,
+          "inr_total": 0.916,
+          "usd_total": 0.0097,
+          "live_equivalent_inr_per_file_mean": 0.458,
           "tokens_per_file_mean": {
             "input": 23426,
-            "output": 6921
+            "output": 4983
           }
         },
         "latency": null
@@ -5791,9 +7168,9 @@
         {
           "file_id": "SYN-F039",
           "expected": "RETURN",
-          "haiku": "ESCALATE",
+          "haiku": "RETURN",
           "sonnet": "RETURN",
-          "haiku_low_conf_only": true,
+          "haiku_low_conf_only": false,
           "sonnet_low_conf_only": false,
           "haiku_latency_s": 14.969,
           "sonnet_latency_s": 9.279

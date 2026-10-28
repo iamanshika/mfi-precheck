@@ -343,3 +343,39 @@ def test_report_builds_json_and_markdown_and_snapshots_never_overwrite(tmp_path,
     (tmp_path / "report.json").unlink()
     with pytest.raises(SystemExit, match="build the report first"):
         report.snapshot("v2")
+
+
+def _report_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr(report, "EVAL_DIR", tmp_path)
+    monkeypatch.setattr(report, "REPORT_JSON", tmp_path / "report.json")
+    monkeypatch.setattr(report, "REPORT_MD", tmp_path / "report.md")
+
+
+def test_report_with_a_previous_version_adds_v1_vs_v2_and_the_offline_sections(tmp_path, monkeypatch):
+    from tests.test_eval_metrics import break_passbook
+    ids = ["SYN-F013", "SYN-F004", "SYN-F063"]
+    v1 = ef.write([ef.result("SYN-F004", edit=break_passbook), ef.result("SYN-F013"), ef.result("SYN-F063")],
+                  tmp_path / "v1")
+    v2 = ef.write([ef.result(f) for f in ids], tmp_path / "v2")
+    _report_paths(tmp_path, monkeypatch)
+    assert report.main(["--version", "v2", "--haiku-batch", str(v2), "--v1-batch", str(v1)]) == 0
+    rep = json.loads((tmp_path / "report.json").read_text())
+    rows = rep["v1_vs_v2"]["all"]["rows"]
+    assert rows["Route accuracy"]["v2"]["k"] >= rows["Route accuracy"]["v1"]["k"]
+    assert rep["v1_vs_v2"]["fields"]["by_doc"]["passbook"]["wrong_to_right"] == 1
+    assert "passbook_arms" in rep["offline"]  # copied from eval/whatif/options.json
+    md = (tmp_path / "report.md").read_text()
+    for section in ("## v1 → v2: Haiku, 3 files", "### Passbook monthly inflows, v1 vs v2",
+                    "## Why deskewed passbook requests cost less", "## Passbook ablation",
+                    "Deskew fixes the drift; high resolution alone does not", "## Options evaluated, not shipped",
+                    "**High-res + deskew.**", "(d) Realign rows", "(c) Sonnet for the passbook only (reserve)",
+                    "## Limitations", "pure in-plane rotation"):
+        assert section in md
+
+
+def test_report_refuses_a_run_that_read_only_some_documents(tmp_path, monkeypatch):
+    run = ef.write([ef.result("SYN-F013")], tmp_path / "pb")
+    (run / "state.json").write_text(json.dumps({"docs": ["passbook"]}))
+    _report_paths(tmp_path, monkeypatch)
+    with pytest.raises(SystemExit, match="not file-level metrics"):
+        report.main(["--haiku-batch", str(run)])

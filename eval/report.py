@@ -7,7 +7,14 @@ eval/report.md from saved eval runs. Pure code, no API.
         --sonnet-batch eval/results/claude-sonnet-5-5_batch_subset40 \\
         --sonnet-live eval/results/claude-sonnet-5-5_live_sonnet_latency4
 
+    python -m eval.report --version v2 --haiku-batch eval/results/claude-haiku-5-5_batch_all_v2 \\
+        --v1-batch eval/results/claude-haiku-5-5_batch_all ...   # adds v1 vs v2
+
     python -m eval.report --snapshot v1   # copy report.* to report_v1.*; never overwrites
+
+The offline analyses in eval/whatif/options.json (option what-ifs, the passbook
+ablation, the token split, the deskew check) are copied into report.json, so
+every published number has one source.
 """
 
 from __future__ import annotations
@@ -25,11 +32,13 @@ from eval import (
     DEV_FILES,
     EVAL_DIR,
     calibration,
+    compare,
     failures,
     load_results,
     metrics,
     subsets,
 )
+from eval.whatif import load_options
 from rules.config import load_policy_config
 
 REPORT_JSON = EVAL_DIR / "report.json"
@@ -40,11 +49,19 @@ def _run_meta(path: Path, results: list[RunResult]) -> dict:
     return {"dir": str(path.relative_to(EVAL_DIR.parent)) if path.is_absolute() else str(path),
             "models": sorted({r.model for r in results}), "files": len(results),
             "batch": all(r.batch for r in results), "prompt_versions": sorted({r.prompt_version for r in results}),
-            "efforts": sorted({r.effort for r in results})}
+            "efforts": sorted({r.effort for r in results}),
+            "preprocess": sorted({r.preprocess or "none" for r in results})}
+
+
+def _docs_limited(run_dir: Path) -> list[str] | None:
+    state = Path(run_dir) / "state.json"
+    return json.loads(state.read_text(encoding="utf-8")).get("docs") if state.exists() else None
 
 
 def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None, sonnet_live: Path | None,
-          version: str) -> dict:
+          version: str, v1_batch: Path | None = None) -> dict:
+    if docs := _docs_limited(haiku_batch):
+        raise SystemExit(f"refusing: {haiku_batch} read only {docs}; its routes are not file-level metrics")
     hb = load_results(haiku_batch)
     if not hb:
         raise SystemExit(f"no results in {haiku_batch}")
@@ -63,7 +80,12 @@ def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None,
         "haiku": {"headline": metrics.headline(hb), "per_file": metrics.per_file(hb)},
         "calibration": {k: v for k, v in cal.items() if k != "scores"},
         "failures": {"haiku": failures.analyse(hb, cfg)},
+        "offline": load_options(),
     }
+    if v1_batch:
+        v1 = load_results(v1_batch)
+        runs["v1_haiku_batch"] = _run_meta(v1_batch, v1)
+        report["v1_vs_v2"] = compare.compare(v1, hb)
     hl: list[RunResult] = []
     if haiku_live:
         hl = load_results(haiku_live)
@@ -149,9 +171,21 @@ def render_md(rep: dict) -> str:
     if lat := rep["haiku"].get("latency"):
         out += ["", f"**Latency** (live run, {lat['n']} files, one file at a time): median {lat['median_s']}s, "
                     f"p90 {lat['p90_s']}s, max {lat['max_s']}s."]
+        live_pre = rep["runs"].get("haiku_live", {}).get("preprocess", [])
+        if (dc := rep["offline"].get("deskew_check")) and "none" in live_pre:
+            out.append(f"The live run predates deskew. v2 adds a local deskew of median "
+                       f"{dc['seconds_per_page']['median']}s per page (max {dc['seconds_per_page']['max']}s, "
+                       f"{dc['seconds_per_page']['pages']} pages); a file's pages are extracted in parallel. "
+                       "No new live run was made.")
+    if "v1_vs_v2" in rep:
+        out += render_v1_v2(rep)
     if comp := rep.get("comparison"):
         if "haiku" in comp:
-            out += ["", f"## Haiku vs Sonnet on the same {len(comp['files'])} files", "",
+            sonnet_pre = rep["runs"].get("sonnet_batch", {}).get("preprocess", [])
+            haiku_pre = rep["runs"]["haiku_batch"]["preprocess"]
+            note = (f" (Haiku {', '.join(haiku_pre)}; Sonnet v1, {', '.join(sonnet_pre)})"
+                    if sonnet_pre != haiku_pre else "")
+            out += ["", f"## Haiku vs Sonnet on the same {len(comp['files'])} files{note}", "",
                     "| Metric | claude-haiku-5-5 | claude-sonnet-5-5 |", "|---|---|---|"]
             rows = [("Route accuracy", "route_accuracy"), ("Defect recall", "defect_recall_overall"),
                     ("Escalation rate", "escalation_rate")]
@@ -193,9 +227,11 @@ def render_md(rep: dict) -> str:
                     return f"{row[model]}{' ✓' if row[model] == row['expected'] else ' ✗'}{lc}"
                 out.append(f"| {row['file_id']} | {row['expected']} | {cell('haiku')} | {cell('sonnet')} | "
                            f"{_secs(row['haiku_latency_s'])} | {_secs(row['sonnet_latency_s'])} |")
+    out += render_options(rep["offline"])
     out += ["", "## Confidence calibration", "", calibration.render(rep["calibration"])]
     for model, a in rep["failures"].items():
         out += ["", f"## Failure analysis: {model}", "", failures.render(a)]
+    out += render_limitations(rep)
     out += ["", "## Per file (Haiku)", "",
             "| File | Lang / difficulty | Expected | Agent | Expected defects | Flags | ₹ |", "|---|---|---|---|---|---|---|"]
     for row in rep["haiku"]["per_file"]:
@@ -205,6 +241,109 @@ def render_md(rep: dict) -> str:
                    f"{row['expected']} | {row['agent']} {mark} | {defects or 'none'} | "
                    f"{', '.join(row['flags']) or 'none'} | {row['cost_inr']:.3f} |")
     return "\n".join(out) + "\n"
+
+
+def render_v1_v2(rep: dict) -> list[str]:
+    c = rep["v1_vs_v2"]
+    v1, v2 = rep["runs"]["v1_haiku_batch"], rep["runs"]["haiku_batch"]
+    out = ["", f"## v1 → v2: Haiku, {c['files']} files", "",
+           f"v1: `{v1['dir']}` (preprocess {', '.join(v1['preprocess'])}). "
+           f"v2: `{v2['dir']}` (preprocess {', '.join(v2['preprocess'])}). Same prompt, model, effort and rules; "
+           "the only change is that every page is deskewed before extraction.", "",
+           compare.render(c), "",
+           "### Passbook monthly inflows, v1 vs v2", "",
+           metrics.render_passbooks({"v1": c["all"]["passbook_reading"]["v1"],
+                                     "v2": c["all"]["passbook_reading"]["v2"]})]
+    if dc := rep["offline"].get("deskew_check"):
+        out += ["", "### Deskew applied (all pages, offline check)", "",
+                "| Difficulty | Pages | Deskewed | Angle applied, median / max (°) | Skew left after, median / max (°) |",
+                "|---|---|---|---|---|"]
+        for diff in ("easy", "medium", "hard"):
+            d = dc[diff]
+            out.append(f"| {diff} | {d['pages']} | {d['deskewed']} | {d['applied_deg_median']} / "
+                       f"{d['applied_deg_max']} | {d['residual_deg_median']} / {d['residual_deg_max']} |")
+        out += ["", "The skew left after deskewing is measured with the same estimator, so this shows it "
+                    "converges, not that it is right; the passbook ablation below is the test that it is."]
+    return out
+
+
+def render_options(o: dict) -> list[str]:
+    out: list[str] = []
+    if ts := o.get("passbook_token_split"):
+        m = ts["means"]
+        out += ["", "## Why deskewed passbook requests cost less", "",
+                "Same 79 medium and hard passbooks, mean tokens per request. Haiku 5.5 thinks adaptively; the "
+                "thinking text is not returned but its tokens are billed as output. " + ts["method"] + ".", "",
+                "| Difficulty | Run | Input | Output | of which JSON | of which thinking |", "|---|---|---|---|---|---|"]
+        for diff, runs in m.items():
+            for name, r in runs.items():
+                out.append(f"| {diff} | {name} | {r['input']:,} | {r['output']:,} | {r['json']:,} | {r['thinking']:,} |")
+        a = m["all"]
+        out += ["", f"Input is unchanged (the levelled page has the same size). The visible JSON is about the same "
+                    f"({a['v1']['json']:,} → {a['deskew']['json']:,}); the saving is thinking "
+                    f"({a['v1']['thinking']:,} → {a['deskew']['thinking']:,} tokens): the model reasons less "
+                    "over a page whose rows line up."]
+    if pa := o.get("passbook_arms"):
+        r, s, t = pa["passbook_reading"], pa["spliced_routes"], pa["tokens_per_passbook_request"]
+        out += ["", f"## Passbook ablation: {len(pa['files'])} medium and hard files", "",
+                "Passbook-only reruns (Haiku, batch). High-res renders the same pages at 2,576 px (Haiku 5.5's "
+                "high-resolution tier) with the same random degradation. Noise sigma and JPEG quality are per "
+                "pixel, so the high-res pages are also effectively less degraded, as a better phone photo would "
+                "be: the high-res arms are not a pure resolution effect.", "",
+                metrics.render_passbooks(r), "",
+                "| Arm | Route accuracy (spliced estimate) | Escalation | Input / output tokens per passbook | "
+                "₹ per passbook (batch) |", "|---|---|---|---|---|"]
+        for name in r:
+            out.append(f"| {name} | {s[name]['route_correct']}/{s[name]['files']} | "
+                       f"{s[name]['escalated']}/{s[name]['files']} | {t[name]['input']:,} / {t[name]['output']:,} | "
+                       f"{pa['inr_per_passbook_request'][name]:.3f} |")
+        hard = {n: x["by_difficulty"]["hard"] for n, x in r.items()}
+        out += ["", "Spliced estimate: v1's other documents with each arm's passbook, re-decided offline.", "",
+                f"**Deskew fixes the drift; high resolution alone does not.** Hard passbooks read right: "
+                + ", ".join(f"{n} {h['right']}/{h['passbooks']}" for n, h in hard.items())
+                + ". Rows that drift are not fixed by more pixels, which confirms skew as the root cause. "
+                "v2 ships deskew only."]
+    out += ["", "## Options evaluated, not shipped", ""]
+    if pa := o.get("passbook_arms"):
+        tot, t = pa["passbook_reading"], pa["tokens_per_passbook_request"]
+        hr, dk = tot["high-res + deskew"]["total"], tot["deskew only"]["total"]
+        out.append(f"- **High-res + deskew.** {hr['right']}/{hr['passbooks']} passbooks read right vs "
+                   f"{dk['right']}/{dk['passbooks']} for deskew only, a one-passbook difference, for "
+                   f"{t['high-res + deskew']['input']:,} vs {t['deskew only']['input']:,} input tokens per passbook "
+                   "request, and it assumes lenders capture pages at 2,576 px or more.")
+    if a := o.get("a_balance_derived"):
+        out.append(f"- **(a) Deposits from balance changes.** Route accuracy {a['before']['route_correct']}/"
+                   f"{a['before']['files']} → {a['after']['route_correct']}/{a['after']['files']} on v1: in "
+                   f"{a['arithmetic_adds_up']} of {a['wrong_series']} wrong passbook series the amounts and balances "
+                   "already add up wherever readable, so there is nothing to repair; the rows are misaligned.")
+    if d := o.get("d_realign"):
+        h = d.get("claude-haiku-5-5_batch_all")
+        if h:
+            out.append(f"- **(d) Realign rows from the particulars.** Route accuracy {h['before']['route_correct']}/"
+                       f"{h['before']['files']} → {h['after']['route_correct']}/{h['after']['files']} on v1, wrong "
+                       f"and passing {h['wrong_and_passing']['before']} → {h['wrong_and_passing']['after']}. Not "
+                       "shipped: it was designed on the same eval data it is scored on, so the gain is optimistic, "
+                       "and it depends on the generator's small fixed set of particulars.")
+    if c := o.get("c_hybrid"):
+        cs, cd, sa = c["c_sonnet_passbook"], c["c_plus_d"], c["sonnet_all_documents"]
+        out.append(f"- **(c) Sonnet for the passbook only (reserve).** {cs['route_correct']}/{cs['files']} at "
+                   f"₹{cs['inr_per_file']} per file (batch); with (d) {cd['route_correct']}/{cd['files']}; Sonnet "
+                   f"on every document {sa['route_correct']}/{sa['files']} at ₹{sa['inr_per_file']}. Kept in reserve "
+                   "in case real scans defeat deskew.")
+    return out
+
+
+def render_limitations(rep: dict) -> list[str]:
+    return ["", "## Limitations", "",
+            "- **Synthetic skew is pure in-plane rotation of a flat page.** Real phone photos add perspective, "
+            "curled pages and uneven focus, which deskew does not correct, so these deskew results are likely "
+            "better than they would be on real photos.",
+            "- **The high-res arms assume 2,576 px capture**, and their pages were also effectively less degraded "
+            "(noise and JPEG are per pixel).",
+            "- **All documents are synthetic**, from one generator with a fixed vocabulary and layouts; "
+            "Hindi is the only non-English language. Real portfolios need Tamil, Bengali and Odia.",
+            "- **Development files** (marked †) were used to tune the Stage 3 agent; headline metrics are "
+            "shown with and without them."]
 
 
 def snapshot(version: str) -> None:
@@ -226,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--haiku-live", type=Path)
     parser.add_argument("--sonnet-batch", type=Path)
     parser.add_argument("--sonnet-live", type=Path)
+    parser.add_argument("--v1-batch", type=Path, help="the previous version's Haiku batch run, for v1 vs v2")
     parser.add_argument("--snapshot", metavar="VERSION", help="copy report.* to report_<VERSION>.* and exit")
     args = parser.parse_args(argv)
     if args.snapshot:
@@ -233,7 +373,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.haiku_batch:
         parser.error("--haiku-batch is required")
-    rep = build(args.haiku_batch, args.haiku_live, args.sonnet_batch, args.sonnet_live, args.version)
+    rep = build(args.haiku_batch, args.haiku_live, args.sonnet_batch, args.sonnet_live, args.version,
+                v1_batch=args.v1_batch)
     REPORT_JSON.write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     REPORT_MD.write_text(render_md(rep), encoding="utf-8")
     print(f"wrote {REPORT_JSON} and {REPORT_MD}")

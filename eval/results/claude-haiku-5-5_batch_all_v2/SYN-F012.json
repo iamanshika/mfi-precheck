@@ -1,0 +1,589 @@
+{
+  "run_id": "20261028T122743484260Z_SYN-F012_claude-haiku-5-5",
+  "file_id": "SYN-F012",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T12:27:43.484260Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24481,
+    "output_tokens": 3961,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002214",
+  "cost_inr": "0.2099",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 960,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0484",
+      "request_id": "msg_011CgUcydoeNBBpXm4EYpTxV",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.4
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4501,
+        "output_tokens": 179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0256",
+      "request_id": "msg_011CgUcya69qyMTtPXT3mpch",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.35
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0261",
+      "request_id": "msg_011CgUcyw9BnhQuE6anBeQEy",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.65
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5033,
+        "output_tokens": 1740,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0651",
+      "request_id": "msg_011CgUcyiKFybZZkkBbQaxfn",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.55
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 892,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0447",
+      "request_id": "msg_011CgUcyXJEKfCqM3HcWJTat",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -0.5
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F012",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Rekha Mondal",
+            "confidence": 0.97,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "Rekha Mondal"
+          },
+          "dob": {
+            "value": "2004-06-20",
+            "confidence": 0.96,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "20/06/2004"
+          },
+          "address": {
+            "value": "H.No. 189, Ward 9, Village Domkal, District Murshidabad, West Bengal 742251",
+            "confidence": 0.92,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "H.No. 189, Ward 9, Village Domkal, District Murshidabad, West Bengal 742251"
+          },
+          "loan_amount": {
+            "value": 63000,
+            "confidence": 0.6,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 63,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [
+          {
+            "kind": "overwritten_digit",
+            "field": "loan_amount",
+            "description": "The second digit of the loan amount (63,000) appears heavier and bolder than the neighbouring digits, as if written over another digit.",
+            "confidence": 0.6
+          }
+        ],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Rekha Mondal",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "name field, centre of card",
+            "raw_text": "Rekha Mondal"
+          },
+          "dob": {
+            "value": "2004-06-20",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "date of birth field, centre of card",
+            "raw_text": "20/06/2004"
+          },
+          "id_number": {
+            "value": "SYN-10714370",
+            "confidence": 0.96,
+            "source_doc": "identity",
+            "source_hint": "large number at bottom of card",
+            "raw_text": "SYN-10714370"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Rekha Mondal",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of account box",
+            "raw_text": "Rekha Mondal"
+          },
+          "address": {
+            "value": "H.No. 189, Ward 9, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field",
+            "raw_text": "H.No. 189, Ward 9, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Rekha Mondal",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Rekha Mondal"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 5000,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-07",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3590,
+                "balance": 8590,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 1350,
+                "deposit": null,
+                "balance": 7240,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-16",
+                "particulars": "UPI/DR",
+                "withdrawal": 2780,
+                "deposit": null,
+                "balance": 4460,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-25",
+                "particulars": "ATM WDL",
+                "withdrawal": 2640,
+                "deposit": null,
+                "balance": 1820,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3940,
+                "balance": 5760,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-11",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 1070,
+                "balance": 6830,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-12",
+                "particulars": "CASH WDL",
+                "withdrawal": 5080,
+                "deposit": null,
+                "balance": 1750,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-23",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4960,
+                "balance": 6710,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-26",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2450,
+                "balance": 9160,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 2310,
+                "deposit": null,
+                "balance": 6850,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-02",
+                "particulars": "ATM WDL",
+                "withdrawal": 1760,
+                "deposit": null,
+                "balance": 5090,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1620,
+                "balance": 6710,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-10",
+                "particulars": "UPI/DR",
+                "withdrawal": 2470,
+                "deposit": null,
+                "balance": 4240,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "ATM WDL",
+                "withdrawal": 1990,
+                "deposit": null,
+                "balance": 2250,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5820,
+                "balance": 8070,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              7530,
+              8480,
+              7440
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹7,530; 07/2026: ₹8,480; 08/2026: ₹7,440)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 7700,
+            "confidence": 0.93,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, right column",
+            "raw_text": "₹7,700"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Rekha Mondal",
+                "relation": "Self",
+                "age": 22,
+                "occupation": "goat rearing",
+                "monthly_income": 3700
+              },
+              {
+                "name": "Biswajit Mondal",
+                "relation": "Spouse",
+                "age": 21,
+                "occupation": "beauty parlour",
+                "monthly_income": 4000
+              },
+              {
+                "name": "Subrata Mondal",
+                "relation": "Parent",
+                "age": 47,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Mousumi Mondal",
+                "relation": "Parent-in-law",
+                "age": 45,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Tapan Mondal",
+                "relation": "Child",
+                "age": 1,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F012",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "loan_amount on the application form was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "loan_amount",
+            "value": "63000",
+            "detail": "confidence 0.60 < threshold 0.75"
+          }
+        ]
+      },
+      {
+        "code": "D10",
+        "rule_id": "X-LOAN-AMT",
+        "severity": "escalate",
+        "message": "The loan amount on the application form (₹63,000 (read at low confidence)) differs from the lender's system record (₹60,000); check for alteration.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "loan_amount",
+            "value": "₹63,000",
+            "detail": "section 2, loan amount box; model confidence 0.60"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": "lender system record"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "loan_amount on the application form was read with low confidence; a reviewer should check it.",
+      "The loan amount on the application form (₹63,000 (read at low confidence)) differs from the lender's system record (₹60,000); check for alteration."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹92,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹92,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,700",
+            "detail": "₹7,700/month × 12 = ₹92,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,170/month (41.2%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,170, 41.2% of household income of ₹7,700; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹3,170",
+            "detail": "This loan: ₹3,170 monthly = ₹3,170/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,700",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹60,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹60,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "22 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 22 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "2004-06-20",
+            "detail": "age on 2026-09-22: 22"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "1.5%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹7,700/month but passbook inflows average ₹7,816.67/month (1.5% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,700",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹7,530, ₹8,480, ₹7,440",
+            "detail": "mean ₹7,816.67/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01CsatJowiAiJbbLtWBCyirJ",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T122743484260Z_SYN-F012_claude-haiku-5-5.json"
+}

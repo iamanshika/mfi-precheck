@@ -1,0 +1,600 @@
+{
+  "run_id": "20261028T122743669824Z_SYN-F117_claude-haiku-5-5",
+  "file_id": "SYN-F117",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T12:27:43.669824Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24649,
+    "output_tokens": 4469,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002350",
+  "cost_inr": "0.2227",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 997,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0493",
+      "request_id": "msg_011CgUdd37PfdkRMeBY7sDEi",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.3
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 182,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0259",
+      "request_id": "msg_011CgUdd2ZtsobtFKNyyXa8n",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.65
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 195,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0264",
+      "request_id": "msg_011CgUdd49eM22shuqfK8w8k",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.55
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2130,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0746",
+      "request_id": "msg_011CgUdd9MgRoXC9Mu2UEuBR",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.2
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 965,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0465",
+      "request_id": "msg_011CgUdczRAZvSNRdsyZYzrk",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 2.4
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F117",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "मंगल कुजूर",
+            "confidence": 0.8,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "मंगल कुजूर"
+          },
+          "dob": {
+            "value": "1988-06-07",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "07/06/1988"
+          },
+          "address": {
+            "value": "मकान नं. 219, वार्ड 7, ग्राम कुरुमगढ़, जिला गुमला, झारखंड 835026",
+            "confidence": 0.7,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "मकान नं. 219, वार्ड 7, ग्राम कुरुमगढ़, जिला गुमला, झारखंड 835026"
+          },
+          "loan_amount": {
+            "value": 70000,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 70,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "thumb impression (fingerprint pattern) in applicant box"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Mangal Kujur",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Mangal Kujur"
+          },
+          "dob": {
+            "value": "1988-06-07",
+            "confidence": 0.93,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "07/06/1988"
+          },
+          "id_number": {
+            "value": "SYN-83616166",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card",
+            "raw_text": "SYN-83616166"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Mangal Kujur",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "top box, consumer name field",
+            "raw_text": "Mangal Kujur"
+          },
+          "address": {
+            "value": "H.No. 219, Ward 7, Vill- Kurumgarh, Dist- Gumla, Jharkhand - 835026",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "top box, supply address field",
+            "raw_text": "H.No. 219, Ward 7, Vill- Kurumgarh, Dist- Gumla, Jharkhand - 835026"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Mangal Kujur",
+            "confidence": 0.92,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Mangal Kujur"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-07-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 1060,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 5360,
+                "balance": 6420,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-07",
+                "particulars": "ATM WDL",
+                "withdrawal": 2260,
+                "deposit": null,
+                "balance": 4160,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-15",
+                "particulars": "UPI/DR",
+                "withdrawal": 2510,
+                "deposit": null,
+                "balance": 1650,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-20",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2350,
+                "balance": 4000,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-21",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2600,
+                "balance": 6600,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-23",
+                "particulars": "UPI/DR",
+                "withdrawal": 6500,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-27",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6050,
+                "balance": 6150,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-29",
+                "particulars": "CASH WDL",
+                "withdrawal": 1920,
+                "deposit": null,
+                "balance": 4230,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-02",
+                "particulars": "UPI/DR",
+                "withdrawal": 4130,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-14",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 1800,
+                "balance": 1900,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-15",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1090,
+                "balance": 2990,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 7960,
+                "balance": 10950,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-30",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4230,
+                "balance": 15180,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 15,
+                "deposit": null,
+                "balance": 15165,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-21",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 11520,
+                "balance": 26685,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-21",
+                "particulars": "ATM WDL",
+                "withdrawal": 3900,
+                "deposit": null,
+                "balance": 22785,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-28",
+                "particulars": "UPI/DR",
+                "withdrawal": 9790,
+                "deposit": null,
+                "balance": 12995,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-29",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4200,
+                "balance": 17195,
+                "confidence": 0.9
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              16360,
+              15080,
+              15720
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (07/2026: ₹16,360; 08/2026: ₹15,080; 09/2026: ₹15,720)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 14200,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, Total household monthly income",
+            "raw_text": "₹ 14,200"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "मंगल कुजूर",
+                "relation": "स्वयं",
+                "age": 38,
+                "occupation": "सब्जी बिक्री",
+                "monthly_income": 2400
+              },
+              {
+                "name": "बसंती कुजूर",
+                "relation": "जीवनसाथी",
+                "age": 36,
+                "occupation": "सब्जी बिक्री",
+                "monthly_income": 7400
+              },
+              {
+                "name": "एतवा कुजूर",
+                "relation": "माता-पिता",
+                "age": 70,
+                "occupation": "किराना दुकान",
+                "monthly_income": 4400
+              },
+              {
+                "name": "सोमरा कुजूर",
+                "relation": "सास-ससुर",
+                "age": 58,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "सोमारी कुजूर",
+                "relation": "सास-ससुर",
+                "age": 61,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.8,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F117",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "address on the application form was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "address",
+            "value": "मकान नं. 219, वार्ड 7, ग्राम कुरुमगढ़, जिला गुमला, झारखंड 835026",
+            "detail": "confidence 0.70 < threshold 0.75"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "address on the application form was read with low confidence; a reviewer should check it."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,70,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,70,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹14,200",
+            "detail": "₹14,200/month × 12 = ₹1,70,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹6,973.33/month (49.1%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹6,973.33, 49.1% of household income of ₹14,200; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹3,290",
+            "detail": "Synthetic NBFC Consumer Loan (retail): ₹3,290 monthly = ₹3,290/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,700",
+            "detail": "This loan: ₹1,700 fortnightly × 26/12 = ₹3,683.33/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹14,200",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹96,510",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹96,510; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹26,510",
+            "detail": "Synthetic NBFC Consumer Loan (retail)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹70,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "38 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 38 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1988-06-07",
+            "detail": "age on 2026-10-01: 38"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "10.7%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹14,200/month but passbook inflows average ₹15,720/month (10.7% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹14,200",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹16,360, ₹15,080, ₹15,720",
+            "detail": "mean ₹15,720/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01Co2tF6s6XH3rTcsCcanuaX",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T122743669824Z_SYN-F117_claude-haiku-5-5.json"
+}
