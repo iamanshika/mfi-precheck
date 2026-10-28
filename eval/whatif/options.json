@@ -1,0 +1,143 @@
+{
+  "a_balance_derived": {
+    "adds_up_but_a_balance_blank": 17,
+    "after": {
+      "escalated": 62,
+      "files": 120,
+      "route_correct": 93
+    },
+    "arithmetic_adds_up": 32,
+    "before": {
+      "escalated": 62,
+      "files": 120,
+      "route_correct": 93
+    },
+    "routes_changed": [],
+    "run": "claude-haiku-5-5_batch_all",
+    "wrong_series": 33
+  },
+  "c_hybrid": {
+    "c_plus_d": {
+      "escalated": 17,
+      "files": 40,
+      "inr_per_file": 1.673,
+      "route_correct": 37
+    },
+    "c_sonnet_passbook": {
+      "escalated": 20,
+      "files": 40,
+      "inr_per_file": 1.673,
+      "route_correct": 34
+    },
+    "files": [
+      "SYN-F009",
+      "SYN-F010",
+      "SYN-F015",
+      "SYN-F017",
+      "SYN-F019",
+      "SYN-F021",
+      "SYN-F024",
+      "SYN-F025",
+      "SYN-F029",
+      "SYN-F031",
+      "SYN-F034",
+      "SYN-F038",
+      "SYN-F048",
+      "SYN-F051",
+      "SYN-F052",
+      "SYN-F056",
+      "SYN-F057",
+      "SYN-F059",
+      "SYN-F061",
+      "SYN-F062",
+      "SYN-F064",
+      "SYN-F069",
+      "SYN-F080",
+      "SYN-F081",
+      "SYN-F082",
+      "SYN-F085",
+      "SYN-F087",
+      "SYN-F089",
+      "SYN-F090",
+      "SYN-F092",
+      "SYN-F093",
+      "SYN-F095",
+      "SYN-F096",
+      "SYN-F103",
+      "SYN-F106",
+      "SYN-F111",
+      "SYN-F114",
+      "SYN-F115",
+      "SYN-F117",
+      "SYN-F120"
+    ],
+    "haiku_as_run": {
+      "escalated": 24,
+      "files": 40,
+      "inr_per_file": 0.267,
+      "route_correct": 30
+    },
+    "haiku_plus_d": {
+      "escalated": 19,
+      "files": 40,
+      "inr_per_file": 0.267,
+      "route_correct": 35
+    },
+    "haiku_run": "claude-haiku-5-5_batch_all",
+    "sonnet_all_documents": {
+      "escalated": 19,
+      "files": 40,
+      "inr_per_file": 3.859,
+      "route_correct": 35
+    },
+    "sonnet_run": "claude-sonnet-5-5_batch_subset40"
+  },
+  "d_realign": {
+    "claude-haiku-5-5_batch_all": {
+      "after": {
+        "escalated": 50,
+        "files": 120,
+        "route_correct": 105
+      },
+      "before": {
+        "escalated": 62,
+        "files": 120,
+        "route_correct": 93
+      },
+      "passbooks": 119,
+      "right_and_passing": {
+        "after": 101,
+        "before": 82
+      },
+      "run": "claude-haiku-5-5_batch_all",
+      "verify": true,
+      "wrong_and_passing": {
+        "after": 0,
+        "before": 0
+      }
+    },
+    "claude-sonnet-5-5_batch_subset40": {
+      "after": {
+        "escalated": 16,
+        "files": 40,
+        "route_correct": 38
+      },
+      "before": {
+        "escalated": 19,
+        "files": 40,
+        "route_correct": 35
+      },
+      "passbooks": 39,
+      "right_and_passing": {
+        "after": 37,
+        "before": 33
+      },
+      "run": "claude-sonnet-5-5_batch_subset40",
+      "verify": true,
+      "wrong_and_passing": {
+        "after": 0,
+        "before": 0
+      }
+    }
+  }
+}

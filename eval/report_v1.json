@@ -1,0 +1,5824 @@
+{
+  "version": "v1",
+  "generated_at": "2026-10-27T14:09:51+00:00",
+  "dev_files": [
+    "SYN-F003",
+    "SYN-F011",
+    "SYN-F012",
+    "SYN-F013",
+    "SYN-F023"
+  ],
+  "pricing": {
+    "as_of": "2026-10-22",
+    "usd_inr": 94.79,
+    "fx_as_of": "2026-10-22"
+  },
+  "config": {
+    "profile": "rbi_mfin",
+    "confidence_threshold": 0.75
+  },
+  "runs": {
+    "haiku_batch": {
+      "dir": "eval/results/claude-haiku-5-5_batch_all",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "files": 120,
+      "batch": true,
+      "prompt_versions": [
+        "extract_v1+c81cdedb"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    "haiku_live": {
+      "dir": "eval/results/claude-haiku-5-5_live_latency12",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "files": 12,
+      "batch": false,
+      "prompt_versions": [
+        "extract_v1+c81cdedb"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    "sonnet_batch": {
+      "dir": "eval/results/claude-sonnet-5-5_batch_subset40",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "files": 40,
+      "batch": true,
+      "prompt_versions": [
+        "extract_v1+c81cdedb"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    },
+    "sonnet_live": {
+      "dir": "eval/results/claude-sonnet-5-5_live_sonnet_latency4",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "files": 4,
+      "batch": false,
+      "prompt_versions": [
+        "extract_v1+c81cdedb"
+      ],
+      "efforts": [
+        "medium"
+      ]
+    }
+  },
+  "haiku": {
+    "headline": {
+      "all": {
+        "files": 120,
+        "route_accuracy": {
+          "k": 93,
+          "n": 120,
+          "pct": 77.5
+        },
+        "confusion": {
+          "READY": {
+            "READY": 33,
+            "RETURN": 0,
+            "ESCALATE": 15
+          },
+          "RETURN": {
+            "READY": 0,
+            "RETURN": 25,
+            "ESCALATE": 12
+          },
+          "ESCALATE": {
+            "READY": 0,
+            "RETURN": 0,
+            "ESCALATE": 35
+          }
+        },
+        "per_defect": {
+          "D1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 12,
+              "pct": 75.0
+            }
+          },
+          "D3": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D4": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D5": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D6": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D7": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D8": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D9": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D10": {
+            "recall": {
+              "k": 7,
+              "n": 9,
+              "pct": 77.8
+            },
+            "precision": {
+              "k": 7,
+              "n": 7,
+              "pct": 100.0
+            }
+          },
+          "D11": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          }
+        },
+        "defect_recall_overall": {
+          "k": 96,
+          "n": 99,
+          "pct": 97.0
+        },
+        "clean_files": {
+          "any_defect_flag": {
+            "k": 2,
+            "n": 48,
+            "pct": 4.2
+          },
+          "not_routed_ready": {
+            "k": 15,
+            "n": 48,
+            "pct": 31.2
+          },
+          "d2v_trap_false_d2": {
+            "k": 0,
+            "n": 17,
+            "pct": 0.0
+          }
+        },
+        "return_precision": {
+          "strict": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          },
+          "lenient": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          }
+        },
+        "escalation_rate": {
+          "k": 62,
+          "n": 120,
+          "pct": 51.7
+        },
+        "escalation_low_conf_only": {
+          "k": 25,
+          "n": 120,
+          "pct": 20.8
+        },
+        "low_conf_breakdown": {
+          "files": 25,
+          "rows": [
+            {
+              "file_id": "SYN-F006",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F014",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F015",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F019",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F023",
+              "dev": true,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F026",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "ESCALATE",
+              "trigger": "income_assessment.household_monthly_income",
+              "confidence": 0.7,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F030",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F039",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F045",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F047",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F048",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F050",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F051",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F066",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.55,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F069",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F073",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F075",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F081",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F085",
+              "dev": false,
+              "language": "en",
+              "difficulty": "medium",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F088",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F095",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F108",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F110",
+              "dev": false,
+              "language": "en",
+              "difficulty": "medium",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F114",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F116",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            }
+          ],
+          "by_trigger": {
+            "passbook.monthly_inflows": 24,
+            "income_assessment.household_monthly_income": 1
+          },
+          "by_source": {
+            "balance reconciliation": 17,
+            "model confidence": 8
+          },
+          "by_language_difficulty": {
+            "en/hard": 14,
+            "hi/hard": 6,
+            "hi/medium": 3,
+            "en/medium": 2
+          },
+          "by_expected_route": {
+            "READY": 13,
+            "RETURN": 11,
+            "ESCALATE": 1
+          },
+          "value_wrong": {
+            "k": 22,
+            "n": 25,
+            "pct": 88.0
+          }
+        },
+        "passbook_reading": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 40,
+              "right": 40,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 40,
+              "right": 35,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 4,
+              "wrong, low model confidence": 1,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 4,
+              "date_shift_explains": 4
+            },
+            "hard": {
+              "passbooks": 39,
+              "right": 7,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 22,
+              "wrong, low model confidence": 6,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 22,
+              "date_shift_explains": 23
+            }
+          },
+          "total": {
+            "passbooks": 119,
+            "right": 82,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 26,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 26,
+            "date_shift_explains": 27
+          }
+        },
+        "files_with_extraction_errors": {
+          "k": 0,
+          "n": 120,
+          "pct": 0.0
+        },
+        "cost": {
+          "batch": true,
+          "inr_per_file": {
+            "mean": 0.265,
+            "median": 0.258,
+            "p90": 0.324
+          },
+          "inr_total": 31.817,
+          "usd_total": 0.3357,
+          "live_equivalent_inr_per_file_mean": 0.53,
+          "tokens_per_file_mean": {
+            "input": 24220,
+            "output": 6345
+          }
+        },
+        "latency": null
+      },
+      "excl_dev": {
+        "files": 115,
+        "route_accuracy": {
+          "k": 89,
+          "n": 115,
+          "pct": 77.4
+        },
+        "confusion": {
+          "READY": {
+            "READY": 31,
+            "RETURN": 0,
+            "ESCALATE": 15
+          },
+          "RETURN": {
+            "READY": 0,
+            "RETURN": 25,
+            "ESCALATE": 11
+          },
+          "ESCALATE": {
+            "READY": 0,
+            "RETURN": 0,
+            "ESCALATE": 33
+          }
+        },
+        "per_defect": {
+          "D1": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D2": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 12,
+              "pct": 75.0
+            }
+          },
+          "D3": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D4": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D5": {
+            "recall": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          },
+          "D6": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D7": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D8": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D9": {
+            "recall": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 9,
+              "n": 9,
+              "pct": 100.0
+            }
+          },
+          "D10": {
+            "recall": {
+              "k": 5,
+              "n": 7,
+              "pct": 71.4
+            },
+            "precision": {
+              "k": 5,
+              "n": 5,
+              "pct": 100.0
+            }
+          },
+          "D11": {
+            "recall": {
+              "k": 8,
+              "n": 9,
+              "pct": 88.9
+            },
+            "precision": {
+              "k": 8,
+              "n": 8,
+              "pct": 100.0
+            }
+          }
+        },
+        "defect_recall_overall": {
+          "k": 93,
+          "n": 96,
+          "pct": 96.9
+        },
+        "clean_files": {
+          "any_defect_flag": {
+            "k": 2,
+            "n": 46,
+            "pct": 4.3
+          },
+          "not_routed_ready": {
+            "k": 15,
+            "n": 46,
+            "pct": 32.6
+          },
+          "d2v_trap_false_d2": {
+            "k": 0,
+            "n": 16,
+            "pct": 0.0
+          }
+        },
+        "return_precision": {
+          "strict": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          },
+          "lenient": {
+            "k": 25,
+            "n": 25,
+            "pct": 100.0
+          }
+        },
+        "escalation_rate": {
+          "k": 59,
+          "n": 115,
+          "pct": 51.3
+        },
+        "escalation_low_conf_only": {
+          "k": 24,
+          "n": 115,
+          "pct": 20.9
+        },
+        "low_conf_breakdown": {
+          "files": 24,
+          "rows": [
+            {
+              "file_id": "SYN-F006",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F014",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F015",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F019",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F026",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "ESCALATE",
+              "trigger": "income_assessment.household_monthly_income",
+              "confidence": 0.7,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F030",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F039",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F045",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F047",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F048",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F050",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F051",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "medium",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F066",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.55,
+              "source": "model confidence",
+              "value_wrong": false
+            },
+            {
+              "file_id": "SYN-F069",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F073",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F075",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F081",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F085",
+              "dev": false,
+              "language": "en",
+              "difficulty": "medium",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.5,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F088",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.4,
+              "source": "model confidence",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F095",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F108",
+              "dev": false,
+              "language": "hi",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F110",
+              "dev": false,
+              "language": "en",
+              "difficulty": "medium",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F114",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            },
+            {
+              "file_id": "SYN-F116",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "READY",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            }
+          ],
+          "by_trigger": {
+            "passbook.monthly_inflows": 23,
+            "income_assessment.household_monthly_income": 1
+          },
+          "by_source": {
+            "balance reconciliation": 16,
+            "model confidence": 8
+          },
+          "by_language_difficulty": {
+            "en/hard": 13,
+            "hi/hard": 6,
+            "hi/medium": 3,
+            "en/medium": 2
+          },
+          "by_expected_route": {
+            "READY": 13,
+            "RETURN": 10,
+            "ESCALATE": 1
+          },
+          "value_wrong": {
+            "k": 21,
+            "n": 24,
+            "pct": 87.5
+          }
+        },
+        "passbook_reading": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 38,
+              "right": 38,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 39,
+              "right": 35,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 3,
+              "wrong, low model confidence": 1,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 3,
+              "date_shift_explains": 3
+            },
+            "hard": {
+              "passbooks": 37,
+              "right": 6,
+              "right, held back by low confidence": 4,
+              "wrong, failed reconciliation": 21,
+              "wrong, low model confidence": 6,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 21,
+              "date_shift_explains": 23
+            }
+          },
+          "total": {
+            "passbooks": 114,
+            "right": 79,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 24,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 24,
+            "date_shift_explains": 26
+          }
+        },
+        "files_with_extraction_errors": {
+          "k": 0,
+          "n": 115,
+          "pct": 0.0
+        },
+        "cost": {
+          "batch": true,
+          "inr_per_file": {
+            "mean": 0.265,
+            "median": 0.258,
+            "p90": 0.327
+          },
+          "inr_total": 30.529,
+          "usd_total": 0.3221,
+          "live_equivalent_inr_per_file_mean": 0.531,
+          "tokens_per_file_mean": {
+            "input": 24203,
+            "output": 6362
+          }
+        },
+        "latency": null
+      },
+      "dev_files_in_run": [
+        "SYN-F003",
+        "SYN-F011",
+        "SYN-F012",
+        "SYN-F013",
+        "SYN-F023"
+      ]
+    },
+    "per_file": [
+      {
+        "file_id": "SYN-F001",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D6"
+        ],
+        "cost_inr": 0.2247,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F002",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11"
+        ],
+        "cost_inr": 0.2308,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F003",
+        "dev": true,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2398,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F004",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D9"
+        ],
+        "cost_inr": 0.3072,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F005",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D6"
+        ],
+        "cost_inr": 0.2459,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F006",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2967,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F007",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3292,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F008",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3182,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F009",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2721,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F010",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2",
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D4"
+        ],
+        "cost_inr": 0.2422,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F011",
+        "dev": true,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3132,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F012",
+        "dev": true,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.212,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F013",
+        "dev": true,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2166,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F014",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3294,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F015",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D1",
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D6",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2464,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F016",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D9"
+        ],
+        "cost_inr": 0.3574,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F017",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D6",
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "D6",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3396,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F018",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8",
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "D8"
+        ],
+        "cost_inr": 0.2976,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F019",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2902,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F020",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2"
+        ],
+        "cost_inr": 0.2394,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F021",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.3353,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F022",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2236,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F023",
+        "dev": true,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3067,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F024",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D1"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1"
+        ],
+        "cost_inr": 0.1956,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F025",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2203,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F026",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3021,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F027",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8"
+        ],
+        "cost_inr": 0.2296,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F028",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7"
+        ],
+        "cost_inr": 0.2265,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F029",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2",
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D4"
+        ],
+        "cost_inr": 0.2227,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F030",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.4963,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F031",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D1",
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D3"
+        ],
+        "cost_inr": 0.142,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F032",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2277,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F033",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2618,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F034",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5"
+        ],
+        "cost_inr": 0.2626,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F035",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2364,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F036",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2572,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F037",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8",
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8",
+          "D9"
+        ],
+        "cost_inr": 0.2128,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F038",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2",
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D3",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3002,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F039",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D1"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.33,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F040",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D1"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1"
+        ],
+        "cost_inr": 0.2232,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F041",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3144,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F042",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2476,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F043",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2574,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F044",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D4"
+        ],
+        "cost_inr": 0.2601,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F045",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D6",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2786,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F046",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2549,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F047",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.285,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F048",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2977,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F049",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D4",
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D4",
+          "D9"
+        ],
+        "cost_inr": 0.2375,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F050",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3079,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F051",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D3",
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D3",
+          "D7",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3006,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F052",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2",
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D3"
+        ],
+        "cost_inr": 0.2495,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F053",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D1",
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D6"
+        ],
+        "cost_inr": 0.2447,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F054",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2757,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F055",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2326,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F056",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2832,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F057",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2571,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F058",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2321,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F059",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.248,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F060",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2592,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F061",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8",
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8",
+          "D9"
+        ],
+        "cost_inr": 0.2175,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F062",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2778,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F063",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D3"
+        ],
+        "cost_inr": 0.2378,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F064",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2707,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F065",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7"
+        ],
+        "cost_inr": 0.2454,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F066",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2753,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F067",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2367,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F068",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7"
+        ],
+        "cost_inr": 0.3706,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F069",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D1",
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D4",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.26,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F070",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11"
+        ],
+        "cost_inr": 0.2215,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F071",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2078,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F072",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11"
+        ],
+        "cost_inr": 0.2512,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F073",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2476,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F074",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D8"
+        ],
+        "cost_inr": 0.2493,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F075",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3157,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F076",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2309,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F077",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D4"
+        ],
+        "cost_inr": 0.2227,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F078",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D3",
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D3",
+          "D5"
+        ],
+        "cost_inr": 0.2611,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F079",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D9"
+        ],
+        "cost_inr": 0.2836,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F080",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2858,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F081",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D3",
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D3",
+          "D7",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2804,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F082",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D10",
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2365,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F083",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2272,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F084",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2"
+        ],
+        "cost_inr": 0.2511,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F085",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3359,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F086",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2661,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F087",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2",
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D3",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2579,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F088",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.283,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F089",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2639,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F090",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2295,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F091",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D1",
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D11"
+        ],
+        "cost_inr": 0.1974,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F092",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5"
+        ],
+        "cost_inr": 0.2567,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F093",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2682,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F094",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D5"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5"
+        ],
+        "cost_inr": 0.2638,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F095",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.386,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F096",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D7",
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7",
+          "D9"
+        ],
+        "cost_inr": 0.2134,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F097",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D7"
+        ],
+        "cost_inr": 0.2666,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F098",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D9"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D9"
+        ],
+        "cost_inr": 0.2395,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F099",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D6"
+        ],
+        "cost_inr": 0.2891,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F100",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D4"
+        ],
+        "cost_inr": 0.345,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F101",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [],
+        "cost_inr": 0.2456,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F102",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2227,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F103",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D6"
+        ],
+        "cost_inr": 0.2418,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F104",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2692,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F105",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "READY",
+        "correct": true,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [],
+        "cost_inr": 0.2576,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F106",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D9",
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11",
+          "D9",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3575,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F107",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D10",
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2489,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F108",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D1",
+          "D7"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D1",
+          "D7",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.1987,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F109",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2"
+        ],
+        "cost_inr": 0.2138,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F110",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2779,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F111",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "RETURN",
+        "correct": true,
+        "expected_defects": [
+          "D5",
+          "D6"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D5",
+          "D6"
+        ],
+        "cost_inr": 0.2283,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F112",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "hi",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D3"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D3"
+        ],
+        "cost_inr": 0.2527,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F113",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D2"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2465,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F114",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": true,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3239,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F115",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D8",
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "D8"
+        ],
+        "cost_inr": 0.2644,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F116",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "en",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2457,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F117",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2579,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F118",
+        "dev": false,
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "RETURN",
+        "agent": "ESCALATE",
+        "correct": false,
+        "expected_defects": [
+          "D4"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D2",
+          "D4",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.3212,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F119",
+        "dev": false,
+        "difficulty": "easy",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D4",
+          "D10"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D10",
+          "D4",
+          "LOW_CONF"
+        ],
+        "cost_inr": 0.2736,
+        "latency_s": null
+      },
+      {
+        "file_id": "SYN-F120",
+        "dev": false,
+        "difficulty": "medium",
+        "language": "en",
+        "expected": "ESCALATE",
+        "agent": "ESCALATE",
+        "correct": true,
+        "expected_defects": [
+          "D5",
+          "D11"
+        ],
+        "d2v_trap": false,
+        "flags": [
+          "D11",
+          "D5"
+        ],
+        "cost_inr": 0.2582,
+        "latency_s": null
+      }
+    ],
+    "latency": {
+      "n": 12,
+      "median_s": 13.7,
+      "p90_s": 23.3,
+      "max_s": 24.3
+    }
+  },
+  "calibration": {
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "files": 120,
+    "target_accuracy": 0.98,
+    "current_threshold": 0.75,
+    "fields": {
+      "n": 1656,
+      "correct": 1610,
+      "accuracy": 0.9722
+    },
+    "buckets": [
+      {
+        "bucket": "0.0–0.5",
+        "n": 30,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      {
+        "bucket": "0.5–0.7",
+        "n": 10,
+        "correct": 6,
+        "accuracy": 0.6
+      },
+      {
+        "bucket": "0.7–0.8",
+        "n": 13,
+        "correct": 12,
+        "accuracy": 0.9231
+      },
+      {
+        "bucket": "0.8–0.9",
+        "n": 128,
+        "correct": 120,
+        "accuracy": 0.9375
+      },
+      {
+        "bucket": "0.9–1.0",
+        "n": 1475,
+        "correct": 1472,
+        "accuracy": 0.998
+      }
+    ],
+    "by_field": {
+      "address_proof.address": {
+        "n": 120,
+        "correct": 120,
+        "accuracy": 1.0
+      },
+      "address_proof.name": {
+        "n": 120,
+        "correct": 120,
+        "accuracy": 1.0
+      },
+      "application_form.address": {
+        "n": 119,
+        "correct": 110,
+        "accuracy": 0.9244
+      },
+      "application_form.applicant_name": {
+        "n": 119,
+        "correct": 115,
+        "accuracy": 0.9664
+      },
+      "application_form.dob": {
+        "n": 119,
+        "correct": 119,
+        "accuracy": 1.0
+      },
+      "application_form.loan_amount": {
+        "n": 119,
+        "correct": 119,
+        "accuracy": 1.0
+      },
+      "application_form.signature_present": {
+        "n": 119,
+        "correct": 119,
+        "accuracy": 1.0
+      },
+      "identity.dob": {
+        "n": 117,
+        "correct": 117,
+        "accuracy": 1.0
+      },
+      "identity.id_number": {
+        "n": 117,
+        "correct": 117,
+        "accuracy": 1.0
+      },
+      "identity.name": {
+        "n": 117,
+        "correct": 117,
+        "accuracy": 1.0
+      },
+      "income_assessment.household_monthly_income": {
+        "n": 116,
+        "correct": 116,
+        "accuracy": 1.0
+      },
+      "income_assessment.members": {
+        "n": 116,
+        "correct": 116,
+        "accuracy": 1.0
+      },
+      "passbook.account_holder": {
+        "n": 119,
+        "correct": 119,
+        "accuracy": 1.0
+      },
+      "passbook.monthly_inflows": {
+        "n": 119,
+        "correct": 86,
+        "accuracy": 0.7227
+      }
+    },
+    "by_language_difficulty": {
+      "en/easy": {
+        "n": 425,
+        "correct": 425,
+        "accuracy": 1.0
+      },
+      "en/medium": {
+        "n": 303,
+        "correct": 300,
+        "accuracy": 0.9901
+      },
+      "en/hard": {
+        "n": 330,
+        "correct": 308,
+        "accuracy": 0.9333
+      },
+      "hi/easy": {
+        "n": 140,
+        "correct": 140,
+        "accuracy": 1.0
+      },
+      "hi/medium": {
+        "n": 250,
+        "correct": 245,
+        "accuracy": 0.98
+      },
+      "hi/hard": {
+        "n": 208,
+        "correct": 192,
+        "accuracy": 0.9231
+      }
+    },
+    "recommended_threshold": 0.5,
+    "two_fold": [
+      {
+        "fit_on": "half 1",
+        "threshold": 0.5,
+        "held_out_accuracy_at_or_above": {
+          "n": 818,
+          "correct": 810,
+          "accuracy": 0.9902
+        }
+      },
+      {
+        "fit_on": "half 2",
+        "threshold": 0.5,
+        "held_out_accuracy_at_or_above": {
+          "n": 808,
+          "correct": 800,
+          "accuracy": 0.9901
+        }
+      }
+    ],
+    "tradeoff": [
+      {
+        "threshold": 0.5,
+        "fields_at_or_above": {
+          "n": 1626,
+          "correct": 1610,
+          "accuracy": 0.9902
+        },
+        "silent_errors": 16,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.4833,
+        "route_accuracy": 0.8083
+      },
+      {
+        "threshold": 0.55,
+        "fields_at_or_above": {
+          "n": 1621,
+          "correct": 1607,
+          "accuracy": 0.9914
+        },
+        "silent_errors": 14,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5083,
+        "route_accuracy": 0.7833
+      },
+      {
+        "threshold": 0.6,
+        "fields_at_or_above": {
+          "n": 1620,
+          "correct": 1606,
+          "accuracy": 0.9914
+        },
+        "silent_errors": 14,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5167,
+        "route_accuracy": 0.775
+      },
+      {
+        "threshold": 0.65,
+        "fields_at_or_above": {
+          "n": 1616,
+          "correct": 1604,
+          "accuracy": 0.9926
+        },
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5167,
+        "route_accuracy": 0.775
+      },
+      {
+        "threshold": 0.7,
+        "fields_at_or_above": {
+          "n": 1616,
+          "correct": 1604,
+          "accuracy": 0.9926
+        },
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5167,
+        "route_accuracy": 0.775
+      },
+      {
+        "threshold": 0.75,
+        "fields_at_or_above": {
+          "n": 1612,
+          "correct": 1600,
+          "accuracy": 0.9926
+        },
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5167,
+        "route_accuracy": 0.775
+      },
+      {
+        "threshold": 0.8,
+        "fields_at_or_above": {
+          "n": 1603,
+          "correct": 1592,
+          "accuracy": 0.9931
+        },
+        "silent_errors": 11,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5417,
+        "route_accuracy": 0.75
+      },
+      {
+        "threshold": 0.85,
+        "fields_at_or_above": {
+          "n": 1579,
+          "correct": 1571,
+          "accuracy": 0.9949
+        },
+        "silent_errors": 8,
+        "ready_files_with_silent_error": 0,
+        "escalation_rate": 0.5917,
+        "route_accuracy": 0.7
+      },
+      {
+        "threshold": 0.9,
+        "fields_at_or_above": {
+          "n": 1475,
+          "correct": 1472,
+          "accuracy": 0.998
+        },
+        "silent_errors": 3,
+        "ready_files_with_silent_error": 0,
+        "escalation_rate": 0.7917,
+        "route_accuracy": 0.5
+      },
+      {
+        "threshold": 0.95,
+        "fields_at_or_above": {
+          "n": 846,
+          "correct": 846,
+          "accuracy": 1.0
+        },
+        "silent_errors": 0,
+        "ready_files_with_silent_error": 0,
+        "escalation_rate": 1.0,
+        "route_accuracy": 0.2917
+      }
+    ],
+    "decision": {
+      "kept": 0.75,
+      "rule_pick": 0.5,
+      "top_bucket": {
+        "from": 0.9,
+        "share": 0.8907,
+        "n": 1475,
+        "correct": 1472,
+        "accuracy": 0.998
+      },
+      "buckets_below_top": [
+        {
+          "bucket": "0.0–0.5",
+          "n": 30,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        {
+          "bucket": "0.5–0.7",
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6
+        },
+        {
+          "bucket": "0.7–0.8",
+          "n": 13,
+          "correct": 12,
+          "accuracy": 0.9231
+        },
+        {
+          "bucket": "0.8–0.9",
+          "n": 128,
+          "correct": 120,
+          "accuracy": 0.9375
+        }
+      ],
+      "newly_passing_if_lowered": {
+        "to": 0.5,
+        "n": 14,
+        "correct": 10,
+        "accuracy": 0.7143,
+        "by_field": {
+          "application_form.address": {
+            "n": 3,
+            "correct": 2,
+            "accuracy": 0.6667
+          },
+          "application_form.loan_amount": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "income_assessment.household_monthly_income": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "passbook.monthly_inflows": {
+            "n": 7,
+            "correct": 4,
+            "accuracy": 0.5714
+          }
+        }
+      },
+      "silent_errors_at_kept": {
+        "n": 12,
+        "by_field": {
+          "application_form.address": 8,
+          "application_form.applicant_name": 4
+        },
+        "examples": [
+          {
+            "file_id": "SYN-F041",
+            "field": "application_form.applicant_name",
+            "confidence": 0.9,
+            "extracted": "फूलमनी उराव",
+            "true": "फूलमनी उरांव"
+          },
+          {
+            "file_id": "SYN-F068",
+            "field": "application_form.address",
+            "confidence": 0.9,
+            "extracted": "H.No. 231, Ward I, Village Kandhar, District Nanded, Maharashtra 431298",
+            "true": "H.No. 231, Ward 1, Village Kandhar, District Nanded, Maharashtra 431298"
+          },
+          {
+            "file_id": "SYN-F118",
+            "field": "application_form.applicant_name",
+            "confidence": 0.9,
+            "extracted": "रिकू कुमारी",
+            "true": "रिंकू कुमारी"
+          },
+          {
+            "file_id": "SYN-F003",
+            "field": "application_form.address",
+            "confidence": 0.85,
+            "extracted": "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, जिला टोक, राजस्थान 304026",
+            "true": "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026"
+          },
+          {
+            "file_id": "SYN-F009",
+            "field": "application_form.address",
+            "confidence": 0.85,
+            "extracted": "H.No. 140, Ward I, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+            "true": "H.No. 140, Ward 1, Village Talwandi Sabo, District Bathinda, Punjab 151288"
+          },
+          {
+            "file_id": "SYN-F079",
+            "field": "application_form.address",
+            "confidence": 0.85,
+            "extracted": "H.No. 9, Ward II, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+            "true": "H.No. 9, Ward 11, Village Talwandi Sabo, District Bathinda, Punjab 151288"
+          },
+          {
+            "file_id": "SYN-F106",
+            "field": "application_form.address",
+            "confidence": 0.85,
+            "extracted": "H.No. 90, Ward II, Village Domkal, District Murshidabad, West Bengal 742251",
+            "true": "H.No. 90, Ward 11, Village Domkal, District Murshidabad, West Bengal 742251"
+          },
+          {
+            "file_id": "SYN-F117",
+            "field": "application_form.applicant_name",
+            "confidence": 0.85,
+            "extracted": "मंगल कुमार",
+            "true": "मंगल कुजूर"
+          },
+          {
+            "file_id": "SYN-F046",
+            "field": "application_form.address",
+            "confidence": 0.8,
+            "extracted": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गमा, बिहार 823025",
+            "true": "मकान नं. 163, वार्ड 11, ग्राम चांदपुर, जिला गया, बिहार 823025"
+          },
+          {
+            "file_id": "SYN-F054",
+            "field": "application_form.address",
+            "confidence": 0.8,
+            "extracted": "मकान नं. 28, वार्ड II, ग्राम ढाणी कलां, जिला टोक, राजस्थान 304026",
+            "true": "मकान नं. 28, वार्ड 11, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026"
+          },
+          {
+            "file_id": "SYN-F087",
+            "field": "application_form.applicant_name",
+            "confidence": 0.8,
+            "extracted": "भंवरी सौनी",
+            "true": "भंवरी सैनी"
+          },
+          {
+            "file_id": "SYN-F118",
+            "field": "application_form.address",
+            "confidence": 0.75,
+            "extracted": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गमा, बिहार 823089",
+            "true": "मकान नं. 15, वार्ड 7, ग्राम रामपुर, जिला गया, बिहार 823089"
+          }
+        ]
+      },
+      "tradeoff_kept": {
+        "threshold": 0.75,
+        "fields_at_or_above": {
+          "n": 1612,
+          "correct": 1600,
+          "accuracy": 0.9926
+        },
+        "silent_errors": 12,
+        "ready_files_with_silent_error": 3,
+        "escalation_rate": 0.5167,
+        "route_accuracy": 0.775
+      },
+      "tradeoff_rule_pick": {
+        "threshold": 0.5,
+        "fields_at_or_above": {
+          "n": 1626,
+          "correct": 1610,
+          "accuracy": 0.9902
+        },
+        "silent_errors": 16,
+        "ready_files_with_silent_error": 4,
+        "escalation_rate": 0.4833,
+        "route_accuracy": 0.8083
+      }
+    }
+  },
+  "failures": {
+    "haiku": {
+      "items": [
+        {
+          "file_id": "SYN-F006",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[6810, 7270, 5770, 6940]' (conf 0.40), printed '[6810, 7270, 6330, 6380]'"
+        },
+        {
+          "file_id": "SYN-F014",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "over_flagging",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.50 < threshold 0.75)"
+        },
+        {
+          "file_id": "SYN-F015",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "hindi",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[10940, 12830, 15890, 15790, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
+        },
+        {
+          "file_id": "SYN-F019",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[10850, 10150, 6750, 11460, 8760, 12560]' (conf 0.40), printed '[10850, 10150, 9250, 10520, 9260, 10500]'"
+        },
+        {
+          "file_id": "SYN-F023",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[5170, 12970, 8620, 11000, 5890]' (conf 0.00), printed '[9600, 9750, 10560, 10150, 8020]'"
+        },
+        {
+          "file_id": "SYN-F026",
+          "kind": "missed_defect",
+          "code": "D10",
+          "cause": "rule_edge_case",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "fields read correctly; check did not fire"
+        },
+        {
+          "file_id": "SYN-F030",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[36450, 8330, 20980, 21640, 20880]' (conf 0.00), printed '[23480, 21300, 20980, 21640, 20880]'"
+        },
+        {
+          "file_id": "SYN-F039",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[20400, 20830, 9480]' (conf 0.00), printed '[20400, 20830, 18270]'"
+        },
+        {
+          "file_id": "SYN-F041",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "from false_flag D2"
+        },
+        {
+          "file_id": "SYN-F041",
+          "kind": "false_flag",
+          "code": "D2",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'; application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'; application_form.applicant_name read 'फूलमनी उराव' (conf 0.90), printed 'फूलमनी उरांव'"
+        },
+        {
+          "file_id": "SYN-F045",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[23160, 31410, 13020, 37180, 7870]' (conf 0.00), printed '[23160, 25080, 19350, 22170, 22880]'"
+        },
+        {
+          "file_id": "SYN-F047",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[7020, 10250, 6440, 7550, 8760, 7180]' (conf 0.00), printed '[8740, 8530, 7730, 8700, 8800, 7820]'"
+        },
+        {
+          "file_id": "SYN-F048",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[9100, 13910, 7990]' (conf 0.00), printed '[11260, 11750, 9510]'"
+        },
+        {
+          "file_id": "SYN-F050",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[6200, 6230, 6810, 10500, 5710, 5280]' (conf 0.00), printed '[6650, 6230, 6810, 7810, 7080, 6600]'"
+        },
+        {
+          "file_id": "SYN-F051",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "hindi",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[26900, 16720, 31270, 13720, 23540, 17790]' (conf 0.00), printed '[21530, 22090, 22740, 22250, 20860, 20470]'"
+        },
+        {
+          "file_id": "SYN-F066",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "over_flagging",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.55 < threshold 0.75)"
+        },
+        {
+          "file_id": "SYN-F069",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[25460, 25820, 41380]' (conf 0.50), printed '[32800, 29920, 29940]'"
+        },
+        {
+          "file_id": "SYN-F073",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[12700, 12870, 10220]' (conf 0.00), printed '[10410, 11050, 14330]'"
+        },
+        {
+          "file_id": "SYN-F075",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[8710, 8950, 12630, 5500, 14990, 3130]' (conf 0.00), printed '[8710, 8610, 7980, 10490, 8920, 9200]'"
+        },
+        {
+          "file_id": "SYN-F081",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
+        },
+        {
+          "file_id": "SYN-F082",
+          "kind": "missed_defect",
+          "code": "D11",
+          "cause": "hindi",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "application_form.address read 'मकान नं. ISS, वार्ड I, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185' (conf 0.60), printed 'मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185'"
+        },
+        {
+          "file_id": "SYN-F085",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "extraction_miss",
+          "difficulty": "medium",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[10870, 8820, 13170]' (conf 0.50), printed '[10870, 10880, 11110]'"
+        },
+        {
+          "file_id": "SYN-F088",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[5410, 14910, 11340, 9550]' (conf 0.40), printed '[9700, 10620, 11340, 9550]'"
+        },
+        {
+          "file_id": "SYN-F095",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[16360, 13310, 5640, 8630, 11240, 8580]' (conf 0.00), printed '[10540, 10180, 10550, 10760, 10650, 11080]'"
+        },
+        {
+          "file_id": "SYN-F107",
+          "kind": "missed_defect",
+          "code": "D10",
+          "cause": "rule_edge_case",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "fields read correctly; check did not fire"
+        },
+        {
+          "file_id": "SYN-F108",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[14000, 19710, 14870]' (conf 0.00), printed '[15730, 17550, 17030]'"
+        },
+        {
+          "file_id": "SYN-F110",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "extraction_miss",
+          "difficulty": "medium",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[15020, 10650, 7240, 10380, 10150]' (conf 0.00), printed '[10460, 10970, 11480, 10380, 10150]'"
+        },
+        {
+          "file_id": "SYN-F114",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[4670, 4550, 5090, 4850, 4430, 2280]' (conf 0.00), printed '[4670, 4550, 5090, 4850, 4430, 4460]'"
+        },
+        {
+          "file_id": "SYN-F116",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[6260, 6880, 6390, 2770]' (conf 0.00), printed '[6260, 6880, 6390, 7100]'"
+        },
+        {
+          "file_id": "SYN-F117",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "from false_flag D2"
+        },
+        {
+          "file_id": "SYN-F117",
+          "kind": "false_flag",
+          "code": "D2",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'; application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'; application_form.applicant_name read 'मंगल कुमार' (conf 0.85), printed 'मंगल कुजूर'"
+        },
+        {
+          "file_id": "SYN-F118",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "from false_flag D2"
+        },
+        {
+          "file_id": "SYN-F118",
+          "kind": "false_flag",
+          "code": "D2",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'; application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'; application_form.applicant_name read 'रिकू कुमारी' (conf 0.90), printed 'रिंकू कुमारी'"
+        }
+      ],
+      "by_cause": {
+        "ocr_hard_scan": {
+          "label": "Extraction miss on a hard scan",
+          "items": 24,
+          "wrong_routes": 21,
+          "example": {
+            "file_id": "SYN-F006",
+            "kind": "wrong_route",
+            "code": "RETURN→ESCALATE",
+            "cause": "ocr_hard_scan",
+            "difficulty": "hard",
+            "language": "hi",
+            "evidence": "passbook.monthly_inflows read '[6810, 7270, 5770, 6940]' (conf 0.40), printed '[6810, 7270, 6330, 6380]'"
+          }
+        },
+        "hindi": {
+          "label": "Extraction miss on a Hindi file",
+          "items": 3,
+          "wrong_routes": 2,
+          "example": {
+            "file_id": "SYN-F015",
+            "kind": "wrong_route",
+            "code": "RETURN→ESCALATE",
+            "cause": "hindi",
+            "difficulty": "medium",
+            "language": "hi",
+            "evidence": "passbook.monthly_inflows read '[10940, 12830, 15890, 15790, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
+          }
+        },
+        "extraction_miss": {
+          "label": "Extraction miss (other)",
+          "items": 2,
+          "wrong_routes": 2,
+          "example": {
+            "file_id": "SYN-F085",
+            "kind": "wrong_route",
+            "code": "READY→ESCALATE",
+            "cause": "extraction_miss",
+            "difficulty": "medium",
+            "language": "en",
+            "evidence": "passbook.monthly_inflows read '[10870, 8820, 13170]' (conf 0.50), printed '[10870, 10880, 11110]'"
+          }
+        },
+        "rule_edge_case": {
+          "label": "Rule or cross-check edge case",
+          "items": 2,
+          "wrong_routes": 0,
+          "example": {
+            "file_id": "SYN-F026",
+            "kind": "missed_defect",
+            "code": "D10",
+            "cause": "rule_edge_case",
+            "difficulty": "medium",
+            "language": "hi",
+            "evidence": "fields read correctly; check did not fire"
+          }
+        },
+        "over_flagging": {
+          "label": "Over-flagging / over-escalation",
+          "items": 2,
+          "wrong_routes": 2,
+          "example": {
+            "file_id": "SYN-F014",
+            "kind": "wrong_route",
+            "code": "READY→ESCALATE",
+            "cause": "over_flagging",
+            "difficulty": "hard",
+            "language": "hi",
+            "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.50 < threshold 0.75)"
+          }
+        }
+      },
+      "cross_table": {
+        "en/easy": {
+          "files": 31,
+          "wrong_routes": 0,
+          "missed_or_false_defects": 0,
+          "misread_fields": 0,
+          "fields": 425
+        },
+        "en/medium": {
+          "files": 22,
+          "wrong_routes": 2,
+          "missed_or_false_defects": 0,
+          "misread_fields": 3,
+          "fields": 303
+        },
+        "en/hard": {
+          "files": 24,
+          "wrong_routes": 14,
+          "missed_or_false_defects": 1,
+          "misread_fields": 22,
+          "fields": 330
+        },
+        "hi/easy": {
+          "files": 10,
+          "wrong_routes": 0,
+          "missed_or_false_defects": 0,
+          "misread_fields": 0,
+          "fields": 140
+        },
+        "hi/medium": {
+          "files": 18,
+          "wrong_routes": 2,
+          "missed_or_false_defects": 2,
+          "misread_fields": 5,
+          "fields": 250
+        },
+        "hi/hard": {
+          "files": 15,
+          "wrong_routes": 9,
+          "missed_or_false_defects": 3,
+          "misread_fields": 16,
+          "fields": 208
+        }
+      },
+      "counts": {
+        "wrong_route": 27,
+        "missed_defect": 3,
+        "false_flag": 3
+      },
+      "wrong_routes": 27
+    },
+    "sonnet": {
+      "items": [
+        {
+          "file_id": "SYN-F015",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "hindi",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
+        },
+        {
+          "file_id": "SYN-F019",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "over_flagging",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
+        },
+        {
+          "file_id": "SYN-F051",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "over_flagging",
+          "difficulty": "medium",
+          "language": "hi",
+          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
+        },
+        {
+          "file_id": "SYN-F081",
+          "kind": "wrong_route",
+          "code": "RETURN→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "en",
+          "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
+        },
+        {
+          "file_id": "SYN-F095",
+          "kind": "wrong_route",
+          "code": "READY→ESCALATE",
+          "cause": "ocr_hard_scan",
+          "difficulty": "hard",
+          "language": "hi",
+          "evidence": "passbook.monthly_inflows read '[16360, 13310, 5640, 8630, 11240, 8580]' (conf 0.00), printed '[10540, 10180, 10550, 10760, 10650, 11080]'"
+        }
+      ],
+      "by_cause": {
+        "ocr_hard_scan": {
+          "label": "Extraction miss on a hard scan",
+          "items": 2,
+          "wrong_routes": 2,
+          "example": {
+            "file_id": "SYN-F081",
+            "kind": "wrong_route",
+            "code": "RETURN→ESCALATE",
+            "cause": "ocr_hard_scan",
+            "difficulty": "hard",
+            "language": "en",
+            "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
+          }
+        },
+        "hindi": {
+          "label": "Extraction miss on a Hindi file",
+          "items": 1,
+          "wrong_routes": 1,
+          "example": {
+            "file_id": "SYN-F015",
+            "kind": "wrong_route",
+            "code": "RETURN→ESCALATE",
+            "cause": "hindi",
+            "difficulty": "medium",
+            "language": "hi",
+            "evidence": "passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
+          }
+        },
+        "extraction_miss": {
+          "label": "Extraction miss (other)",
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
+        },
+        "rule_edge_case": {
+          "label": "Rule or cross-check edge case",
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
+        },
+        "over_flagging": {
+          "label": "Over-flagging / over-escalation",
+          "items": 2,
+          "wrong_routes": 2,
+          "example": {
+            "file_id": "SYN-F019",
+            "kind": "wrong_route",
+            "code": "READY→ESCALATE",
+            "cause": "over_flagging",
+            "difficulty": "hard",
+            "language": "en",
+            "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
+          }
+        }
+      },
+      "cross_table": {
+        "en/easy": {
+          "files": 12,
+          "wrong_routes": 0,
+          "missed_or_false_defects": 0,
+          "misread_fields": 0,
+          "fields": 161
+        },
+        "en/medium": {
+          "files": 6,
+          "wrong_routes": 0,
+          "missed_or_false_defects": 0,
+          "misread_fields": 1,
+          "fields": 84
+        },
+        "en/hard": {
+          "files": 8,
+          "wrong_routes": 2,
+          "missed_or_false_defects": 0,
+          "misread_fields": 3,
+          "fields": 109
+        },
+        "hi/easy": {
+          "files": 2,
+          "wrong_routes": 0,
+          "missed_or_false_defects": 0,
+          "misread_fields": 0,
+          "fields": 28
+        },
+        "hi/medium": {
+          "files": 7,
+          "wrong_routes": 2,
+          "missed_or_false_defects": 0,
+          "misread_fields": 1,
+          "fields": 96
+        },
+        "hi/hard": {
+          "files": 5,
+          "wrong_routes": 1,
+          "missed_or_false_defects": 0,
+          "misread_fields": 3,
+          "fields": 70
+        }
+      },
+      "counts": {
+        "wrong_route": 5
+      },
+      "wrong_routes": 5
+    }
+  },
+  "comparison": {
+    "files": [
+      "SYN-F009",
+      "SYN-F010",
+      "SYN-F015",
+      "SYN-F017",
+      "SYN-F019",
+      "SYN-F021",
+      "SYN-F024",
+      "SYN-F025",
+      "SYN-F029",
+      "SYN-F031",
+      "SYN-F034",
+      "SYN-F038",
+      "SYN-F048",
+      "SYN-F051",
+      "SYN-F052",
+      "SYN-F056",
+      "SYN-F057",
+      "SYN-F059",
+      "SYN-F061",
+      "SYN-F062",
+      "SYN-F064",
+      "SYN-F069",
+      "SYN-F080",
+      "SYN-F081",
+      "SYN-F082",
+      "SYN-F085",
+      "SYN-F087",
+      "SYN-F089",
+      "SYN-F090",
+      "SYN-F092",
+      "SYN-F093",
+      "SYN-F095",
+      "SYN-F096",
+      "SYN-F103",
+      "SYN-F106",
+      "SYN-F111",
+      "SYN-F114",
+      "SYN-F115",
+      "SYN-F117",
+      "SYN-F120"
+    ],
+    "is_subset40": true,
+    "haiku": {
+      "files": 40,
+      "route_accuracy": {
+        "k": 30,
+        "n": 40,
+        "pct": 75.0
+      },
+      "confusion": {
+        "READY": {
+          "READY": 10,
+          "RETURN": 0,
+          "ESCALATE": 6
+        },
+        "RETURN": {
+          "READY": 0,
+          "RETURN": 6,
+          "ESCALATE": 4
+        },
+        "ESCALATE": {
+          "READY": 0,
+          "RETURN": 0,
+          "ESCALATE": 14
+        }
+      },
+      "per_defect": {
+        "D1": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D2": {
+          "recall": {
+            "k": 5,
+            "n": 5,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 5,
+            "n": 6,
+            "pct": 83.3
+          }
+        },
+        "D3": {
+          "recall": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0
+          }
+        },
+        "D4": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D5": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D6": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D7": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D8": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D9": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D10": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D11": {
+          "recall": {
+            "k": 3,
+            "n": 4,
+            "pct": 75.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        }
+      },
+      "defect_recall_overall": {
+        "k": 41,
+        "n": 42,
+        "pct": 97.6
+      },
+      "clean_files": {
+        "any_defect_flag": {
+          "k": 1,
+          "n": 16,
+          "pct": 6.2
+        },
+        "not_routed_ready": {
+          "k": 6,
+          "n": 16,
+          "pct": 37.5
+        },
+        "d2v_trap_false_d2": {
+          "k": 0,
+          "n": 5,
+          "pct": 0.0
+        }
+      },
+      "return_precision": {
+        "strict": {
+          "k": 6,
+          "n": 6,
+          "pct": 100.0
+        },
+        "lenient": {
+          "k": 6,
+          "n": 6,
+          "pct": 100.0
+        }
+      },
+      "escalation_rate": {
+        "k": 24,
+        "n": 40,
+        "pct": 60.0
+      },
+      "escalation_low_conf_only": {
+        "k": 9,
+        "n": 40,
+        "pct": 22.5
+      },
+      "low_conf_breakdown": {
+        "files": 9,
+        "rows": [
+          {
+            "file_id": "SYN-F015",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "medium",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F019",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.4,
+            "source": "model confidence",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F048",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F051",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "medium",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F069",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.5,
+            "source": "model confidence",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F081",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F085",
+            "dev": false,
+            "language": "en",
+            "difficulty": "medium",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.5,
+            "source": "model confidence",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F095",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F114",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          }
+        ],
+        "by_trigger": {
+          "passbook.monthly_inflows": 9
+        },
+        "by_source": {
+          "balance reconciliation": 6,
+          "model confidence": 3
+        },
+        "by_language_difficulty": {
+          "en/hard": 5,
+          "hi/medium": 2,
+          "en/medium": 1,
+          "hi/hard": 1
+        },
+        "by_expected_route": {
+          "READY": 5,
+          "RETURN": 4
+        },
+        "value_wrong": {
+          "k": 9,
+          "n": 9,
+          "pct": 100.0
+        }
+      },
+      "passbook_reading": {
+        "by_difficulty": {
+          "easy": {
+            "passbooks": 13,
+            "right": 13,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
+          },
+          "medium": {
+            "passbooks": 13,
+            "right": 10,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 2,
+            "wrong, low model confidence": 1,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 2,
+            "date_shift_explains": 2
+          },
+          "hard": {
+            "passbooks": 13,
+            "right": 1,
+            "right, held back by low confidence": 1,
+            "wrong, failed reconciliation": 8,
+            "wrong, low model confidence": 3,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 8,
+            "date_shift_explains": 11
+          }
+        },
+        "total": {
+          "passbooks": 39,
+          "right": 24,
+          "right, held back by low confidence": 1,
+          "wrong, failed reconciliation": 10,
+          "wrong, low model confidence": 4,
+          "wrong, passed unflagged": 0,
+          "not extracted": 0,
+          "failed_reconciliation": 10,
+          "date_shift_explains": 13
+        }
+      },
+      "files_with_extraction_errors": {
+        "k": 0,
+        "n": 40,
+        "pct": 0.0
+      },
+      "cost": {
+        "batch": true,
+        "inr_per_file": {
+          "mean": 0.267,
+          "median": 0.261,
+          "p90": 0.335
+        },
+        "inr_total": 10.678,
+        "usd_total": 0.1126,
+        "live_equivalent_inr_per_file_mean": 0.534,
+        "tokens_per_file_mean": {
+          "input": 24093,
+          "output": 6446
+        }
+      },
+      "latency": null
+    },
+    "sonnet": {
+      "files": 40,
+      "route_accuracy": {
+        "k": 35,
+        "n": 40,
+        "pct": 87.5
+      },
+      "confusion": {
+        "READY": {
+          "READY": 14,
+          "RETURN": 0,
+          "ESCALATE": 2
+        },
+        "RETURN": {
+          "READY": 0,
+          "RETURN": 7,
+          "ESCALATE": 3
+        },
+        "ESCALATE": {
+          "READY": 0,
+          "RETURN": 0,
+          "ESCALATE": 14
+        }
+      },
+      "per_defect": {
+        "D1": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D2": {
+          "recall": {
+            "k": 5,
+            "n": 5,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 5,
+            "n": 5,
+            "pct": 100.0
+          }
+        },
+        "D3": {
+          "recall": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 6,
+            "n": 6,
+            "pct": 100.0
+          }
+        },
+        "D4": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D5": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D6": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        },
+        "D7": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D8": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D9": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D10": {
+          "recall": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 3,
+            "n": 3,
+            "pct": 100.0
+          }
+        },
+        "D11": {
+          "recall": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          },
+          "precision": {
+            "k": 4,
+            "n": 4,
+            "pct": 100.0
+          }
+        }
+      },
+      "defect_recall_overall": {
+        "k": 42,
+        "n": 42,
+        "pct": 100.0
+      },
+      "clean_files": {
+        "any_defect_flag": {
+          "k": 0,
+          "n": 16,
+          "pct": 0.0
+        },
+        "not_routed_ready": {
+          "k": 2,
+          "n": 16,
+          "pct": 12.5
+        },
+        "d2v_trap_false_d2": {
+          "k": 0,
+          "n": 5,
+          "pct": 0.0
+        }
+      },
+      "return_precision": {
+        "strict": {
+          "k": 7,
+          "n": 7,
+          "pct": 100.0
+        },
+        "lenient": {
+          "k": 7,
+          "n": 7,
+          "pct": 100.0
+        }
+      },
+      "escalation_rate": {
+        "k": 19,
+        "n": 40,
+        "pct": 47.5
+      },
+      "escalation_low_conf_only": {
+        "k": 5,
+        "n": 40,
+        "pct": 12.5
+      },
+      "low_conf_breakdown": {
+        "files": 5,
+        "rows": [
+          {
+            "file_id": "SYN-F015",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "medium",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F019",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.7,
+            "source": "model confidence",
+            "value_wrong": false
+          },
+          {
+            "file_id": "SYN-F051",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "medium",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.7,
+            "source": "model confidence",
+            "value_wrong": false
+          },
+          {
+            "file_id": "SYN-F081",
+            "dev": false,
+            "language": "en",
+            "difficulty": "hard",
+            "expected": "RETURN",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          },
+          {
+            "file_id": "SYN-F095",
+            "dev": false,
+            "language": "hi",
+            "difficulty": "hard",
+            "expected": "READY",
+            "trigger": "passbook.monthly_inflows",
+            "confidence": 0.0,
+            "source": "balance reconciliation",
+            "value_wrong": true
+          }
+        ],
+        "by_trigger": {
+          "passbook.monthly_inflows": 5
+        },
+        "by_source": {
+          "balance reconciliation": 3,
+          "model confidence": 2
+        },
+        "by_language_difficulty": {
+          "en/hard": 2,
+          "hi/medium": 2,
+          "hi/hard": 1
+        },
+        "by_expected_route": {
+          "RETURN": 3,
+          "READY": 2
+        },
+        "value_wrong": {
+          "k": 3,
+          "n": 5,
+          "pct": 60.0
+        }
+      },
+      "passbook_reading": {
+        "by_difficulty": {
+          "easy": {
+            "passbooks": 13,
+            "right": 13,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
+          },
+          "medium": {
+            "passbooks": 13,
+            "right": 11,
+            "right, held back by low confidence": 1,
+            "wrong, failed reconciliation": 1,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 1,
+            "date_shift_explains": 0
+          },
+          "hard": {
+            "passbooks": 13,
+            "right": 9,
+            "right, held back by low confidence": 1,
+            "wrong, failed reconciliation": 3,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 3,
+            "date_shift_explains": 3
+          }
+        },
+        "total": {
+          "passbooks": 39,
+          "right": 33,
+          "right, held back by low confidence": 2,
+          "wrong, failed reconciliation": 4,
+          "wrong, low model confidence": 0,
+          "wrong, passed unflagged": 0,
+          "not extracted": 0,
+          "failed_reconciliation": 4,
+          "date_shift_explains": 3
+        }
+      },
+      "files_with_extraction_errors": {
+        "k": 0,
+        "n": 40,
+        "pct": 0.0
+      },
+      "cost": {
+        "batch": true,
+        "inr_per_file": {
+          "mean": 3.859,
+          "median": 3.819,
+          "p90": 4.373
+        },
+        "inr_total": 154.35,
+        "usd_total": 1.6283,
+        "live_equivalent_inr_per_file_mean": 7.717,
+        "tokens_per_file_mean": {
+          "input": 24093,
+          "output": 3323
+        }
+      },
+      "latency": null
+    },
+    "sonnet_latency": {
+      "n": 4,
+      "median_s": 9.0,
+      "p90_s": 12.0,
+      "max_s": 13.2,
+      "note": "indicative only (n=4)"
+    },
+    "live_files": {
+      "files": [
+        "SYN-F027",
+        "SYN-F039",
+        "SYN-F043",
+        "SYN-F056"
+      ],
+      "note": "indicative only (n=4)",
+      "haiku": {
+        "files": 4,
+        "route_accuracy": {
+          "k": 3,
+          "n": 4,
+          "pct": 75.0
+        },
+        "confusion": {
+          "READY": {
+            "READY": 2,
+            "RETURN": 0,
+            "ESCALATE": 0
+          },
+          "RETURN": {
+            "READY": 0,
+            "RETURN": 0,
+            "ESCALATE": 1
+          },
+          "ESCALATE": {
+            "READY": 0,
+            "RETURN": 0,
+            "ESCALATE": 1
+          }
+        },
+        "per_defect": {
+          "D1": {
+            "recall": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            }
+          },
+          "D2": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D3": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D4": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D5": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D6": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D7": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D8": {
+            "recall": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            }
+          },
+          "D9": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D10": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D11": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          }
+        },
+        "defect_recall_overall": {
+          "k": 2,
+          "n": 2,
+          "pct": 100.0
+        },
+        "clean_files": {
+          "any_defect_flag": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          },
+          "not_routed_ready": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          },
+          "d2v_trap_false_d2": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          }
+        },
+        "return_precision": {
+          "strict": {
+            "k": 0,
+            "n": 0,
+            "pct": null
+          },
+          "lenient": {
+            "k": 0,
+            "n": 0,
+            "pct": null
+          }
+        },
+        "escalation_rate": {
+          "k": 2,
+          "n": 4,
+          "pct": 50.0
+        },
+        "escalation_low_conf_only": {
+          "k": 1,
+          "n": 4,
+          "pct": 25.0
+        },
+        "low_conf_breakdown": {
+          "files": 1,
+          "rows": [
+            {
+              "file_id": "SYN-F039",
+              "dev": false,
+              "language": "en",
+              "difficulty": "hard",
+              "expected": "RETURN",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            }
+          ],
+          "by_trigger": {
+            "passbook.monthly_inflows": 1
+          },
+          "by_source": {
+            "balance reconciliation": 1
+          },
+          "by_language_difficulty": {
+            "en/hard": 1
+          },
+          "by_expected_route": {
+            "RETURN": 1
+          },
+          "value_wrong": {
+            "k": 1,
+            "n": 1,
+            "pct": 100.0
+          }
+        },
+        "passbook_reading": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 1,
+              "right": 1,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 2,
+              "right": 2,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "hard": {
+              "passbooks": 1,
+              "right": 0,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 1,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 1,
+              "date_shift_explains": 1
+            }
+          },
+          "total": {
+            "passbooks": 4,
+            "right": 3,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 1,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 1,
+            "date_shift_explains": 1
+          }
+        },
+        "files_with_extraction_errors": {
+          "k": 0,
+          "n": 4,
+          "pct": 0.0
+        },
+        "cost": {
+          "batch": true,
+          "inr_per_file": {
+            "mean": 0.275,
+            "median": 0.27,
+            "p90": 0.316
+          },
+          "inr_total": 1.1,
+          "usd_total": 0.0116,
+          "live_equivalent_inr_per_file_mean": 0.55,
+          "tokens_per_file_mean": {
+            "input": 23426,
+            "output": 6921
+          }
+        },
+        "latency": null
+      },
+      "sonnet": {
+        "files": 4,
+        "route_accuracy": {
+          "k": 4,
+          "n": 4,
+          "pct": 100.0
+        },
+        "confusion": {
+          "READY": {
+            "READY": 2,
+            "RETURN": 0,
+            "ESCALATE": 0
+          },
+          "RETURN": {
+            "READY": 0,
+            "RETURN": 1,
+            "ESCALATE": 0
+          },
+          "ESCALATE": {
+            "READY": 0,
+            "RETURN": 0,
+            "ESCALATE": 1
+          }
+        },
+        "per_defect": {
+          "D1": {
+            "recall": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            }
+          },
+          "D2": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D3": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D4": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D5": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D6": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D7": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D8": {
+            "recall": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            },
+            "precision": {
+              "k": 1,
+              "n": 1,
+              "pct": 100.0
+            }
+          },
+          "D9": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D10": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          },
+          "D11": {
+            "recall": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            },
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "pct": null
+            }
+          }
+        },
+        "defect_recall_overall": {
+          "k": 2,
+          "n": 2,
+          "pct": 100.0
+        },
+        "clean_files": {
+          "any_defect_flag": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          },
+          "not_routed_ready": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          },
+          "d2v_trap_false_d2": {
+            "k": 0,
+            "n": 2,
+            "pct": 0.0
+          }
+        },
+        "return_precision": {
+          "strict": {
+            "k": 1,
+            "n": 1,
+            "pct": 100.0
+          },
+          "lenient": {
+            "k": 1,
+            "n": 1,
+            "pct": 100.0
+          }
+        },
+        "escalation_rate": {
+          "k": 1,
+          "n": 4,
+          "pct": 25.0
+        },
+        "escalation_low_conf_only": {
+          "k": 0,
+          "n": 4,
+          "pct": 0.0
+        },
+        "low_conf_breakdown": {
+          "files": 0,
+          "rows": [],
+          "by_trigger": {},
+          "by_source": {},
+          "by_language_difficulty": {},
+          "by_expected_route": {},
+          "value_wrong": {
+            "k": 0,
+            "n": 0,
+            "pct": null
+          }
+        },
+        "passbook_reading": {
+          "by_difficulty": {
+            "easy": {
+              "passbooks": 1,
+              "right": 1,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "medium": {
+              "passbooks": 2,
+              "right": 2,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            },
+            "hard": {
+              "passbooks": 1,
+              "right": 1,
+              "right, held back by low confidence": 0,
+              "wrong, failed reconciliation": 0,
+              "wrong, low model confidence": 0,
+              "wrong, passed unflagged": 0,
+              "not extracted": 0,
+              "failed_reconciliation": 0,
+              "date_shift_explains": 0
+            }
+          },
+          "total": {
+            "passbooks": 4,
+            "right": 4,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0,
+            "not extracted": 0,
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
+          }
+        },
+        "files_with_extraction_errors": {
+          "k": 0,
+          "n": 4,
+          "pct": 0.0
+        },
+        "cost": {
+          "batch": false,
+          "inr_per_file": {
+            "mean": 7.152,
+            "median": 7.129,
+            "p90": 7.806
+          },
+          "inr_total": 28.607,
+          "usd_total": 0.3018,
+          "live_equivalent_inr_per_file_mean": 7.152,
+          "tokens_per_file_mean": {
+            "input": 23426,
+            "output": 2860
+          }
+        },
+        "latency": {
+          "n": 4,
+          "median_s": 9.0,
+          "p90_s": 12.0,
+          "max_s": 13.2
+        }
+      },
+      "haiku_latency": {
+        "n": 4,
+        "median_s": 12.0,
+        "p90_s": 14.5,
+        "max_s": 15.0
+      },
+      "per_file": [
+        {
+          "file_id": "SYN-F027",
+          "expected": "ESCALATE",
+          "haiku": "ESCALATE",
+          "sonnet": "ESCALATE",
+          "haiku_low_conf_only": false,
+          "sonnet_low_conf_only": false,
+          "haiku_latency_s": 10.104,
+          "sonnet_latency_s": 8.705
+        },
+        {
+          "file_id": "SYN-F039",
+          "expected": "RETURN",
+          "haiku": "ESCALATE",
+          "sonnet": "RETURN",
+          "haiku_low_conf_only": true,
+          "sonnet_low_conf_only": false,
+          "haiku_latency_s": 14.969,
+          "sonnet_latency_s": 9.279
+        },
+        {
+          "file_id": "SYN-F043",
+          "expected": "READY",
+          "haiku": "READY",
+          "sonnet": "READY",
+          "haiku_low_conf_only": false,
+          "sonnet_low_conf_only": false,
+          "haiku_latency_s": 13.531,
+          "sonnet_latency_s": 13.181
+        },
+        {
+          "file_id": "SYN-F056",
+          "expected": "READY",
+          "haiku": "READY",
+          "sonnet": "READY",
+          "haiku_low_conf_only": false,
+          "sonnet_low_conf_only": false,
+          "haiku_latency_s": 10.426,
+          "sonnet_latency_s": 8.552
+        }
+      ]
+    }
+  }
+}
