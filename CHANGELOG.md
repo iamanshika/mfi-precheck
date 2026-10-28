@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Changed
+- **PIN codes: look-alike letters read as digits** (`agent/crosscheck.py`, `pin_code`). Inside a 6-character,
+  PIN-shaped token with at least 4 real digits, S→5, O→0, I/l→1 and B→8 before PINs are compared for D11.
+  Nothing else in an address is normalised.
+  *Found on eval data*: in the Haiku v2 run, SYN-F033's form PIN was read as "S91035", so no PIN was found
+  and the check fell back to place names. Re-deciding v2 offline (`eval/whatif/pin_norm.py`) changes no
+  route; one address now compares by PIN. Tests cover each substitution and the tokens that must not change.
 - **D10: the loan amount is compared with the lender's system record at any
   confidence** (`agent/crosscheck.py`, `check_alterations`). Before this change, fields listed in
   `SYSTEM_COPIES` were compared only when the extraction was at or above the
@@ -73,6 +79,20 @@
   shipped (high-res + deskew, (a), (d), with (c) in reserve); limitations. `eval/whatif/options.json` is
   copied into `report.json`, so every published number has one source. `eval/whatif/deskew_check.py`
   records the angles applied, the skew left after and the time per page.
+- **Re-read of the v2 regressions** (`eval/whatif/reread.py`, 36 live requests, $0.035). Each of the 6 pages
+  where a field went right → wrong was read 3× as scanned and 3× deskewed: right 18/18 vs 8/18. On those
+  pages the regression is a deskew effect, not run-to-run variation. The pages were selected because v2 failed
+  them; across every application-form field, v1 → v2 was still 582 → 584 of 595.
+- **Sonnet v2 on subset40** (`eval/results/claude-sonnet-5-5_batch_subset40_v2`, deskew, $1.57): route accuracy
+  40/40 against Haiku v2's 38/40 on the same files, escalation 14 vs 16, at 15.7× Haiku's cost per file
+  (₹3.73 vs ₹0.237). Both models read all 39 passbooks right.
+- **Report v2 additions:**
+  - the threshold decision opens with a data-driven summary ("Kept at 0.75. On v2 only 2 files escalate for
+    low confidence alone…");
+  - "Wrong in both v1 and v2" explains SYN-F117 from its flags;
+  - the PIN normalisation is reported apart from deskew;
+  - the Sonnet comparison asks whether Sonnet still adds value once the input is fixed.
+  - Fixed: the low-confidence summary was printed twice (`metrics.render_low_conf(summary=False)`).
 - `agent.client.build_batch_params` / `parse_batch_message` and
   `agent.orchestrator.assemble`: batch requests are the same requests as live ones
   (checked in a test), and go through the same decision and cost code. `RunResult`

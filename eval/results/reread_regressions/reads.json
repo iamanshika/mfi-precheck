@@ -1,0 +1,650 @@
+[
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 728,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000905800"
+  },
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 750,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000916800"
+  },
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 701,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000892300"
+  },
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": -0.7,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 905,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000994300"
+  },
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": -0.7,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000986300"
+  },
+  {
+    "file_id": "SYN-F033",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": true,
+    "value": "H.No. 100, Ward 2, Village Raybag, District Belagavi, Karnataka 591035",
+    "error": null,
+    "deskew_deg": -0.7,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 902,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000992800"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "मनोज यादव",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 887,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000985300"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "मनोज यादव",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 832,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000957800"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "मनोज यादव",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 793,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000938300"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": false,
+    "value": "मनोज माधव",
+    "error": null,
+    "deskew_deg": 1.75,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 946,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001014800"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": true,
+    "value": "मनोज यादव",
+    "error": null,
+    "deskew_deg": 1.75,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 888,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000985800"
+  },
+  {
+    "file_id": "SYN-F046",
+    "doc": "application_form",
+    "field": "applicant_name",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": false,
+    "value": "मनोज माधव",
+    "error": null,
+    "deskew_deg": 1.75,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 841,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000962300"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 660,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000871800"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 753,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000918300"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 749,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000916300"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": false,
+    "value": "H.No. S8, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": 2.2,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 739,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000911300"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": false,
+    "value": "H.No. S8, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": 2.2,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000993800"
+  },
+  {
+    "file_id": "SYN-F050",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": true,
+    "value": "H.No. 58, Ward 7, Village Tehatta, District Nadia, West Bengal 741229",
+    "error": null,
+    "deskew_deg": 2.2,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 858,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000970800"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "मकान नं. 235, वार्ड 5, ग्राम हट्टा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 800,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000947400"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "मकान नं. 235, वार्ड 5, ग्राम हट्टा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 914,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001004400"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 835,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000964900"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": true,
+    "value": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": 2.8,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 909,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001001900"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": false,
+    "value": "मकान नं. 23S, वार्ड S, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": 2.8,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 1030,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001062400"
+  },
+  {
+    "file_id": "SYN-F100",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": true,
+    "value": "मकान नं. 235, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197",
+    "error": null,
+    "deskew_deg": 2.8,
+    "usage": {
+      "input_tokens": 5474,
+      "output_tokens": 798,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000946400"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 869,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000932600"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 867,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000931600"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 887,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000941600"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": false,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": -0.75,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 1146,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001071100"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": true,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": -0.75,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 974,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000985100"
+  },
+  {
+    "file_id": "SYN-F111",
+    "doc": "income_assessment",
+    "field": "members",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": false,
+    "value": "[{'name': 'गोपाल पटेल', 'relation': 'स्वयं', 'age': 55, 'occupation': 'निर्माण कार्य', 'monthly_income': 3800}, {'name': 'राधा पटेल', 'relation': 'जीवनसाथी', 'age': 53, 'occupation': 'निर्माण कार्य', ",
+    "error": null,
+    "deskew_deg": -0.75,
+    "usage": {
+      "input_tokens": 4981,
+      "output_tokens": 942,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000969100"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 0,
+    "correct": true,
+    "value": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 868,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000975800"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 1,
+    "correct": true,
+    "value": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 880,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000981800"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "as scanned (v1)",
+    "repeat": 2,
+    "correct": true,
+    "value": "मकान नं. 31, वार्ड 5, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": null,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 733,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000908300"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 0,
+    "correct": false,
+    "value": "मकान नं. 31, वाई 5, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": -1.35,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 955,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001019300"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 1,
+    "correct": false,
+    "value": "मकान नं. 31, वाई S, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": -1.35,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 953,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.001018300"
+  },
+  {
+    "file_id": "SYN-F112",
+    "doc": "application_form",
+    "field": "address",
+    "arm": "deskewed (v2)",
+    "repeat": 2,
+    "correct": false,
+    "value": "मकान नं. 31, वाई S, ग्राम सिसई, जिला गुमला, झारखंड 835169",
+    "error": null,
+    "deskew_deg": -1.35,
+    "usage": {
+      "input_tokens": 5418,
+      "output_tokens": 869,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    "cost_usd": "0.000976300"
+  }
+]

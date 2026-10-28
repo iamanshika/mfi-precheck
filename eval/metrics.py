@@ -123,31 +123,36 @@ def _low_conf_source(hint: str | None) -> str:
     return "balance reconciliation" if "does not reconcile" in h or "unreadable" in h else "model confidence"
 
 
+def low_conf_rows(r: RunResult) -> list[dict]:
+    """One row per field behind the file's LOW_CONF flags: confidence, where the
+    low confidence came from, and whether the value was really wrong."""
+    lb = label(r.file_id)
+    rows = []
+    for flag in r.decision.flags:
+        if flag.code != LOW_CONF:
+            continue
+        for ev in flag.evidence:
+            doc = r.extraction.documents.get(ev.source_doc)
+            f = doc.fields.get(ev.field) if doc else None
+            got = f.value if f is not None else None
+            true = lb["true_fields"].get(str(ev.source_doc), {}).get(ev.field)
+            rows.append({
+                "file_id": r.file_id, "dev": r.file_id in DEV_FILES,
+                "language": lb["language"], "difficulty": lb["difficulty"],
+                "expected": SHORT[expected_route(r.file_id)],
+                "trigger": f"{ev.source_doc}.{ev.field}",
+                "confidence": None if f is None or got is None else f.confidence,
+                "source": "not extracted" if got is None else _low_conf_source(f.source_hint),
+                "value_wrong": None if true is None else not value_matches(ev.field, got, true),
+            })
+    return rows
+
+
 def low_conf_breakdown(results: list[RunResult]) -> dict:
     """What triggered each low-confidence-only escalation, and was the field
     really wrong? One row per triggering field."""
-    rows = []
-    for r in sorted(results, key=lambda r: r.file_id):
-        if not low_conf_only_escalation(r):
-            continue
-        lb = label(r.file_id)
-        for flag in r.decision.flags:
-            if flag.code != LOW_CONF:
-                continue
-            for ev in flag.evidence:
-                doc = r.extraction.documents.get(ev.source_doc)
-                f = doc.fields.get(ev.field) if doc else None
-                got = f.value if f is not None else None
-                true = lb["true_fields"].get(str(ev.source_doc), {}).get(ev.field)
-                rows.append({
-                    "file_id": r.file_id, "dev": r.file_id in DEV_FILES,
-                    "language": lb["language"], "difficulty": lb["difficulty"],
-                    "expected": SHORT[expected_route(r.file_id)],
-                    "trigger": f"{ev.source_doc}.{ev.field}",
-                    "confidence": None if f is None or got is None else f.confidence,
-                    "source": "not extracted" if got is None else _low_conf_source(f.source_hint),
-                    "value_wrong": None if true is None else not value_matches(ev.field, got, true),
-                })
+    rows = [row for r in sorted(results, key=lambda r: r.file_id) if low_conf_only_escalation(r)
+            for row in low_conf_rows(r)]
 
     def count(key) -> dict[str, int]:
         files: dict[str, set[str]] = {}
@@ -336,15 +341,15 @@ def render_passbooks(by_model: dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
-def render_low_conf(b: dict, rows: bool = False) -> str:
+def render_low_conf(b: dict, rows: bool = False, summary: bool = True) -> str:
     lines = [f"Low-confidence-only escalations: {b['files']} files (counts are files; a file can have several triggers)",
              f"- Trigger: {_counts(b['by_trigger'])}",
              f"- Source of the low confidence: {_counts(b['by_source'])}",
              f"- Language/difficulty: {_counts(b['by_language_difficulty'])}",
              f"- Expected route: {_counts(b['by_expected_route'])}",
-             f"- Flagged value really wrong (vs label): {fmt(b['value_wrong'])}"]
+             f"- Flagged value really wrong (vs label): {fmt(b['value_wrong'])}"] if summary else []
     if rows:
-        lines += ["", "| File | Lang / difficulty | Expected | Trigger | Confidence | Source | Value wrong |",
+        lines += [""] * bool(lines) + ["| File | Lang / difficulty | Expected | Trigger | Confidence | Source | Value wrong |",
                   "|---|---|---|---|---|---|---|"]
         for x in b["rows"]:
             conf = "–" if x["confidence"] is None else f"{x['confidence']:.2f}"

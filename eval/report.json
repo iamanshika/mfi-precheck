@@ -1,6 +1,6 @@
 {
   "version": "v2",
-  "generated_at": "2026-10-28T12:29:03+00:00",
+  "generated_at": "2026-10-28T13:42:17+00:00",
   "dev_files": [
     "SYN-F003",
     "SYN-F011",
@@ -70,7 +70,7 @@
       ]
     },
     "sonnet_batch": {
-      "dir": "eval/results/claude-sonnet-5-5_batch_subset40",
+      "dir": "eval/results/claude-sonnet-5-5_batch_subset40_v2",
       "models": [
         "claude-sonnet-5-5"
       ],
@@ -83,7 +83,7 @@
         "medium"
       ],
       "preprocess": [
-        "none"
+        "deskew_v1"
       ]
     },
     "sonnet_live": {
@@ -3084,6 +3084,7 @@
     "decision": {
       "kept": 0.75,
       "rule_pick": 0.5,
+      "low_conf_only_files": 2,
       "top_bucket": {
         "from": 0.9,
         "share": 0.9124,
@@ -3237,7 +3238,8 @@
         "ready_files_with_silent_error": 4,
         "escalation_rate": 0.3167,
         "route_accuracy": 0.975
-      }
+      },
+      "version": "v2"
     }
   },
   "failures": {
@@ -3432,81 +3434,19 @@
       "wrong_routes": 4
     },
     "sonnet": {
-      "items": [
-        {
-          "file_id": "SYN-F015",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "hindi",
-          "difficulty": "medium",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
-        },
-        {
-          "file_id": "SYN-F019",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "over_flagging",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
-        },
-        {
-          "file_id": "SYN-F051",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "over_flagging",
-          "difficulty": "medium",
-          "language": "hi",
-          "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
-        },
-        {
-          "file_id": "SYN-F081",
-          "kind": "wrong_route",
-          "code": "RETURN→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "en",
-          "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
-        },
-        {
-          "file_id": "SYN-F095",
-          "kind": "wrong_route",
-          "code": "READY→ESCALATE",
-          "cause": "ocr_hard_scan",
-          "difficulty": "hard",
-          "language": "hi",
-          "evidence": "passbook.monthly_inflows read '[16360, 13310, 5640, 8630, 11240, 8580]' (conf 0.00), printed '[10540, 10180, 10550, 10760, 10650, 11080]'"
-        }
-      ],
+      "items": [],
       "by_cause": {
         "ocr_hard_scan": {
           "label": "Extraction miss on a hard scan",
-          "items": 2,
-          "wrong_routes": 2,
-          "example": {
-            "file_id": "SYN-F081",
-            "kind": "wrong_route",
-            "code": "RETURN→ESCALATE",
-            "cause": "ocr_hard_scan",
-            "difficulty": "hard",
-            "language": "en",
-            "evidence": "passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]'"
-          }
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
         },
         "hindi": {
           "label": "Extraction miss on a Hindi file",
-          "items": 1,
-          "wrong_routes": 1,
-          "example": {
-            "file_id": "SYN-F015",
-            "kind": "wrong_route",
-            "code": "RETURN→ESCALATE",
-            "cause": "hindi",
-            "difficulty": "medium",
-            "language": "hi",
-            "evidence": "passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]'"
-          }
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
         },
         "extraction_miss": {
           "label": "Extraction miss (other)",
@@ -3522,17 +3462,9 @@
         },
         "over_flagging": {
           "label": "Over-flagging / over-escalation",
-          "items": 2,
-          "wrong_routes": 2,
-          "example": {
-            "file_id": "SYN-F019",
-            "kind": "wrong_route",
-            "code": "READY→ESCALATE",
-            "cause": "over_flagging",
-            "difficulty": "hard",
-            "language": "en",
-            "evidence": "low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75)"
-          }
+          "items": 0,
+          "wrong_routes": 0,
+          "example": null
         }
       },
       "cross_table": {
@@ -3552,9 +3484,9 @@
         },
         "en/hard": {
           "files": 8,
-          "wrong_routes": 2,
+          "wrong_routes": 0,
           "missed_or_false_defects": 0,
-          "misread_fields": 3,
+          "misread_fields": 2,
           "fields": 109
         },
         "hi/easy": {
@@ -3566,23 +3498,21 @@
         },
         "hi/medium": {
           "files": 7,
-          "wrong_routes": 2,
+          "wrong_routes": 0,
           "missed_or_false_defects": 0,
-          "misread_fields": 1,
+          "misread_fields": 0,
           "fields": 96
         },
         "hi/hard": {
           "files": 5,
-          "wrong_routes": 1,
+          "wrong_routes": 0,
           "missed_or_false_defects": 0,
           "misread_fields": 3,
           "fields": 70
         }
       },
-      "counts": {
-        "wrong_route": 5
-      },
-      "wrong_routes": 5
+      "counts": {},
+      "wrong_routes": 0
     }
   },
   "offline": {
@@ -4104,6 +4034,80 @@
         "deskew": "claude-haiku-5-5_batch_medium_hard_pb_deskew",
         "v1": "claude-haiku-5-5_batch_all"
       }
+    },
+    "pin_normalisation": {
+      "addresses_normalised": [
+        {
+          "doc": "application_form",
+          "file_id": "SYN-F033",
+          "pin": "591035"
+        }
+      ],
+      "after": {
+        "escalated": 39,
+        "files": 120,
+        "route_correct": 116
+      },
+      "before": {
+        "escalated": 39,
+        "files": 120,
+        "route_correct": 116
+      },
+      "routes_changed": [],
+      "run": "claude-haiku-5-5_batch_all_v2"
+    },
+    "reread_regressions": {
+      "pages": [
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 3,
+          "field": "application_form.address",
+          "file_id": "SYN-F033",
+          "reads_per_arm": 3
+        },
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 1,
+          "field": "application_form.applicant_name",
+          "file_id": "SYN-F046",
+          "reads_per_arm": 3
+        },
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 1,
+          "field": "application_form.address",
+          "file_id": "SYN-F050",
+          "reads_per_arm": 3
+        },
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 2,
+          "field": "application_form.address",
+          "file_id": "SYN-F100",
+          "reads_per_arm": 3
+        },
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 1,
+          "field": "income_assessment.members",
+          "file_id": "SYN-F111",
+          "reads_per_arm": 3
+        },
+        {
+          "as scanned (v1)": 3,
+          "deskewed (v2)": 0,
+          "field": "application_form.address",
+          "file_id": "SYN-F112",
+          "reads_per_arm": 3
+        }
+      ],
+      "reads_per_arm": 18,
+      "right": {
+        "as scanned (v1)": 18,
+        "deskewed (v2)": 8
+      },
+      "usd": "0.034753200",
+      "verdict": "**A deskew effect on these pages, not run-to-run variation:** as scanned they were read right 18/18 times, deskewed 8/18. These pages were chosen because v2 got them wrong, so this overstates the harm in general; over every field of the same document types, v1 → v2 was application_form 582/595 → 584/595 (5 lost, 7 gained); income_assessment 232/232 → 231/232 (1 lost, 0 gained). Deskew re-samples the page, and on some handwriting-style fields that costs a character (5→S, 8→4)."
     }
   },
   "v1_vs_v2": {
@@ -5854,7 +5858,54 @@
           "true": "[30520, 30590, 26740, 33850, 32570]"
         }
       ]
-    }
+    },
+    "persistent_failures": [
+      {
+        "file_id": "SYN-F117",
+        "difficulty": "hard",
+        "language": "hi",
+        "expected": "READY",
+        "v1": {
+          "route": "ESCALATE",
+          "why": [
+            {
+              "code": "D2",
+              "true_defect": false,
+              "message": "The name on the identity (\"Mangal Kujur\") does not match the application form (\"मंगल कुमार\"), beyond a spelling or initial variant."
+            },
+            {
+              "code": "D2",
+              "true_defect": false,
+              "message": "The name on the address proof (\"Mangal Kujur\") does not match the application form (\"मंगल कुमार\"), beyond a spelling or initial variant."
+            },
+            {
+              "code": "D2",
+              "true_defect": false,
+              "message": "The name on the passbook (\"Mangal Kujur\") does not match the application form (\"मंगल कुमार\"), beyond a spelling or initial variant."
+            },
+            {
+              "code": "LOW_CONF",
+              "trigger": "passbook.monthly_inflows",
+              "confidence": 0.0,
+              "source": "balance reconciliation",
+              "value_wrong": true
+            }
+          ]
+        },
+        "v2": {
+          "route": "ESCALATE",
+          "why": [
+            {
+              "code": "LOW_CONF",
+              "trigger": "application_form.address",
+              "confidence": 0.7,
+              "source": "model confidence",
+              "value_wrong": false
+            }
+          ]
+        }
+      }
+    ]
   },
   "comparison": {
     "files": [
@@ -6208,20 +6259,20 @@
     "sonnet": {
       "files": 40,
       "route_accuracy": {
-        "k": 35,
+        "k": 40,
         "n": 40,
-        "pct": 87.5
+        "pct": 100.0
       },
       "confusion": {
         "READY": {
-          "READY": 14,
+          "READY": 16,
           "RETURN": 0,
-          "ESCALATE": 2
+          "ESCALATE": 0
         },
         "RETURN": {
           "READY": 0,
-          "RETURN": 7,
-          "ESCALATE": 3
+          "RETURN": 10,
+          "ESCALATE": 0
         },
         "ESCALATE": {
           "READY": 0,
@@ -6375,9 +6426,9 @@
           "pct": 0.0
         },
         "not_routed_ready": {
-          "k": 2,
+          "k": 0,
           "n": 16,
-          "pct": 12.5
+          "pct": 0.0
         },
         "d2v_trap_false_d2": {
           "k": 0,
@@ -6387,105 +6438,37 @@
       },
       "return_precision": {
         "strict": {
-          "k": 7,
-          "n": 7,
+          "k": 10,
+          "n": 10,
           "pct": 100.0
         },
         "lenient": {
-          "k": 7,
-          "n": 7,
+          "k": 10,
+          "n": 10,
           "pct": 100.0
         }
       },
       "escalation_rate": {
-        "k": 19,
+        "k": 14,
         "n": 40,
-        "pct": 47.5
+        "pct": 35.0
       },
       "escalation_low_conf_only": {
-        "k": 5,
+        "k": 0,
         "n": 40,
-        "pct": 12.5
+        "pct": 0.0
       },
       "low_conf_breakdown": {
-        "files": 5,
-        "rows": [
-          {
-            "file_id": "SYN-F015",
-            "dev": false,
-            "language": "hi",
-            "difficulty": "medium",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F019",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.7,
-            "source": "model confidence",
-            "value_wrong": false
-          },
-          {
-            "file_id": "SYN-F051",
-            "dev": false,
-            "language": "hi",
-            "difficulty": "medium",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.7,
-            "source": "model confidence",
-            "value_wrong": false
-          },
-          {
-            "file_id": "SYN-F081",
-            "dev": false,
-            "language": "en",
-            "difficulty": "hard",
-            "expected": "RETURN",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          },
-          {
-            "file_id": "SYN-F095",
-            "dev": false,
-            "language": "hi",
-            "difficulty": "hard",
-            "expected": "READY",
-            "trigger": "passbook.monthly_inflows",
-            "confidence": 0.0,
-            "source": "balance reconciliation",
-            "value_wrong": true
-          }
-        ],
-        "by_trigger": {
-          "passbook.monthly_inflows": 5
-        },
-        "by_source": {
-          "balance reconciliation": 3,
-          "model confidence": 2
-        },
-        "by_language_difficulty": {
-          "en/hard": 2,
-          "hi/medium": 2,
-          "hi/hard": 1
-        },
-        "by_expected_route": {
-          "RETURN": 3,
-          "READY": 2
-        },
+        "files": 0,
+        "rows": [],
+        "by_trigger": {},
+        "by_source": {},
+        "by_language_difficulty": {},
+        "by_expected_route": {},
         "value_wrong": {
-          "k": 3,
-          "n": 5,
-          "pct": 60.0
+          "k": 0,
+          "n": 0,
+          "pct": null
         }
       },
       "passbook_reading": {
@@ -6503,37 +6486,37 @@
           },
           "medium": {
             "passbooks": 13,
-            "right": 11,
-            "right, held back by low confidence": 1,
-            "wrong, failed reconciliation": 1,
+            "right": 13,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
             "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 1,
+            "failed_reconciliation": 0,
             "date_shift_explains": 0
           },
           "hard": {
             "passbooks": 13,
-            "right": 9,
-            "right, held back by low confidence": 1,
-            "wrong, failed reconciliation": 3,
+            "right": 13,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
             "wrong, low model confidence": 0,
             "wrong, passed unflagged": 0,
             "not extracted": 0,
-            "failed_reconciliation": 3,
-            "date_shift_explains": 3
+            "failed_reconciliation": 0,
+            "date_shift_explains": 0
           }
         },
         "total": {
           "passbooks": 39,
-          "right": 33,
-          "right, held back by low confidence": 2,
-          "wrong, failed reconciliation": 4,
+          "right": 39,
+          "right, held back by low confidence": 0,
+          "wrong, failed reconciliation": 0,
           "wrong, low model confidence": 0,
           "wrong, passed unflagged": 0,
           "not extracted": 0,
-          "failed_reconciliation": 4,
-          "date_shift_explains": 3
+          "failed_reconciliation": 0,
+          "date_shift_explains": 0
         }
       },
       "files_with_extraction_errors": {
@@ -6544,16 +6527,16 @@
       "cost": {
         "batch": true,
         "inr_per_file": {
-          "mean": 3.859,
-          "median": 3.819,
-          "p90": 4.373
+          "mean": 3.73,
+          "median": 3.768,
+          "p90": 4.158
         },
-        "inr_total": 154.35,
-        "usd_total": 1.6283,
-        "live_equivalent_inr_per_file_mean": 7.717,
+        "inr_total": 149.194,
+        "usd_total": 1.5739,
+        "live_equivalent_inr_per_file_mean": 7.46,
         "tokens_per_file_mean": {
           "input": 24093,
-          "output": 3323
+          "output": 3051
         }
       },
       "latency": null

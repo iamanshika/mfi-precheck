@@ -1,6 +1,6 @@
 # Eval report (v2)
 
-Generated 2026-10-28T12:29:03+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
+Generated 2026-10-28T13:42:17+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
 
 Runs: `haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `v1_haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `haiku_live` claude-haiku-5-5 12 files (live, extract_v1+c81cdedb); `sonnet_batch` claude-sonnet-5-5 40 files (batch, extract_v1+c81cdedb); `sonnet_live` claude-sonnet-5-5 4 files (live, extract_v1+c81cdedb)
 
@@ -86,12 +86,7 @@ Low-confidence-only escalations: 2 files (counts are files; a file can have seve
 
 ### What drives the low-confidence escalations
 
-Low-confidence-only escalations: 2 files (counts are files; a file can have several triggers)
-- Trigger: application_form.address 2
-- Source of the low confidence: model confidence 2
-- Language/difficulty: hi/hard 2
-- Expected route: READY 1, RETURN 1
-- Flagged value really wrong (vs label): 1/2 = 50.0%
+The summary is under each headline table above; one row per trigger:
 
 | File | Lang / difficulty | Expected | Trigger | Confidence | Source | Value wrong |
 |---|---|---|---|---|---|---|
@@ -179,18 +174,46 @@ Fields that went right → wrong in v2:
 
 The skew left after deskewing is measured with the same estimator, so this shows it converges, not that it is right; the passbook ablation below is the test that it is.
 
-## Haiku vs Sonnet on the same 40 files (Haiku deskew_v1; Sonnet v1, none)
+### Regressed fields: deskew effect or run-to-run variation?
+
+Each page with a field that went right → wrong is re-read 3 times as scanned and as deskewed (live, same prompt, model and effort), each read scored against the label (`eval/whatif/reread.py`).
+
+| File | Field | as scanned (v1): right | deskewed (v2): right |
+|---|---|---|---|
+| SYN-F033 | application_form.address | 3/3 | 3/3 |
+| SYN-F046 | application_form.applicant_name | 3/3 | 1/3 |
+| SYN-F050 | application_form.address | 3/3 | 1/3 |
+| SYN-F100 | application_form.address | 3/3 | 2/3 |
+| SYN-F111 | income_assessment.members | 3/3 | 1/3 |
+| SYN-F112 | application_form.address | 3/3 | 0/3 |
+| **total** | | **18/18** | **8/18** |
+
+**A deskew effect on these pages, not run-to-run variation:** as scanned they were read right 18/18 times, deskewed 8/18. These pages were chosen because v2 got them wrong, so this overstates the harm in general; over every field of the same document types, v1 → v2 was application_form 582/595 → 584/595 (5 lost, 7 gained); income_assessment 232/232 → 231/232 (1 lost, 0 gained). Deskew re-samples the page, and on some handwriting-style fields that costs a character (5→S, 8→4).
+
+### PIN look-alike normalisation (a separate change from deskew)
+
+Found on this eval's data: in v2, SYN-F033's application form PIN was read as "S91035". `agent.crosscheck.pin_code` now reads look-alike letters inside a PIN-shaped token as digits (S→5, O→0, I/l→1, B→8; at least 4 real digits; nothing else in the address is touched). The headline above is v2 as run; this is v2's extractions re-decided offline with the change.
+
+- Route accuracy 116/120 → 116/120, escalation 39/120 → 39/120.
+- Addresses whose PIN is read only after normalisation: 1 (SYN-F033 application_form).
+- Routes changed: 0. Without a PIN the check fell back to comparing place names, which matched anyway; the change keeps a misread PIN from dropping to that weaker check.
+
+## Haiku vs Sonnet on the same 40 files
+
+The question: once the input is fixed, does Sonnet still add value at its cost?
 
 | Metric | claude-haiku-5-5 | claude-sonnet-5-5 |
 |---|---|---|
-| Route accuracy | 38/40 = 95.0% | 35/40 = 87.5% |
+| Route accuracy | 38/40 = 95.0% | 40/40 = 100.0% |
 | Defect recall | 41/42 = 97.6% | 42/42 = 100.0% |
-| Escalation rate | 16/40 = 40.0% | 19/40 = 47.5% |
-| Low-confidence-only escalations | 1/40 = 2.5% | 5/40 = 12.5% |
-| Low-confidence triggers (files) | application_form.address 1 | passbook.monthly_inflows 5 |
-| Clean files not routed READY | 1/16 = 6.2% | 2/16 = 12.5% |
-| Return precision (strict) | 9/9 = 100.0% | 7/7 = 100.0% |
-| ₹ per file (batch, mean) | 0.237 | 3.859 |
+| Escalation rate | 16/40 = 40.0% | 14/40 = 35.0% |
+| Low-confidence-only escalations | 1/40 = 2.5% | 0/40 = 0.0% |
+| Low-confidence triggers (files) | application_form.address 1 | none |
+| Clean files not routed READY | 1/16 = 6.2% | 0/16 = 0.0% |
+| Return precision (strict) | 9/9 = 100.0% | 10/10 = 100.0% |
+| ₹ per file (batch, mean) | 0.237 | 3.73 |
+
+Sonnet routes 40/40 files right against Haiku's 38/40 (+2 files) and escalates 14 against 16, at 15.7× Haiku's cost per file.
 
 ### Passbook monthly inflows on these files
 
@@ -201,11 +224,11 @@ Counts are passbooks (files missing the passbook are left out). "Failed reconcil
 | easy | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | easy | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | medium | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| medium | claude-sonnet-5-5 | 13 | 11 | 1 | 1 | 0 | 0 | 0 |
+| medium | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | hard | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| hard | claude-sonnet-5-5 | 13 | 9 | 1 | 3 | 0 | 0 | 3 |
+| hard | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | total | claude-haiku-5-5 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
-| total | claude-sonnet-5-5 | 39 | 33 | 2 | 4 | 0 | 0 | 3 |
+| total | claude-sonnet-5-5 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
 
 ## Haiku vs Sonnet on the 4 live files: indicative only (n=4)
 
@@ -311,12 +334,14 @@ Field accuracy by language/difficulty: en/easy 99.8% (n=425), en/medium 100.0% (
 
 ### Threshold decision
 
-The threshold stays at **0.75**. The cumulative rule (lowest threshold with ≥ 98% accuracy at or above it) picks 0.5; that pick was reviewed and not adopted.
+**Kept at 0.75.** On v2 only 2 files escalate for low confidence alone, and lowering to 0.5 would let 2 wrong addresses through.
+
+The cumulative rule (lowest threshold with ≥ 98% accuracy at or above it) picks 0.5; that pick was reviewed and not adopted.
 
 - **Why the cumulative rule misleads here.** It averages every field at or above the threshold, and 1511 of 1656 fields (91.2%) sit at 0.9 or above, where accuracy is 100.0%. That bucket carries the average, while the buckets below it are 100.0% (0.5–0.7, n=4), 70.0% (0.7–0.8, n=10), 93.1% (0.8–0.9, n=131) accurate.
 - **What lowering to 0.5 would let through.** 9 more fields would pass without escalation, 2 of them wrong: application_form.address 2 wrong of 4, application_form.loan_amount 0 wrong of 4, income_assessment.household_monthly_income 0 wrong of 1.
 - **What still passes at 0.75.** 10 wrong fields are confident enough to pass: application_form.address 8, application_form.applicant_name 1, income_assessment.members 1. Examples: SYN-F003 application_form.address read "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, ज" for "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, ज" at 0.85; SYN-F046 application_form.applicant_name read "मनोज माधव" for "मनोज यादव" at 0.85; SYN-F079 application_form.address read "H.No. 9, Ward II, Village Talwandi Sabo," for "H.No. 9, Ward 11, Village Talwandi Sabo," at 0.85.
-- **Trade-off, measured by re-routing.** At 0.5: route accuracy 97.5%, escalation 31.7%, 4 READY files with a silent error. At 0.75: route accuracy 96.7%, escalation 32.5%, 4 READY files with a silent error. Lowering buys fewer escalations at the price of 2 more wrong values reaching the rules unflagged; the threshold is kept until extraction itself improves.
+- **Trade-off, measured by re-routing.** At 0.5: route accuracy 97.5%, escalation 31.7%, 4 READY files with a silent error. At 0.75: route accuracy 96.7%, escalation 32.5%, 4 READY files with a silent error. Lowering buys fewer escalations at the price of 2 more wrong values reaching the rules unflagged.
 
 ## Failure analysis: haiku
 
@@ -339,30 +364,40 @@ Failure analysis: 4 wrong routes; items {'wrong_route': 4, 'false_flag': 2, 'mis
 | hi/medium | 18 | 1 | 2 | 3/250 |
 | hi/hard | 15 | 2 | 0 | 4/208 |
 
+### Wrong in both v1 and v2
+
+**SYN-F117** (hi / hard, expected READY):
+
+- v1: ESCALATE, from D2 (false: not in the label) ×3; low confidence on passbook.monthly_inflows (0.00, balance reconciliation; the value was wrong).
+- v2: ESCALATE, from low confidence on application_form.address (0.70, model confidence; the value was right).
+
+Different causes: what went wrong in v1 was fixed in v2, and a different signal escalated the file.
+
 ## Failure analysis: sonnet
 
-Failure analysis: 5 wrong routes; items {'wrong_route': 5}
+Failure analysis: 0 wrong routes; items {}
 
 | Cause | Items | Wrong routes | Example |
 |---|---|---|---|
-| Extraction miss on a hard scan | 2 | 2 | SYN-F081 wrong_route RETURN→ESCALATE: passbook.monthly_inflows read '[19980, 19350, 18870, 19730, 19460, 18560]' (conf 0.00), printed '[19980, 19350, 18870, 19730, 19460, 20010]' |
-| Extraction miss on a Hindi file | 1 | 1 | SYN-F015 wrong_route RETURN→ESCALATE: passbook.monthly_inflows read '[14060, 12830, 13320, 18360, 10070]' (conf 0.00), printed '[14060, 12830, 13320, 15430, 13000]' |
+| Extraction miss on a hard scan | 0 | 0 | – |
+| Extraction miss on a Hindi file | 0 | 0 | – |
 | Extraction miss (other) | 0 | 0 | – |
 | Rule or cross-check edge case | 0 | 0 | – |
-| Over-flagging / over-escalation | 2 | 2 | SYN-F019 wrong_route READY→ESCALATE: low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75) |
+| Over-flagging / over-escalation | 0 | 0 | – |
 
 | Language / difficulty | Files | Wrong routes | Missed or false defects | Misread fields |
 |---|---|---|---|---|
 | en/easy | 12 | 0 | 0 | 0/161 |
 | en/medium | 6 | 0 | 0 | 1/84 |
-| en/hard | 8 | 2 | 0 | 3/109 |
+| en/hard | 8 | 0 | 0 | 2/109 |
 | hi/easy | 2 | 0 | 0 | 0/28 |
-| hi/medium | 7 | 2 | 0 | 1/96 |
-| hi/hard | 5 | 1 | 0 | 3/70 |
+| hi/medium | 7 | 0 | 0 | 0/96 |
+| hi/hard | 5 | 0 | 0 | 3/70 |
 
 ## Limitations
 
 - **Synthetic skew is pure in-plane rotation of a flat page.** Real phone photos add perspective, curled pages and uneven focus, which deskew does not correct, so these deskew results are likely better than they would be on real photos.
+- **Deskew re-samples the page, and that costs some handwriting-style fields.** On the 6 pages that regressed in v2, re-reads were right 18/18 times as scanned and 8/18 deskewed (selected pages, so an overstatement of the general effect).
 - **The high-res arms assume 2,576 px capture**, and their pages were also effectively less degraded (noise and JPEG are per pixel).
 - **All documents are synthetic**, from one generator with a fixed vocabulary and layouts; Hindi is the only non-English language. Real portfolios need Tamil, Bengali and Odia.
 - **Development files** (marked †) were used to tune the Stage 3 agent; headline metrics are shown with and without them.

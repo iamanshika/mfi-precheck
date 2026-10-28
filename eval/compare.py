@@ -68,6 +68,65 @@ def regressions(v1: list[RunResult], v2: list[RunResult]) -> dict:
     return {"by_doc": docs, "right_to_wrong": worse, "wrong_to_right": better}
 
 
+def _why(r: RunResult) -> list[dict]:
+    """The escalate/return flags behind a wrong route, each checked against the label."""
+    expected = metrics.expected_codes(r.file_id)
+    low = {x["trigger"]: x for x in metrics.low_conf_rows(r)}
+    out = []
+    for f in r.decision.flags:
+        if f.code == metrics.LOW_CONF:
+            continue
+        out.append({"code": f.code, "true_defect": f.code in expected, "message": f.message})
+    for trigger, x in low.items():
+        out.append({"code": metrics.LOW_CONF, "trigger": trigger, "confidence": x["confidence"], "source": x["source"],
+                    "value_wrong": x["value_wrong"]})
+    return out
+
+
+def persistent_failures(v1: list[RunResult], v2: list[RunResult]) -> list[dict]:
+    """Files routed wrong in both runs, with what drove each run's route."""
+    a, b = {r.file_id: r for r in v1}, {r.file_id: r for r in v2}
+    out = []
+    for f in sorted(set(a) & set(b)):
+        exp = metrics.expected_route(f)
+        if a[f].decision.route is exp or b[f].decision.route is exp:
+            continue
+        lb = label(f)
+        out.append({"file_id": f, "difficulty": lb["difficulty"], "language": lb["language"],
+                    "expected": metrics.SHORT[exp],
+                    "v1": {"route": metrics.SHORT[a[f].decision.route], "why": _why(a[f])},
+                    "v2": {"route": metrics.SHORT[b[f].decision.route], "why": _why(b[f])}})
+    return out
+
+
+def render_persistent(rows: list[dict]) -> str:
+    if not rows:
+        return "No file is routed wrong in both v1 and v2."
+    lines = []
+    for p in rows:
+        lines += [f"**{p['file_id']}** ({p['language']} / {p['difficulty']}, expected {p['expected']}):", ""]
+        for v in ("v1", "v2"):
+            parts = []
+            for w in p[v]["why"]:
+                if w["code"] == metrics.LOW_CONF:
+                    right = {True: "the value was wrong", False: "the value was right", None: "value not scored"}
+                    parts.append(f"low confidence on {w['trigger']} ({w['confidence']:.2f}, {w['source']}; "
+                                 f"{right[w['value_wrong']]})")
+                else:
+                    parts.append(f"{w['code']} ({'a real defect' if w['true_defect'] else 'false: not in the label'})")
+            counts: dict[str, int] = {}
+            for x in parts:
+                counts[x] = counts.get(x, 0) + 1
+            lines.append(f"- {v}: {p[v]['route']}, from " + "; ".join(f"{x} ×{n}" if n > 1 else x
+                                                                        for x, n in counts.items()) + ".")
+        same = ({(w["code"], w.get("trigger")) for w in p["v1"]["why"]}
+                == {(w["code"], w.get("trigger")) for w in p["v2"]["why"]})
+        lines += ["", "The same cause in both runs." if same else
+                  "Different causes: what went wrong in v1 was fixed in v2, and a different signal escalated the "
+                  "file.", ""]
+    return "\n".join(lines).rstrip()
+
+
 def compare(v1: list[RunResult], v2: list[RunResult]) -> dict:
     ids = {r.file_id for r in v1} & {r.file_id for r in v2}
     v1 = [r for r in v1 if r.file_id in ids]
@@ -85,6 +144,7 @@ def compare(v1: list[RunResult], v2: list[RunResult]) -> dict:
                      "low_conf_triggers": {"v1": s1["low_conf_breakdown"]["by_trigger"],
                                            "v2": s2["low_conf_breakdown"]["by_trigger"]}}
     out["fields"] = regressions(v1, v2)
+    out["persistent_failures"] = persistent_failures(v1, v2)
     return out
 
 

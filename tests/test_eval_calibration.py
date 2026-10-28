@@ -164,11 +164,22 @@ def test_decision_explains_a_kept_threshold_against_the_cumulative_pick():
     assert d["newly_passing_if_lowered"] | {"to": 0.5, "n": 2, "correct": 1} == d["newly_passing_if_lowered"]
     assert d["silent_errors_at_kept"]["n"] == 1 and d["silent_errors_at_kept"]["by_field"] == {"d.f": 1}
     text = cal.render_decision(d, cal.TARGET_ACCURACY)
-    assert "stays at **0.75**" in text and "picks 0.5" in text
+    assert text.splitlines()[2] == "**Kept at 0.75.**" and "picks 0.5" in text
     assert "no confidence band below 0.9 reaches 98%" in text
     assert "1 more wrong values" in text
     assert cal.render_decision(cal.decision(scores, bks, trade, 0.75, kept=0.75), 0.98).endswith(
         "also the cumulative rule's pick.")
+
+
+def test_decision_summary_counts_low_confidence_escalations_and_what_lowering_lets_through():
+    def addr(c, ok):
+        return cal.FieldScore("F", "application_form", "address", c, ok, "hard", "hi", "x", "y")
+    scores = [score(0.95, True)] * 98 + [addr(0.6, False), addr(0.6, False), addr(0.6, True)]
+    d = cal.decision(scores, cal.buckets(scores), [], 0.5, kept=0.75, low_conf_only_files=2)
+    d["version"] = "v2"
+    assert cal.render_decision(d, cal.TARGET_ACCURACY).splitlines()[2] == (
+        "**Kept at 0.75.** On v2 only 2 files escalate for low confidence alone, and lowering to 0.5 would let "
+        "2 wrong addresses through.")
 
 
 def test_calibrate_records_the_decision_at_the_configured_threshold():

@@ -69,6 +69,7 @@ def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None,
     pricing = load_pricing()
     cfg = load_policy_config()
     cal = calibration.calibrate(hb, cfg)
+    cal["decision"]["version"] = version
     report: dict = {
         "version": version,
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -167,7 +168,8 @@ def render_md(rep: dict) -> str:
         out += ["", metrics.render(h["excl_dev"], "claude-haiku-5-5, excluding dev files")]
     if h["all"]["low_conf_breakdown"]["files"]:
         out += ["", "### What drives the low-confidence escalations", "",
-                metrics.render_low_conf(h["all"]["low_conf_breakdown"], rows=True)]
+                "The summary is under each headline table above; one row per trigger:", "",
+                metrics.render_low_conf(h["all"]["low_conf_breakdown"], rows=True, summary=False)]
     if lat := rep["haiku"].get("latency"):
         out += ["", f"**Latency** (live run, {lat['n']} files, one file at a time): median {lat['median_s']}s, "
                     f"p90 {lat['p90_s']}s, max {lat['max_s']}s."]
@@ -186,6 +188,7 @@ def render_md(rep: dict) -> str:
             note = (f" (Haiku {', '.join(haiku_pre)}; Sonnet v1, {', '.join(sonnet_pre)})"
                     if sonnet_pre != haiku_pre else "")
             out += ["", f"## Haiku vs Sonnet on the same {len(comp['files'])} files{note}", "",
+                    "The question: once the input is fixed, does Sonnet still add value at its cost?", "",
                     "| Metric | claude-haiku-5-5 | claude-sonnet-5-5 |", "|---|---|---|"]
             rows = [("Route accuracy", "route_accuracy"), ("Defect recall", "defect_recall_overall"),
                     ("Escalation rate", "escalation_rate")]
@@ -198,6 +201,13 @@ def render_md(rep: dict) -> str:
                        f"{_pct(comp['sonnet']['return_precision']['strict'])} |")
             hc, sc = comp["haiku"]["cost"], comp["sonnet"]["cost"]
             out.append(f"| ₹ per file (batch, mean) | {hc['inr_per_file']['mean']} | {sc['inr_per_file']['mean']} |")
+            ha, sa = comp["haiku"]["route_accuracy"], comp["sonnet"]["route_accuracy"]
+            he, se = comp["haiku"]["escalation_rate"], comp["sonnet"]["escalation_rate"]
+            times = sc["inr_per_file"]["mean"] / hc["inr_per_file"]["mean"]
+            framing = "" if not note else "Different preprocessing, so not a like-for-like model comparison: "
+            out += ["", f"{framing}Sonnet routes {sa['k']}/{sa['n']} files right against Haiku's {ha['k']}/{ha['n']} "
+                        f"({sa['k'] - ha['k']:+d} files) and escalates {se['k']} against {he['k']}, at "
+                        f"{times:.1f}× Haiku's cost per file."]
             out += ["", "### Passbook monthly inflows on these files", "",
                     "Counts are passbooks (files missing the passbook are left out). \"Failed reconciliation\": the "
                     "running balance did not add up or a deposit could not be placed in a month, so code set "
@@ -231,6 +241,9 @@ def render_md(rep: dict) -> str:
     out += ["", "## Confidence calibration", "", calibration.render(rep["calibration"])]
     for model, a in rep["failures"].items():
         out += ["", f"## Failure analysis: {model}", "", failures.render(a)]
+        if model == "haiku" and "v1_vs_v2" in rep:
+            out += ["", "### Wrong in both v1 and v2", "",
+                    compare.render_persistent(rep["v1_vs_v2"]["persistent_failures"])]
     out += render_limitations(rep)
     out += ["", "## Per file (Haiku)", "",
             "| File | Lang / difficulty | Expected | Agent | Expected defects | Flags | ₹ |", "|---|---|---|---|---|---|---|"]
@@ -264,6 +277,36 @@ def render_v1_v2(rep: dict) -> list[str]:
                        f"{d['applied_deg_max']} | {d['residual_deg_median']} / {d['residual_deg_max']} |")
         out += ["", "The skew left after deskewing is measured with the same estimator, so this shows it "
                     "converges, not that it is right; the passbook ablation below is the test that it is."]
+    if rr := rep["offline"].get("reread_regressions"):
+        arms = list(rr["right"])
+        out += ["", "### Regressed fields: deskew effect or run-to-run variation?", "",
+                f"Each page with a field that went right → wrong is re-read {rr['pages'][0]['reads_per_arm']} times "
+                "as scanned and as deskewed (live, same prompt, model and effort), each read scored against the "
+                "label (`eval/whatif/reread.py`).", "",
+                "| File | Field | " + " | ".join(f"{a}: right" for a in arms) + " |",
+                "|---|---|" + "---|" * len(arms)]
+        for p in rr["pages"]:
+            out.append(f"| {p['file_id']} | {p['field']} | "
+                       + " | ".join(f"{p[a]}/{p['reads_per_arm']}" for a in arms) + " |")
+        out.append("| **total** | | " + " | ".join(f"**{rr['right'][a]}/{rr['reads_per_arm']}**" for a in arms) + " |")
+        if verdict := rr.get("verdict"):
+            out += ["", verdict]
+    if pn := rep["offline"].get("pin_normalisation"):
+        b, a = pn["before"], pn["after"]
+        out += ["", "### PIN look-alike normalisation (a separate change from deskew)", "",
+                "Found on this eval's data: in v2, SYN-F033's application form PIN was read as \"S91035\". "
+                "`agent.crosscheck.pin_code` now reads look-alike letters inside a PIN-shaped token as digits "
+                "(S→5, O→0, I/l→1, B→8; at least 4 real digits; nothing else in the address is touched). "
+                "The headline above is v2 as run; this is v2's extractions re-decided offline with the change.", "",
+                f"- Route accuracy {b['route_correct']}/{b['files']} → {a['route_correct']}/{a['files']}, escalation "
+                f"{b['escalated']}/{b['files']} → {a['escalated']}/{a['files']}.",
+                f"- Addresses whose PIN is read only after normalisation: {len(pn['addresses_normalised'])} ("
+                + ", ".join(f"{x['file_id']} {x['doc']}" for x in pn["addresses_normalised"]) + ").",
+                f"- Routes changed: {len(pn['routes_changed'])}"
+                + (" (" + ", ".join(f"{c['file_id']} {c['v2']} → {c['v2_pin']}, expected {c['expected']}"
+                                    for c in pn["routes_changed"]) + ")." if pn["routes_changed"] else
+                   ". Without a PIN the check fell back to comparing place names, which matched anyway; the "
+                   "change keeps a misread PIN from dropping to that weaker check.")]
     return out
 
 
@@ -334,10 +377,17 @@ def render_options(o: dict) -> list[str]:
 
 
 def render_limitations(rep: dict) -> list[str]:
+    rr = rep["offline"].get("reread_regressions")
+    resample = ([f"- **Deskew re-samples the page, and that costs some handwriting-style fields.** On the "
+                 f"{len(rr['pages'])} pages that regressed in v2, re-reads were right "
+                 f"{rr['right']['as scanned (v1)']}/{rr['reads_per_arm']} times as scanned and "
+                 f"{rr['right']['deskewed (v2)']}/{rr['reads_per_arm']} deskewed (selected pages, so an "
+                 "overstatement of the general effect)."] if rr else [])
     return ["", "## Limitations", "",
             "- **Synthetic skew is pure in-plane rotation of a flat page.** Real phone photos add perspective, "
             "curled pages and uneven focus, which deskew does not correct, so these deskew results are likely "
             "better than they would be on real photos.",
+            *resample,
             "- **The high-res arms assume 2,576 px capture**, and their pages were also effectively less degraded "
             "(noise and JPEG are per pixel).",
             "- **All documents are synthetic**, from one generator with a fixed vocabulary and layouts; "

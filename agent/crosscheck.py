@@ -239,6 +239,10 @@ def names_match(a: str, b: str) -> bool:
 # --- addresses ----------------------------------------------------------------------
 
 _PIN = re.compile(r"(?<!\d)(\d{6})(?!\d)")
+# A 6-character token of digits and look-alike letters, with at least 4 real digits:
+# a PIN code with a misread digit ("S91035"). Found on eval data (v2, SYN-F033 et al.).
+_PIN_LOOKALIKE = re.compile(r"(?<![0-9A-Za-z])(?=(?:[SOIlB]*[0-9]){4})([0-9SOIlB]{6})(?![0-9A-Za-z])")
+_PIN_DIGITS = str.maketrans("SOIlB", "50118")
 _ADDRESS_WORDS = frozenset().union(*(word_keys(w) for w in (
     "h", "no", "house", "ward", "vill", "village", "dist", "district", "po", "ps",
     "मकान", "नं", "वार्ड", "ग्राम", "जिला", "गांव",
@@ -246,7 +250,11 @@ _ADDRESS_WORDS = frozenset().union(*(word_keys(w) for w in (
 
 
 def pin_code(address: str) -> str | None:
-    pins = _PIN.findall(address.translate(DEVANAGARI_DIGITS))
+    """The last 6-digit PIN in the address. Look-alike letters inside a PIN-shaped
+    token are read as the digits they resemble (S→5, O→0, I/l→1, B→8); nothing
+    else in the address is normalised."""
+    text = _PIN_LOOKALIKE.sub(lambda m: m.group(1).translate(_PIN_DIGITS), address.translate(DEVANAGARI_DIGITS))
+    pins = _PIN.findall(text)
     return pins[-1] if pins else None
 
 

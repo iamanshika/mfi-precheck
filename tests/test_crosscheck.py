@@ -152,6 +152,36 @@ def test_address_pin_and_fallbacks():
     assert xc.addresses_match("Kursi", "H.No. 4")[0]  # nothing to compare: not a mismatch
 
 
+@pytest.mark.parametrize("address, pin", [
+    ("Belagavi, Karnataka S91035", "591035"),   # S→5 (SYN-F033 in v2)
+    ("Gumla, Jharkhand 8350O6", "835006"),      # O→0
+    ("Distr. Kursi, UP 2I518l", "215181"),      # I→1 and l→1
+    ("Damoh, MP 47019B", "470198"),             # B→8
+    ("मकान नं. 23S, जिला दमोह 470197", "470197"),  # the house number is not a PIN: left alone
+])
+def test_pin_lookalike_letters_are_read_as_digits(address, pin):
+    assert xc.pin_code(address) == pin
+
+
+@pytest.mark.parametrize("address", [
+    "Village BIBLIO, Distr. Gaya",        # a word, not a PIN
+    "Ward SOIlBS 1234, Gaya",             # digits outside the token don't count towards it
+    "Bihar 8OOOO1",                       # only 2 real digits: too unsure to read as a PIN
+    "Pune 41100",                         # 5 digits
+    "Pune 4110055",                       # 7 digits
+    "PINS0I1B5X",                         # part of a longer word
+])
+def test_only_pin_shaped_tokens_are_normalised(address):
+    assert xc.pin_code(address) is None
+
+
+def test_a_misread_pin_still_matches_the_address_proof():
+    same, detail = xc.addresses_match("H.No. 100, Ward 2, Village Raybag, Belagavi, Karnataka S91035",
+                                      "Ward 2, Raybag, Belagavi, Karnataka 591035")
+    assert same and detail == "PIN 591035 vs 591035"
+    assert not xc.addresses_match("Belagavi, Karnataka S91035", "Belagavi, Karnataka 591036")[0]
+
+
 # --- passbook -----------------------------------------------------------------------
 
 def _passbook(rows, confidence=1.0):

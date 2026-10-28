@@ -215,7 +215,7 @@ def _by_field(scores: list[FieldScore]) -> dict[str, dict]:
 
 
 def decision(scores: list[FieldScore], buckets_: list[dict], tradeoff_: list[dict], rule_pick: float | None,
-             kept: float) -> dict:
+             kept: float, low_conf_only_files: int | None = None) -> dict:
     """The evidence behind keeping `kept` rather than the cumulative rule's pick:
     how much the top bucket carries the average, what lowering would let
     through, and which wrong fields still pass at `kept`."""
@@ -227,6 +227,7 @@ def decision(scores: list[FieldScore], buckets_: list[dict], tradeoff_: list[dic
     return {
         "kept": kept,
         "rule_pick": rule_pick,
+        "low_conf_only_files": low_conf_only_files,
         "top_bucket": {"from": BUCKETS[-1][0], "share": ratio_of(len(top), len(scores)), **_acc(top)},
         "buckets_below_top": [b for b in buckets_ if b["n"] and b["bucket"] != buckets_[-1]["bucket"]],
         "newly_passing_if_lowered": {"to": lower, **_acc(newly),
@@ -242,6 +243,11 @@ def decision(scores: list[FieldScore], buckets_: list[dict], tradeoff_: list[dic
 
 def ratio_of(k: int, n: int) -> float | None:
     return round(k / n, 4) if n else None
+
+
+def _low_conf_only(r: RunResult) -> bool:
+    from eval.metrics import low_conf_only_escalation  # metrics imports this module
+    return low_conf_only_escalation(r)
 
 
 def calibrate(results: list[RunResult], cfg: PolicyConfig | None = None, data_dir: Path | None = None) -> dict:
@@ -264,7 +270,8 @@ def calibrate(results: list[RunResult], cfg: PolicyConfig | None = None, data_di
         "recommended_threshold": pick,
         "two_fold": two_fold(scores),
         "tradeoff": trade,
-        "decision": decision(scores, bks, trade, pick, cfg.confidence_threshold),
+        "decision": decision(scores, bks, trade, pick, cfg.confidence_threshold,
+                             low_conf_only_files=sum(_low_conf_only(r) for r in results)),
         "scores": [asdict(s) for s in scores],
     }
 
@@ -326,9 +333,20 @@ def render_decision(d: dict, target: float) -> str:
         lines.append(f"The threshold is {kept}, which is also the cumulative rule's pick.")
         return "\n".join(lines)
     top, below = d["top_bucket"], d["buckets_below_top"]
+    nl = d["newly_passing_if_lowered"]
+    summary = f"**Kept at {kept}.**"
+    if d.get("low_conf_only_files") is not None and nl["to"] is not None:
+        wrong = {k: v["n"] - v["correct"] for k, v in nl["by_field"].items() if v["n"] - v["correct"]}
+        what = ("addresses" if wrong and all(k.endswith(".address") for k in wrong)
+                else "values (" + ", ".join(wrong) + ")" if wrong else "values")
+        on = f"On {d['version']}" if d.get("version") else "In this run"
+        summary += (f" {on} only {d['low_conf_only_files']} files escalate for low confidence alone, and lowering "
+                    f"to {nl['to']} would let {sum(wrong.values())} wrong {what} through.")
     lines += [
-        f"The threshold stays at **{kept}**. The cumulative rule (lowest threshold with ≥ {target:.0%} accuracy "
-        f"at or above it) picks {pick}; that pick was reviewed and not adopted.",
+        summary,
+        "",
+        f"The cumulative rule (lowest threshold with ≥ {target:.0%} accuracy at or above it) picks {pick}; that "
+        "pick was reviewed and not adopted.",
         "",
         f"- **Why the cumulative rule misleads here.** It averages every field at or above the threshold, and "
         f"{top['n']} of {top['n'] + sum(b['n'] for b in below)} fields ({_pct(top['share'])}) sit at "
@@ -338,7 +356,6 @@ def render_decision(d: dict, target: float) -> str:
         + (f" Bucket by bucket, no confidence band below {top['from']} reaches {target:.0%}."
            if all(b["accuracy"] < target for b in below) else ""),
     ]
-    nl = d["newly_passing_if_lowered"]
     if nl["to"] is not None:
         lines.append(
             f"- **What lowering to {nl['to']} would let through.** {nl['n']} more fields would pass without "
@@ -357,7 +374,7 @@ def render_decision(d: dict, target: float) -> str:
             f"silent error. At {kept}: route accuracy {_pct(tk['route_accuracy'])}, escalation "
             f"{_pct(tk['escalation_rate'])}, {tk['ready_files_with_silent_error']} READY files with a silent error. "
             f"Lowering buys fewer escalations at the price of {tp['silent_errors'] - tk['silent_errors']} more wrong "
-            "values reaching the rules unflagged; the threshold is kept until extraction itself improves.")
+            "values reaching the rules unflagged.")
     return "\n".join(lines)
 
 
