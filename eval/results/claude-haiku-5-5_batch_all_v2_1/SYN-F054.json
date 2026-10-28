@@ -1,0 +1,694 @@
+{
+  "run_id": "20261028T142031318704Z_SYN-F054_claude-haiku-5-5",
+  "file_id": "SYN-F054",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.318704Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24649,
+    "output_tokens": 5801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002683",
+  "cost_inr": "0.2543",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 837,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0455",
+      "request_id": "msg_011CgUn8Sr93DZk7UfteXrhx",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 183,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0259",
+      "request_id": "msg_011CgUn95ZF95DGBuh6VFwXL",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 196,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0265",
+      "request_id": "msg_011CgUn8M1QFVJLho5frGrra",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 3322,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.1028",
+      "request_id": "msg_011CgUnAg2hddX5KCJdoyx2g",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 2.0
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 1263,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0535",
+      "request_id": "msg_011CgUn8c6W6siWC2qTEzkRb",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F054",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "संतोष रेगर",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name box",
+            "raw_text": "संतोष रेगर"
+          },
+          "dob": {
+            "value": "2001-08-11",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth box",
+            "raw_text": "11/08/2001"
+          },
+          "address": {
+            "value": "मकान नं. 28, वार्ड II, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address box",
+            "raw_text": "मकान नं. 28, वार्ड II, ग्राम ढाणी कलां, जिला टोंक, राजस्थान 304026"
+          },
+          "loan_amount": {
+            "value": 90000,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 90,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Santosh Regar",
+            "confidence": 0.93,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Santosh Regar"
+          },
+          "dob": {
+            "value": "2001-08-11",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "11/08/2001"
+          },
+          "id_number": {
+            "value": "SYN-52200931",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-52200931"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Santosh Regar",
+            "confidence": 0.93,
+            "source_doc": "address_proof",
+            "source_hint": "top box, consumer name field",
+            "raw_text": "Santosh Regar"
+          },
+          "address": {
+            "value": "H.No. 28, Ward 11, Vill- Dhani Kalan, Dist- Tonk, Rajasthan - 304026",
+            "confidence": 0.92,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, upper box",
+            "raw_text": "H.No. 28, Ward 11, Vill- Dhani Kalan, Dist- Tonk, Rajasthan - 304026"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Santosh Regar",
+            "confidence": 0.93,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Santosh Regar"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-05-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 2660,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-04",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 7610,
+                "balance": 10270,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-05",
+                "particulars": "UPI/DR",
+                "withdrawal": 2750,
+                "deposit": null,
+                "balance": 7520,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-15",
+                "particulars": "CASH WDL",
+                "withdrawal": 3840,
+                "deposit": null,
+                "balance": 3680,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-16",
+                "particulars": "CASH WDL",
+                "withdrawal": 1300,
+                "deposit": null,
+                "balance": 2380,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-20",
+                "particulars": "UPI/DR",
+                "withdrawal": 1810,
+                "deposit": null,
+                "balance": 570,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3840,
+                "balance": 4410,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 20,
+                "deposit": null,
+                "balance": 4390,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-02",
+                "particulars": "UPI/DR",
+                "withdrawal": 840,
+                "deposit": null,
+                "balance": 3550,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "NEFT/CR",
+                "withdrawal": null,
+                "deposit": 970,
+                "balance": 4520,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-13",
+                "particulars": "CASH WDL",
+                "withdrawal": 1650,
+                "deposit": null,
+                "balance": 2870,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-17",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2790,
+                "balance": 5660,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-26",
+                "particulars": "NEFT/CR",
+                "withdrawal": null,
+                "deposit": 1610,
+                "balance": 7270,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-28",
+                "particulars": "ATM WDL",
+                "withdrawal": 5160,
+                "deposit": null,
+                "balance": 2110,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-29",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 6120,
+                "balance": 8230,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-29",
+                "particulars": "ATM WDL",
+                "withdrawal": 2570,
+                "deposit": null,
+                "balance": 5660,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 18,
+                "deposit": null,
+                "balance": 5642,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6860,
+                "balance": 12502,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3430,
+                "balance": 15932,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "NEFT/CR",
+                "withdrawal": null,
+                "deposit": 490,
+                "balance": 16422,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/DR",
+                "withdrawal": 1300,
+                "deposit": null,
+                "balance": 15122,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "CASH WDL",
+                "withdrawal": 5940,
+                "deposit": null,
+                "balance": 9182,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-19",
+                "particulars": "CASH WDL",
+                "withdrawal": 340,
+                "deposit": null,
+                "balance": 8842,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "CASH WDL",
+                "withdrawal": 2230,
+                "deposit": null,
+                "balance": 6612,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1740,
+                "balance": 8352,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-09",
+                "particulars": "ATM WDL",
+                "withdrawal": 5110,
+                "deposit": null,
+                "balance": 3242,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-14",
+                "particulars": "CASH WDL",
+                "withdrawal": 910,
+                "deposit": null,
+                "balance": 2332,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-17",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2680,
+                "balance": 5012,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-17",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1490,
+                "balance": 6502,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "NEFT/CR",
+                "withdrawal": null,
+                "deposit": 4500,
+                "balance": 11002,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 3530,
+                "deposit": null,
+                "balance": 7472,
+                "confidence": 0.9
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              11450,
+              11490,
+              10780,
+              10410
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (05/2026: ₹11,450; 06/2026: ₹11,490; 07/2026: ₹10,780; 08/2026: ₹10,410)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 13700,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, Total household monthly income",
+            "raw_text": "₹ 13,700"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "संतोष रेगर",
+                "relation": "स्वयं",
+                "age": 25,
+                "occupation": "निर्माण कार्य",
+                "monthly_income": 9300
+              },
+              {
+                "name": "हेमराज रेगर",
+                "relation": "जीवनसाथी",
+                "age": 30,
+                "occupation": "दुग्ध पालन",
+                "monthly_income": 4400
+              },
+              {
+                "name": "कैलाश रेगर",
+                "relation": "माता-पिता",
+                "age": 53,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "कमला रेगर",
+                "relation": "माता-पिता",
+                "age": 50,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "मोहन रेगर",
+                "relation": "संतान",
+                "age": 5,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "मंजू रेगर",
+                "relation": "भाई-बहन",
+                "age": 18,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "font_mismatch",
+            "field": "household_monthly_income",
+            "description": "The total figure 13,700 appears in a heavier, slanted hand-filled style that may differ slightly in ink weight from the table entries; low-confidence observation.",
+            "confidence": 0.3
+          }
+        ],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F054",
+    "route": "READY_FOR_REVIEW",
+    "profile": "rbi_mfin",
+    "flags": [],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,64,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,64,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹13,700",
+            "detail": "₹13,700/month × 12 = ₹1,64,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹4,766.67/month (34.8%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹4,766.67, 34.8% of household income of ₹13,700; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,100",
+            "detail": "This loan: ₹1,100 weekly × 52/12 = ₹4,766.67/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹13,700",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹90,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹90,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹90,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "25 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 25 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "2001-08-11",
+            "detail": "age on 2026-09-11: 25"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "19.5%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹13,700/month but passbook inflows average ₹11,032.50/month (19.5% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹13,700",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹11,450, ₹11,490, ₹10,780, ₹10,410",
+            "detail": "mean ₹11,032.50/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01XkZoAfkgekwE7TLewxpBar",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031318704Z_SYN-F054_claude-haiku-5-5.json"
+}

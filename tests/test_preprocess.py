@@ -41,6 +41,20 @@ def test_prepare_sends_the_file_as_is_without_preprocessing(tmp_path):
         prepare(path, "sharpen_v9")
 
 
+def test_passbook_only_deskew_leaves_other_pages_as_scanned(tmp_path):
+    from agent.schemas import DocType
+    path = tmp_path / "p.png"
+    tilted(2.0).save(path)
+    assert prepare(path, preprocess.DESKEW_PASSBOOK, DocType.APPLICATION_FORM) == (path.read_bytes(), "image/png", None)
+    _, _, angle = prepare(path, preprocess.DESKEW_PASSBOOK, DocType.PASSBOOK)
+    assert angle == pytest.approx(2.0, abs=0.15)
+
+
+def test_gentle_deskew_levels_the_page_and_keeps_its_size():
+    out, applied = deskew(tilted(2.5), gentle=True)
+    assert out.size == PAGE and applied == pytest.approx(2.5, abs=0.15) and abs(estimate_skew(out)) <= 0.15
+
+
 def test_preprocessing_reads_only_the_image():
     source = Path(preprocess.__file__).read_text(encoding="utf-8")
     assert "label" not in source and "eval" not in source and "generator" not in source

@@ -1,0 +1,658 @@
+{
+  "run_id": "20261028T142031405853Z_SYN-F098_claude-haiku-5-5",
+  "file_id": "SYN-F098",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.405853Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24481,
+    "output_tokens": 5059,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002489",
+  "cost_inr": "0.2359",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 1029,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0501",
+      "request_id": "msg_011CgUnAuoftMyFzfY7t2oYg",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4501,
+        "output_tokens": 193,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0259",
+      "request_id": "msg_011CgUnBeNG5fZqFvMd3KFdL",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 439,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0320",
+      "request_id": "msg_011CgUnB6bJxb3rUgTmvyWUF",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5033,
+        "output_tokens": 2710,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0881",
+      "request_id": "msg_011CgUnAjamKTaXE9RfspCga",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.4
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 688,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0399",
+      "request_id": "msg_011CgUnAr5gzLYgG5fb6rxAK",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F098",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "अशोक कुमार निषाद",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "अशोक कुमार निषाद"
+          },
+          "dob": {
+            "value": "1989-11-19",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "19/11/1989"
+          },
+          "address": {
+            "value": "मकान नं. 231, वार्ड 12, ग्राम हरिपुर, जिला बाराबंकी, उत्तर प्रदेश 225273",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "मकान नं. 231, वार्ड 12, ग्राम हरिपुर, जिला बाराबंकी, उत्तर प्रदेश 225273"
+          },
+          "loan_amount": {
+            "value": 60000,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹60,000"
+          },
+          "signature_present": {
+            "value": false,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box (left)",
+            "raw_text": "empty"
+          }
+        },
+        "observations": [
+          {
+            "kind": "signature_missing",
+            "field": "signature_present",
+            "description": "The applicant signature / thumb impression box on the left is empty. The signature visible on the right is in the field officer box, not the applicant box.",
+            "confidence": 0.9
+          }
+        ],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Ashok Kumar Nishad",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Ashok Kumar Nishad"
+          },
+          "dob": {
+            "value": "1989-11-19",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "19/11/1989"
+          },
+          "id_number": {
+            "value": "SYN-93523736",
+            "confidence": 0.96,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-93523736"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Ashok Kumar Nishad",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer details box, consumer name row",
+            "raw_text": "Ashok Kumar Nishad"
+          },
+          "address": {
+            "value": "H.No. 231, Ward 12, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "consumer details box, supply address row",
+            "raw_text": "H.No. 231, Ward 12, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Ashok Kumar Nishad",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Ashok Kumar Nishad"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 5800,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "UPI/DR",
+                "withdrawal": 2920,
+                "deposit": null,
+                "balance": 2880,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 2780,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-23",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3750,
+                "balance": 3850,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-28",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 9140,
+                "balance": 12990,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-11",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4150,
+                "balance": 17140,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-14",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2200,
+                "balance": 19340,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 1710,
+                "balance": 21050,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 3230,
+                "deposit": null,
+                "balance": 17820,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-18",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1190,
+                "balance": 19010,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-19",
+                "particulars": "ATM WDL",
+                "withdrawal": 5000,
+                "deposit": null,
+                "balance": 14010,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-21",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1310,
+                "balance": 15320,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "ATM WDL",
+                "withdrawal": 1320,
+                "deposit": null,
+                "balance": 14000,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 16,
+                "deposit": null,
+                "balance": 13984,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 450,
+                "balance": 14434,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "UPI/DR",
+                "withdrawal": 3040,
+                "deposit": null,
+                "balance": 11394,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-09",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3770,
+                "balance": 15164,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-12",
+                "particulars": "CASH WDL",
+                "withdrawal": 2590,
+                "deposit": null,
+                "balance": 12574,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-14",
+                "particulars": "CASH WDL",
+                "withdrawal": 3750,
+                "deposit": null,
+                "balance": 8824,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "CASH WDL",
+                "withdrawal": 1160,
+                "deposit": null,
+                "balance": 7664,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 8620,
+                "balance": 16284,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-10",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 8060,
+                "balance": 24344,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-11",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 3450,
+                "balance": 27794,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-23",
+                "particulars": "UPI/DR",
+                "withdrawal": 2830,
+                "deposit": null,
+                "balance": 24964,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-27",
+                "particulars": "ATM WDL",
+                "withdrawal": 2050,
+                "deposit": null,
+                "balance": 22914,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-30",
+                "particulars": "UPI/DR",
+                "withdrawal": 5220,
+                "deposit": null,
+                "balance": 17694,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              12890,
+              10560,
+              12840,
+              11510
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹12,890; 07/2026: ₹10,560; 08/2026: ₹12,840; 09/2026: ₹11,510)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 12000,
+            "confidence": 0.93,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, total household monthly income",
+            "raw_text": "₹ 12,000"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "अशोक कुमार निषाद",
+                "relation": "स्वयं",
+                "age": 36,
+                "occupation": "सब्ज़ी बिक्री",
+                "monthly_income": 6000
+              },
+              {
+                "name": "ममता निषाद",
+                "relation": "जीवनसाथी",
+                "age": 35,
+                "occupation": "चाय की दुकान",
+                "monthly_income": 2300
+              },
+              {
+                "name": "सीता निषाद",
+                "relation": "सास-ससुर",
+                "age": 64,
+                "occupation": "दिहाड़ी मज़दूरी",
+                "monthly_income": 3700
+              }
+            ],
+            "confidence": 0.92,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F098",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "severity": "return",
+        "message": "The applicant's signature or thumb impression is missing on the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "signature_present",
+            "value": "empty",
+            "detail": "section 4, applicant signature / thumb impression box (left)"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The applicant's signature or thumb impression is missing on the application form."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹1,44,000",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹1,44,000 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹12,000",
+            "detail": "₹12,000/month × 12 = ₹1,44,000/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,941.67/month (32.8%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,941.67, 32.8% of household income of ₹12,000; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹800",
+            "detail": "Synthetic Gold Loan Co (retail): ₹800 monthly = ₹800/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,450",
+            "detail": "This loan: ₹1,450 fortnightly × 26/12 = ₹3,141.67/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹12,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹60,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹60,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "36 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 36 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1989-11-19",
+            "detail": "age on 2026-10-07: 36"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "0.4%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹12,000/month but passbook inflows average ₹11,950/month (0.4% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹12,000",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹12,890, ₹10,560, ₹12,840, ₹11,510",
+            "detail": "mean ₹11,950/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "en": "The applicant has not signed or put a thumb impression on the application form. Please get it signed and resubmit.",
+        "hi": "आवेदन पत्र पर आवेदक के हस्ताक्षर या अंगूठे का निशान नहीं है। कृपया हस्ताक्षर करवाकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_017wVnowHtJoGRnkQEgGL43r",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031405853Z_SYN-F098_claude-haiku-5-5.json"
+}

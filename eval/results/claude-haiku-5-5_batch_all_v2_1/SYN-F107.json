@@ -1,0 +1,618 @@
+{
+  "run_id": "20261028T142031416502Z_SYN-F107_claude-haiku-5-5",
+  "file_id": "SYN-F107",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.416502Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24649,
+    "output_tokens": 4570,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002375",
+  "cost_inr": "0.2251",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 760,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0437",
+      "request_id": "msg_011CgUnCnQyrtwtyjP166gt9",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 370,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0304",
+      "request_id": "msg_011CgUnCmKFTUdNFHo8GTvS6",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0263",
+      "request_id": "msg_011CgUnCt5JAmSoDd2RLGWZB",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2310,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0789",
+      "request_id": "msg_011CgUnCf5hXMQWHaCXJw4R8",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.6
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 940,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0459",
+      "request_id": "msg_011CgUnCcrWMuqrZspDzx2Vn",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F107",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Sabina Bibi",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "Sabina Bibi"
+          },
+          "dob": {
+            "value": "1970-12-11",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "11/12/1970"
+          },
+          "address": {
+            "value": "H.No. 122, Ward 11, Village Jalangi, District Murshidabad, West Bengal 742248",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "H.No. 122, Ward 11, Village Jalangi, District Murshidabad, West Bengal 742248"
+          },
+          "loan_amount": {
+            "value": 60000,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 60,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "thumb impression"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Sabina Bibi",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Sabina Bibi"
+          },
+          "dob": {
+            "value": "1970-12-11",
+            "confidence": 0.92,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "11/12/1970"
+          },
+          "id_number": {
+            "value": "SYN-16773024",
+            "confidence": 0.92,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-16773024"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Sabina Bibi",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name box, top of bill",
+            "raw_text": "Sabina Bibi"
+          },
+          "address": {
+            "value": "H.No. 122, Ward 11, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251",
+            "confidence": 0.92,
+            "source_doc": "address_proof",
+            "source_hint": "supply address box",
+            "raw_text": "H.No. 122, Ward 11, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Sabina Bibi",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Sabina Bibi"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 3870,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 230,
+                "balance": 4100,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3010,
+                "balance": 7110,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "UPI/DR",
+                "withdrawal": 2470,
+                "deposit": null,
+                "balance": 4640,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-20",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3000,
+                "balance": 7640,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-20",
+                "particulars": "UPI/DR",
+                "withdrawal": 2020,
+                "deposit": null,
+                "balance": 5620,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 720,
+                "balance": 6340,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "CASH WDL",
+                "withdrawal": 280,
+                "deposit": null,
+                "balance": 6060,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 950,
+                "deposit": null,
+                "balance": 5110,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 14,
+                "deposit": null,
+                "balance": 5096,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 4990,
+                "deposit": null,
+                "balance": 106,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4250,
+                "balance": 4356,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 3370,
+                "balance": 7726,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-18",
+                "particulars": "UPI/DR",
+                "withdrawal": 680,
+                "deposit": null,
+                "balance": 7046,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2310,
+                "balance": 9356,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-06",
+                "particulars": "UPI/DR",
+                "withdrawal": 1160,
+                "deposit": null,
+                "balance": 8196,
+                "confidence": 0.85
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 970,
+                "deposit": null,
+                "balance": 7226,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-13",
+                "particulars": "UPI/DR",
+                "withdrawal": 1720,
+                "deposit": null,
+                "balance": 5506,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-16",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4560,
+                "balance": 10066,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "ATM WDL",
+                "withdrawal": 2130,
+                "deposit": null,
+                "balance": 7936,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.85,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              6960,
+              7620,
+              6870
+            ],
+            "confidence": 0.85,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹6,960; 07/2026: ₹7,620; 08/2026: ₹6,870)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 7800,
+            "confidence": 0.6,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, right column",
+            "raw_text": "₹ 7,800"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Sabina Bibi",
+                "relation": "Self",
+                "age": 55,
+                "occupation": "tailoring",
+                "monthly_income": 7300
+              },
+              {
+                "name": "Mohammad Rafiq Mondal",
+                "relation": "Spouse",
+                "age": 49,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Karim Mondal",
+                "relation": "Child",
+                "age": 25,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Nasrin Mondal",
+                "relation": "Sibling",
+                "age": 48,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.85,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "overwritten_digit",
+            "field": "household_monthly_income",
+            "description": "In the total row, the digits after the comma (\"8\" and \"00\") look darker and heavier than the leading \"7,\" and the 8 appears written over another digit.",
+            "confidence": 0.6
+          }
+        ],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F107",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "household_monthly_income on the income assessment was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "7800",
+            "detail": "confidence 0.60 < threshold 0.75"
+          }
+        ]
+      },
+      {
+        "code": "D11",
+        "rule_id": "X-ADDR",
+        "severity": "escalate",
+        "message": "The address proof is for a different address from the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "address",
+            "value": "H.No. 122, Ward 11, Village Jalangi, District Murshidabad, West Bengal 742248",
+            "detail": "PIN 742248 vs 742251"
+          },
+          {
+            "source_doc": "address_proof",
+            "field": "address",
+            "value": "H.No. 122, Ward 11, Vill- Domkal, Dist- Murshidabad, West Bengal - 742251",
+            "detail": "PIN 742248 vs 742251"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "household_monthly_income on the income assessment was read with low confidence; a reviewer should check it.",
+      "The address proof is for a different address from the application form."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹93,600",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹93,600 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": "₹7,800/month × 12 = ₹93,600/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,170/month (40.6%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,170, 40.6% of household income of ₹7,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹3,170",
+            "detail": "This loan: ₹3,170 monthly = ₹3,170/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹60,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹60,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "55 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 55 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1970-12-11",
+            "detail": "age on 2026-09-25: 55"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "8.3%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹7,800/month but passbook inflows average ₹7,150/month (8.3% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹6,960, ₹7,620, ₹6,870",
+            "detail": "mean ₹7,150/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_015Uhsi8v1abUP7ETcmTQL4T",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031416502Z_SYN-F107_claude-haiku-5-5.json"
+}

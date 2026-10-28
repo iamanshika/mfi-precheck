@@ -86,6 +86,23 @@
 - **Sonnet v2 on subset40** (`eval/results/claude-sonnet-5-5_batch_subset40_v2`, deskew, $1.57): route accuracy
   40/40 against Haiku v2's 38/40 on the same files, escalation 14 vs 16, at 15.7× Haiku's cost per file
   (₹3.73 vs ₹0.237). Both models read all 39 passbooks right.
+- **Agent v2.1: deskew the passbook only** (`agent/preprocess.py`, `deskew_passbook_v1`, now the default);
+  other pages are sent as scanned. Chosen from eval results: the re-read showed deskew softened handwriting
+  on some forms. Haiku v2.1 on 120 files (`eval/results/claude-haiku-5-5_batch_all_v2_1`, $0.30):
+  - route accuracy 116/120, the same as v2;
+  - it fixes the 3 routes deskew broke (SYN-F046, F100, F111) and loses 3 that deskew had fixed (SYN-F019,
+    F041, F118, wrong as scanned in v1 too);
+  - so deskewing the forms helps some pages and hurts others.
+  - The v2.1 requests for the 6 re-read pages are byte-identical to the as-scanned ones (checked offline),
+    so no v2.1 re-read was run.
+- **Option (ii), gentler re-sampling** (`deskew_gentle_v1`: rotate at 2×, LANCZOS back), re-read on the
+  same 6 pages ($0.018): right 11/18, against 8/18 for plain deskew and 18/18 as scanned. Evaluated, not
+  shipped.
+- **Ad-hoc spend ledger** (`eval/results/adhoc_spend.jsonl`, `estimate.record_spend`/`ledger_spend`).
+  `spent_so_far`, and so the budget check, now counts billed calls that leave no RunResult. The earlier
+  re-read ($0.035) is backfilled. `reread.py` records its spend and refuses to go over budget.
+- `eval.report --v2-batch` adds a v2 → headline section (with route flips) when the headline is a later
+  version.
 - **Report v2 additions:**
   - the threshold decision opens with a data-driven summary ("Kept at 0.75. On v2 only 2 files escalate for
     low confidence alone…");

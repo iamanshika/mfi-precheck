@@ -1,0 +1,719 @@
+{
+  "run_id": "20261028T142031342830Z_SYN-F074_claude-haiku-5-5",
+  "file_id": "SYN-F074",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.342830Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24649,
+    "output_tokens": 5106,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002509",
+  "cost_inr": "0.2378",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 655,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0412",
+      "request_id": "msg_011CgUn8S6FA23Z8fnG85j5T",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 189,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0261",
+      "request_id": "msg_011CgUn8LpVLkeZK3H77ASbd",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 194,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0264",
+      "request_id": "msg_011CgUn8KKwvS849k5rTdrWb",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 3198,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0999",
+      "request_id": "msg_011CgUn8J5naCb818hDbTsaf",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.6
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 870,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0442",
+      "request_id": "msg_011CgUn8TNPcjSD3LDz4pbA9",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F074",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Bhaben Gogoi",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name",
+            "raw_text": "Bhaben Gogoi"
+          },
+          "dob": {
+            "value": "1969-10-05",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth",
+            "raw_text": "05/10/1969"
+          },
+          "address": {
+            "value": "H.No. 180, Ward 1, Village Kampur, District Nagaon, Assam 782234",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address",
+            "raw_text": "H.No. 180, Ward 1, Village Kampur, District Nagaon, Assam 782234"
+          },
+          "loan_amount": {
+            "value": 20000,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 20,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Bhaben Gogoi",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Bhaben Gogoi"
+          },
+          "dob": {
+            "value": "1969-10-05",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "05/10/1969"
+          },
+          "id_number": {
+            "value": "SYN-52239489",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card, large number",
+            "raw_text": "SYN-52239489"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Bhaben Gogoi",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of details box",
+            "raw_text": "Bhaben Gogoi"
+          },
+          "address": {
+            "value": "H.No. 180, Ward 1, Vill- Kampur, Dist- Nagaon, Assam - 782234",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, second row of details box",
+            "raw_text": "H.No. 180, Ward 1, Vill- Kampur, Dist- Nagaon, Assam - 782234"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Bhaben Gogoi",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Bhaben Gogoi"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-05-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 4620,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-02",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4510,
+                "balance": 9130,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-02",
+                "particulars": "CASH WDL",
+                "withdrawal": 1120,
+                "deposit": null,
+                "balance": 8010,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-14",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 4020,
+                "balance": 12030,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-16",
+                "particulars": "UPI/DR",
+                "withdrawal": 4320,
+                "deposit": null,
+                "balance": 7710,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-17",
+                "particulars": "CASH WDL",
+                "withdrawal": 3440,
+                "deposit": null,
+                "balance": 4270,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-21",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 3470,
+                "balance": 7740,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 1520,
+                "deposit": null,
+                "balance": 6220,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 2130,
+                "deposit": null,
+                "balance": 4090,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "UPI/DR",
+                "withdrawal": 1970,
+                "deposit": null,
+                "balance": 2120,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-18",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 8380,
+                "balance": 10500,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-22",
+                "particulars": "CASH WDL",
+                "withdrawal": 4230,
+                "deposit": null,
+                "balance": 6270,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-25",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 3590,
+                "balance": 9860,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-26",
+                "particulars": "ATM WDL",
+                "withdrawal": 1530,
+                "deposit": null,
+                "balance": 8330,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 24,
+                "deposit": null,
+                "balance": 8306,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1710,
+                "balance": 10016,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-07",
+                "particulars": "UPI/DR",
+                "withdrawal": 6140,
+                "deposit": null,
+                "balance": 3876,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-10",
+                "particulars": "UPI/DR",
+                "withdrawal": 1000,
+                "deposit": null,
+                "balance": 2876,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-13",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2630,
+                "balance": 5506,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-13",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2500,
+                "balance": 8006,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-26",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4080,
+                "balance": 12086,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "UPI/DR",
+                "withdrawal": 3680,
+                "deposit": null,
+                "balance": 8406,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-07",
+                "particulars": "ATM WDL",
+                "withdrawal": 900,
+                "deposit": null,
+                "balance": 7506,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-11",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 650,
+                "balance": 8156,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-15",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6360,
+                "balance": 14516,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "UPI/DR",
+                "withdrawal": 6380,
+                "deposit": null,
+                "balance": 8136,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-25",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3950,
+                "balance": 12086,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "ATM WDL",
+                "withdrawal": 4020,
+                "deposit": null,
+                "balance": 8066,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 460,
+                "deposit": null,
+                "balance": 7606,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1510,
+                "balance": 9116,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              12000,
+              11970,
+              10920,
+              12470
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (05/2026: ₹12,000; 06/2026: ₹11,970; 07/2026: ₹10,920; 08/2026: ₹12,470)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 7800,
+            "confidence": 0.95,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, monthly income column",
+            "raw_text": "₹ 7,800"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Bhaben Gogoi",
+                "relation": "Self",
+                "age": 56,
+                "occupation": "vegetable vending",
+                "monthly_income": 4400
+              },
+              {
+                "name": "Anjali Gogoi",
+                "relation": "Spouse",
+                "age": 56,
+                "occupation": "dairy farming",
+                "monthly_income": 3400
+              },
+              {
+                "name": "Junmoni Gogoi",
+                "relation": "Child",
+                "age": 14,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Hemanta Gogoi",
+                "relation": "Child",
+                "age": 12,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Rekha Gogoi",
+                "relation": "Child",
+                "age": 33,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Pranita Gogoi",
+                "relation": "Sibling",
+                "age": 57,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.88,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F074",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D8",
+        "rule_id": "P2",
+        "severity": "escalate",
+        "message": "Declared household income is ₹7,800/month but passbook inflows average ₹11,840/month (51.8% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹12,000, ₹11,970, ₹10,920, ₹12,470",
+            "detail": "mean ₹11,840/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "Declared household income is ₹7,800/month but passbook inflows average ₹11,840/month (51.8% apart); lender policy allows 30.0%."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹93,600",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹93,600 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": "₹7,800/month × 12 = ₹93,600/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹3,660/month (46.9%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹3,660, 46.9% of household income of ₹7,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹2,310",
+            "detail": "Synthetic MFI D (microfinance): ₹2,310 monthly = ₹2,310/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,350",
+            "detail": "This loan: ₹1,350 monthly = ₹1,350/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "2 microfinance lenders: Synthetic MFI D, Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 2 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].lender",
+            "value": "Synthetic MFI D",
+            "detail": ""
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹38,960",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹38,960; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹18,960",
+            "detail": "Synthetic MFI D (microfinance)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹20,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "56 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 56 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1969-10-05",
+            "detail": "age on 2026-09-28: 56"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": false,
+        "computed": "51.8%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹7,800/month but passbook inflows average ₹11,840/month (51.8% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹7,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹12,000, ₹11,970, ₹10,920, ₹12,470",
+            "detail": "mean ₹11,840/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01GMn5fEbpyvGH5geMLx6Yih",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031342830Z_SYN-F074_claude-haiku-5-5.json"
+}

@@ -145,35 +145,48 @@ def compare(v1: list[RunResult], v2: list[RunResult]) -> dict:
                                            "v2": s2["low_conf_breakdown"]["by_trigger"]}}
     out["fields"] = regressions(v1, v2)
     out["persistent_failures"] = persistent_failures(v1, v2)
+    a, b = {r.file_id: r for r in v1}, {r.file_id: r for r in v2}
+    flips = {"right_to_wrong": [], "wrong_to_right": []}
+    for f in sorted(ids):
+        exp = metrics.expected_route(f)
+        ok1, ok2 = a[f].decision.route is exp, b[f].decision.route is exp
+        if ok1 != ok2:
+            flips["right_to_wrong" if ok1 else "wrong_to_right"].append(
+                {"file_id": f, "expected": metrics.SHORT[exp], "v1": metrics.SHORT[a[f].decision.route],
+                 "v2": metrics.SHORT[b[f].decision.route], "difficulty": label(f)["difficulty"],
+                 "language": label(f)["language"]})
+    out["route_flips"] = flips
     return out
 
 
-def render(c: dict) -> str:
+def render(c: dict, before: str = "v1", after: str = "v2") -> str:
+    """`before` / `after` are the column labels (the data keys stay "v1" / "v2")."""
+    b, a_ = before, after
     lines = [f"Same {c['files']} files. Rates are k/n = %.", "",
-             "| Metric | v1 (all) | v2 (all) | v1 (excl. dev) | v2 (excl. dev) |", "|---|---|---|---|---|"]
+             f"| Metric | {b} (all) | {a_} (all) | {b} (excl. dev) | {a_} (excl. dev) |", "|---|---|---|---|---|"]
     for lbl in c["all"]["rows"]:
         a, e = c["all"]["rows"][lbl], c["excl_dev"]["rows"][lbl]
         lines.append(f"| {lbl} | {metrics.fmt(a['v1'])} | {metrics.fmt(a['v2'])} | "
                      f"{metrics.fmt(e['v1'])} | {metrics.fmt(e['v2'])} |")
     a, e = c["all"]["inr_per_file"], c["excl_dev"]["inr_per_file"]
     lines.append(f"| ₹ per file (batch) | {a['v1']:.3f} | {a['v2']:.3f} | {e['v1']:.3f} | {e['v2']:.3f} |")
-    lines += ["", "Defect recall by code (all files):", "", "| Code | v1 | v2 |", "|---|---|---|"]
+    lines += ["", "Defect recall by code (all files):", "", f"| Code | {b} | {a_} |", "|---|---|---|"]
     for code, d in c["all"]["per_defect"].items():
         lines.append(f"| {code} | {metrics.fmt(d['v1']['recall'])} | {metrics.fmt(d['v2']['recall'])} |")
     f = c["fields"]
     lines += ["", "Field accuracy by document type (all files):", "",
-              "| Document | v1 | v2 | Right → wrong | Wrong → right | Worse in v2 |", "|---|---|---|---|---|---|"]
+              f"| Document | {b} | {a_} | Right → wrong | Wrong → right | Worse in {a_} |", "|---|---|---|---|---|---|"]
     for doc, d in f["by_doc"].items():
         def acc(x):
             return f"{x['correct']}/{x['n']} = {100 * x['accuracy']:.1f}%" if x and x["n"] else "–"
         lines.append(f"| {doc} | {acc(d['v1'])} | {acc(d['v2'])} | {d['right_to_wrong']} | "
                      f"{d['wrong_to_right']} | {'**yes**' if d['worse'] else 'no'} |")
     if f["right_to_wrong"]:
-        lines += ["", "Fields that went right → wrong in v2:", "",
-                  "| File | Lang / difficulty | Field | Deskew applied | v1 | v2 | True |",
+        lines += ["", f"Fields that went right → wrong in {a_}:", "",
+                  f"| File | Lang / difficulty | Field | Deskew applied | {b} | {a_} | True |",
                   "|---|---|---|---|---|---|---|"]
         for w in f["right_to_wrong"]:
-            deg = "–" if w["deskew_deg"] is None else f"{w['deskew_deg']:+.2f}°"
+            deg = "not deskewed" if w["deskew_deg"] is None else f"{w['deskew_deg']:+.2f}°"
             lines.append(f"| {w['file_id']} | {w['language']} / {w['difficulty']} | {w['doc']}.{w['field']} | {deg} | "
                          f"{w['v1'][:40]} | {w['v2'][:40]} | {w['true'][:40]} |")
     return "\n".join(lines)

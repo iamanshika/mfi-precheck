@@ -1,0 +1,666 @@
+{
+  "run_id": "20261028T142031311280Z_SYN-F049_claude-haiku-5-5",
+  "file_id": "SYN-F049",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.311280Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24593,
+    "output_tokens": 4801,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002430",
+  "cost_inr": "0.2303",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 916,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0474",
+      "request_id": "msg_011CgUn6WbJZQUebm8wBMY1f",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 176,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0258",
+      "request_id": "msg_011CgUn76uZBoZDmhZZpdMH1",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0261",
+      "request_id": "msg_011CgUn6Ypzs3yWM3A8oVKoj",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2686,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0878",
+      "request_id": "msg_011CgUn6UGuNsrS1QGNiWUKL",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.35
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 831,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0433",
+      "request_id": "msg_011CgUn6fGwVL5qYS51neSpT",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F049",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "राधा अहिरवार",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name field",
+            "raw_text": "राधा अहिरवार"
+          },
+          "dob": {
+            "value": "1998-04-29",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth field",
+            "raw_text": "29/04/1998"
+          },
+          "address": {
+            "value": "मकान नं. 87, वार्ड 12, ग्राम बंडा, जिला सागर, मध्य प्रदेश 470243",
+            "confidence": 0.88,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address field",
+            "raw_text": "मकान नं. 87, वार्ड 12, ग्राम बंडा, जिला सागर, मध्य प्रदेश 470243"
+          },
+          "loan_amount": {
+            "value": 40000,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 40,000"
+          },
+          "signature_present": {
+            "value": false,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "empty"
+          }
+        },
+        "observations": [
+          {
+            "kind": "signature_missing",
+            "field": "signature_present",
+            "description": "The applicant signature / thumb impression box (left, under Declaration) is empty. The handwritten signature sits in the field officer box, not the applicant box.",
+            "confidence": 0.9
+          }
+        ],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Radha Ahirwar",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, name field",
+            "raw_text": "Radha Ahirwar"
+          },
+          "dob": {
+            "value": "1998-04-29",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, date of birth field",
+            "raw_text": "29/04/1998"
+          },
+          "id_number": {
+            "value": "SYN-71933962",
+            "confidence": 0.96,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card",
+            "raw_text": "SYN-71933962"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Radha Ahirwar",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top box",
+            "raw_text": "Radha Ahirwar"
+          },
+          "address": {
+            "value": "H.No. 87, Ward 12, Vill- Banda, Dist- Sagar, Madhya Pradesh - 470243",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field",
+            "raw_text": "H.No. 87, Ward 12, Vill- Banda, Dist- Sagar, Madhya Pradesh - 470243"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Radha Ahirwar",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Radha Ahirwar"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-07-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 5720,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 17660,
+                "balance": 23380,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-11",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 3120,
+                "balance": 26500,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 10180,
+                "deposit": null,
+                "balance": 16320,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 16220,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.96
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-28",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 7100,
+                "balance": 7200,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 5470,
+                "balance": 12670,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5200,
+                "balance": 17870,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 15,
+                "deposit": null,
+                "balance": 17855,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 7820,
+                "balance": 25675,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-09",
+                "particulars": "CASH WDL",
+                "withdrawal": 7470,
+                "deposit": null,
+                "balance": 18205,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-10",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3090,
+                "balance": 21295,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-12",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 8300,
+                "balance": 29595,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-19",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 3190,
+                "balance": 32785,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "CASH WDL",
+                "withdrawal": 12980,
+                "deposit": null,
+                "balance": 19805,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-23",
+                "particulars": "ATM WDL",
+                "withdrawal": 3220,
+                "deposit": null,
+                "balance": 16585,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 13210,
+                "balance": 29795,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "ATM WDL",
+                "withdrawal": 6910,
+                "deposit": null,
+                "balance": 22885,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-02",
+                "particulars": "ATM WDL",
+                "withdrawal": 8750,
+                "deposit": null,
+                "balance": 14135,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-04",
+                "particulars": "UPI/DR",
+                "withdrawal": 11400,
+                "deposit": null,
+                "balance": 2735,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-06",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 17670,
+                "balance": 20405,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-17",
+                "particulars": "ATM WDL",
+                "withdrawal": 9910,
+                "deposit": null,
+                "balance": 10495,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-25",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 18350,
+                "balance": 28845,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-25",
+                "particulars": "CASH WDL",
+                "withdrawal": 5400,
+                "deposit": null,
+                "balance": 23445,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              38550,
+              35610,
+              36020
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (07/2026: ₹38,550; 08/2026: ₹35,610; 09/2026: ₹36,020)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 33500,
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, bottom right",
+            "raw_text": "₹ 33,500"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "राधा अहिरवार",
+                "relation": "स्वयं",
+                "age": 28,
+                "occupation": "छोटी खेती",
+                "monthly_income": 33500
+              },
+              {
+                "name": "गोपाल अहिरवार",
+                "relation": "जीवनसाथी",
+                "age": 33,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.85,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [
+          {
+            "kind": "font_mismatch",
+            "field": "household_monthly_income",
+            "description": "The total figure 33,500 in the total row appears bolder and larger than the handwritten member income entries, which may be a different ink or font.",
+            "confidence": 0.3
+          }
+        ],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F049",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D4",
+        "rule_id": "R1",
+        "severity": "return",
+        "message": "Assessed household income is ₹4,02,000 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹33,500",
+            "detail": "₹33,500/month × 12 = ₹4,02,000/year"
+          }
+        ]
+      },
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "severity": "return",
+        "message": "The applicant's signature or thumb impression is missing on the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "signature_present",
+            "value": "empty",
+            "detail": "section 4, applicant signature / thumb impression box"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "Assessed household income is ₹4,02,000 a year; the microfinance limit is ₹3,00,000.",
+      "The applicant's signature or thumb impression is missing on the application form."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": false,
+        "computed": "₹4,02,000",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹4,02,000 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹33,500",
+            "detail": "₹33,500/month × 12 = ₹4,02,000/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹7,490/month (22.4%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹7,490, 22.4% of household income of ₹33,500; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹5,380",
+            "detail": "Synthetic NBFC Consumer Loan (retail): ₹5,380 monthly = ₹5,380/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹2,110",
+            "detail": "This loan: ₹2,110 monthly = ₹2,110/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹33,500",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹83,390",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹83,390; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹43,390",
+            "detail": "Synthetic NBFC Consumer Loan (retail)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹40,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "28 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 28 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1998-04-29",
+            "detail": "age on 2026-10-05: 28"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "9.6%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹33,500/month but passbook inflows average ₹36,726.67/month (9.6% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹33,500",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹38,550, ₹35,610, ₹36,020",
+            "detail": "mean ₹36,726.67/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D4",
+        "rule_id": "R1",
+        "en": "The household's assessed income is ₹4,02,000 a year, above the ₹3,00,000 limit for a microfinance loan. Please recheck the income assessment with the borrower.",
+        "hi": "परिवार की आकलित सालाना आय ₹4,02,000 है, जो माइक्रोफाइनेंस ऋण की सीमा ₹3,00,000 से अधिक है। कृपया उधारकर्ता के साथ आय का आकलन दोबारा जाँचें।"
+      },
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "en": "The applicant has not signed or put a thumb impression on the application form. Please get it signed and resubmit.",
+        "hi": "आवेदन पत्र पर आवेदक के हस्ताक्षर या अंगूठे का निशान नहीं है। कृपया हस्ताक्षर करवाकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01GReitEC5vVUEri9aiy7F5y",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031311280Z_SYN-F049_claude-haiku-5-5.json"
+}

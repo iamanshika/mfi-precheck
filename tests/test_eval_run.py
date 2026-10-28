@@ -15,6 +15,7 @@ from agent.client import (
     load_prompt,
     parse_batch_message,
 )
+from agent.preprocess import DEFAULT_PREPROCESS
 from agent.schemas import DocType, Route
 from eval import estimate as est
 from eval import report, run_eval
@@ -194,7 +195,7 @@ def test_a_docs_limited_batch_reads_only_those_documents_and_records_deskew(tmp_
     sent = [r["custom_id"] for b in fake.store.values() for r in b["requests"]]
     assert sorted(sent) == [custom_id(f, DocType.PASSBOOK) for f in files]
     for r in results:
-        assert list(r.extraction.documents) == [DocType.PASSBOOK] and r.preprocess == "deskew_v1"
+        assert list(r.extraction.documents) == [DocType.PASSBOOK] and r.preprocess == DEFAULT_PREPROCESS
         assert r.documents[0].deskew_deg is not None
     assert set(state["deskew_deg"]) == set(sent)
 
@@ -239,6 +240,16 @@ def test_estimate_prices_each_present_document_with_the_target_models_prices():
     assert "₹" in live.line() and "live" in live.line()
 
 
+def test_ad_hoc_spend_in_the_ledger_counts_towards_the_budget(tmp_path):
+    r = ef.result("SYN-F013")
+    ef.write([r], tmp_path / "run")
+    assert est.spent_so_far(tmp_path) == r.cost_usd
+    est.record_spend("test", Decimal("0.0125"), 3, results_dir=tmp_path)
+    est.record_spend("test", Decimal("0.0075"), 2, results_dir=tmp_path)
+    assert est.ledger_spend(tmp_path) == Decimal("0.02")
+    assert est.spent_so_far(tmp_path) == r.cost_usd + Decimal("0.02")
+
+
 def test_token_profile_reads_logged_results_once_per_run(tmp_path):
     r = ef.result("SYN-F013")
     ef.write([r], tmp_path / "a")
@@ -275,7 +286,8 @@ def test_estimate_flag_prints_and_spends_nothing(no_api, capsys):
 def test_estimate_for_some_documents_prices_only_those(no_api, capsys):
     assert run_eval.main([*ARGS, "--docs", "passbook", "--estimate"]) == 0
     out = capsys.readouterr().out
-    assert "1 files / 1 requests" in out and "documents passbook only" in out and "preprocess deskew_v1" in out
+    assert "1 files / 1 requests" in out and "documents passbook only" in out
+    assert f"preprocess {DEFAULT_PREPROCESS}" in out
 
 
 def test_docs_is_refused_for_live_runs(no_api):
@@ -371,6 +383,22 @@ def test_report_with_a_previous_version_adds_v1_vs_v2_and_the_offline_sections(t
                     "**High-res + deskew.**", "(d) Realign rows", "(c) Sonnet for the passbook only (reserve)",
                     "## Limitations", "pure in-plane rotation"):
         assert section in md
+
+
+def test_report_with_v1_v2_and_a_later_headline_shows_both_steps(tmp_path, monkeypatch):
+    from tests.test_eval_metrics import break_passbook, soften_id
+    v1 = ef.write([ef.result("SYN-F004", edit=break_passbook), ef.result("SYN-F013")], tmp_path / "v1")
+    v2 = ef.write([ef.result("SYN-F004"), ef.result("SYN-F013", edit=soften_id)], tmp_path / "v2")
+    v21 = ef.write([ef.result("SYN-F004"), ef.result("SYN-F013")], tmp_path / "v21")
+    _report_paths(tmp_path, monkeypatch)
+    assert report.main(["--version", "v2.1", "--haiku-batch", str(v21), "--v1-batch", str(v1),
+                        "--v2-batch", str(v2)]) == 0
+    rep = json.loads((tmp_path / "report.json").read_text())
+    assert rep["v1_vs_v2"]["fields"]["by_doc"]["passbook"]["wrong_to_right"] == 1  # v1 → v2, not v1 → v2.1
+    assert rep["v2_vs_head"]["all"]["rows"]["Route accuracy"]["v2"]["k"] == 2
+    md = (tmp_path / "report.md").read_text()
+    assert "## v2 → v2.1: deskew the passbook only" in md and "| Metric | v2 (all) | v2.1 (all) |" in md
+    assert "## v1 → v2: Haiku, 2 files" in md and "informed by eval results" in md
 
 
 def test_report_refuses_a_run_that_read_only_some_documents(tmp_path, monkeypatch):

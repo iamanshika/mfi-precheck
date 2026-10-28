@@ -5,6 +5,14 @@ skewed passbook the rows drift up or down across the page, and the model pairs
 one row's date with the next row's amounts; levelling the page first removes
 that drift. Only in-plane rotation is corrected: perspective and curled pages
 are not (see report.md, "Limitations").
+
+Versions:
+- deskew_v1: every page, bicubic rotation (agent v2).
+- deskew_passbook_v1: the passbook only; other pages are sent as scanned
+  (agent v2.1). Re-sampling a page softens thin handwriting-style strokes, and
+  row drift is a passbook problem only.
+- deskew_gentle_v1: every page, rotated at twice the size and scaled back down
+  with LANCZOS, a softer re-sample (tried as an option; not the default).
 """
 
 from __future__ import annotations
@@ -15,8 +23,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from agent.schemas import DocType
+
 PREPROCESS_VERSION = "deskew_v1"
-PREPROCESSORS = (PREPROCESS_VERSION,)
+DESKEW_PASSBOOK = "deskew_passbook_v1"
+DESKEW_GENTLE = "deskew_gentle_v1"
+PREPROCESSORS = (PREPROCESS_VERSION, DESKEW_PASSBOOK, DESKEW_GENTLE)
+DEFAULT_PREPROCESS = DESKEW_PASSBOOK  # agent v2.1
+GENTLE_UPSCALE = 2
 
 MAX_SKEW_DEG = 5.0
 COARSE_STEP = 0.25
@@ -71,27 +85,37 @@ def _border_colour(img: Image.Image) -> tuple[int, ...]:
     return tuple(int(v) for v in np.median(edge, axis=0))
 
 
-def deskew(img: Image.Image) -> tuple[Image.Image, float]:
+def deskew(img: Image.Image, gentle: bool = False) -> tuple[Image.Image, float]:
     """(levelled image, angle corrected). Same size as the input, so image token
-    counts don't change; corners uncovered by the rotation take the border colour."""
+    counts don't change; corners uncovered by the rotation take the border colour.
+    gentle: rotate at GENTLE_UPSCALE× the size and scale back with LANCZOS."""
     angle = estimate_skew(img)
     if abs(angle) < MIN_DESKEW_DEG:
         return img, 0.0
     rgb = img.convert("RGB")
-    return rgb.rotate(-angle, resample=Image.BICUBIC, expand=False, fillcolor=_border_colour(rgb)), angle
+    fill = _border_colour(rgb)
+    if not gentle:
+        return rgb.rotate(-angle, resample=Image.BICUBIC, expand=False, fillcolor=fill), angle
+    big = rgb.resize((rgb.width * GENTLE_UPSCALE, rgb.height * GENTLE_UPSCALE), Image.LANCZOS)
+    big = big.rotate(-angle, resample=Image.BICUBIC, expand=False, fillcolor=fill)
+    return big.resize(rgb.size, Image.LANCZOS), angle
 
 
-def prepare(path: Path, preprocess: str | None) -> tuple[bytes, str, float | None]:
-    """(image bytes, media type, deskew angle applied) for one document."""
-    if preprocess is None:
-        media_type = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
-        return path.read_bytes(), media_type, None
-    if preprocess != PREPROCESS_VERSION:
+def _media_type(path: Path) -> str:
+    return "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+
+
+def prepare(path: Path, preprocess: str | None, doc_type: DocType | None = None) -> tuple[bytes, str, float | None]:
+    """(image bytes, media type, deskew angle applied) for one document. The
+    angle is None when the page is sent as scanned without being looked at."""
+    if preprocess is not None and preprocess not in PREPROCESSORS:
         raise ValueError(f"unknown preprocess {preprocess!r}; known: {PREPROCESSORS}")
+    if preprocess is None or (preprocess == DESKEW_PASSBOOK and doc_type is not DocType.PASSBOOK):
+        return path.read_bytes(), _media_type(path), None
     with Image.open(path) as img:
-        out, angle = deskew(img)
+        out, angle = deskew(img, gentle=preprocess == DESKEW_GENTLE)
         if angle == 0.0:
-            return path.read_bytes(), "image/png" if path.suffix.lower() == ".png" else "image/jpeg", 0.0
+            return path.read_bytes(), _media_type(path), 0.0
         buf = io.BytesIO()
         out.save(buf, format="PNG", optimize=True)
     return buf.getvalue(), "image/png", angle

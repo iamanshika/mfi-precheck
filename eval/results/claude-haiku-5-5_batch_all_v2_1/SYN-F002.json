@@ -1,0 +1,677 @@
+{
+  "run_id": "20261028T142031228749Z_SYN-F002_claude-haiku-5-5",
+  "file_id": "SYN-F002",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.228749Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24481,
+    "output_tokens": 4946,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002461",
+  "cost_inr": "0.2332",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 767,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0439",
+      "request_id": "msg_011CgUn47JXvV1UC3Ummqbar",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4501,
+        "output_tokens": 187,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0258",
+      "request_id": "msg_011CgUn4KEsejtmGmk4oLyKq",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 185,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0259",
+      "request_id": "msg_011CgUn4HFZmi7nQ1ftE6JBp",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5033,
+        "output_tokens": 2893,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0924",
+      "request_id": "msg_011CgUn4ACfPX655AZxpiqXZ",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 0.75
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 914,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0453",
+      "request_id": "msg_011CgUn49xmZse38HA94fTg8",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F002",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Biju Kuttan",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name box",
+            "raw_text": "Biju Kuttan"
+          },
+          "dob": {
+            "value": "1981-03-18",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth box",
+            "raw_text": "18/03/1981"
+          },
+          "address": {
+            "value": "H.No. 155, Ward 9, Village Alathur, District Palakkad, Kerala 678059",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address box (two lines)",
+            "raw_text": "H.No. 155, Ward 9, Village Alathur, District Palakkad, Kerala 678059"
+          },
+          "loan_amount": {
+            "value": 60000,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 60,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box",
+            "raw_text": "handwritten signature"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Biju Kuttan",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, name field under NAME label",
+            "raw_text": "Biju Kuttan"
+          },
+          "dob": {
+            "value": "1981-03-18",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "18/03/1981"
+          },
+          "id_number": {
+            "value": "SYN-56612570",
+            "confidence": 0.96,
+            "source_doc": "identity",
+            "source_hint": "card bottom centre, large number",
+            "raw_text": "SYN-56612570"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Biju Kuttan",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "top box, consumer name field",
+            "raw_text": "Biju Kuttan"
+          },
+          "address": {
+            "value": "H.No. 155, Ward 9, Vill- Pala, Dist- Kottayam, Kerala - 686117",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "top box, supply address field",
+            "raw_text": "H.No. 155, Ward 9, Vill- Pala, Dist- Kottayam, Kerala - 686117"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Biju Kuttan",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Biju Kuttan"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 5360,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-05",
+                "particulars": "UPI/DR",
+                "withdrawal": 5260,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-09",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3910,
+                "balance": 4010,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-13",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2480,
+                "balance": 6490,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 650,
+                "deposit": null,
+                "balance": 5840,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-19",
+                "particulars": "ATM WDL",
+                "withdrawal": 4860,
+                "deposit": null,
+                "balance": 980,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-24",
+                "particulars": "ATM WDL",
+                "withdrawal": 880,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-25",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 7360,
+                "balance": 7460,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 3990,
+                "balance": 11450,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 16,
+                "deposit": null,
+                "balance": 11434,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-10",
+                "particulars": "UPI/DR",
+                "withdrawal": 8960,
+                "deposit": null,
+                "balance": 2474,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-13",
+                "particulars": "ATM WDL",
+                "withdrawal": 2370,
+                "deposit": null,
+                "balance": 104,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-15",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 5660,
+                "balance": 5764,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-15",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 4500,
+                "balance": 10264,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6380,
+                "balance": 16644,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "UPI/DR",
+                "withdrawal": 8510,
+                "deposit": null,
+                "balance": 8134,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 4880,
+                "balance": 13014,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 12040,
+                "balance": 25054,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 5970,
+                "deposit": null,
+                "balance": 19084,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 19,
+                "deposit": null,
+                "balance": 19065,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-03",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 4900,
+                "balance": 23965,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-08",
+                "particulars": "UPI/DR",
+                "withdrawal": 2380,
+                "deposit": null,
+                "balance": 21585,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-14",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2020,
+                "balance": 23605,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-15",
+                "particulars": "CASH WDL",
+                "withdrawal": 10850,
+                "deposit": null,
+                "balance": 12755,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-21",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 4090,
+                "balance": 16845,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4350,
+                "balance": 21195,
+                "confidence": 0.93
+              }
+            ],
+            "confidence": 0.93,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              17740,
+              16540,
+              16920,
+              15360
+            ],
+            "confidence": 0.93,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹17,740; 07/2026: ₹16,540; 08/2026: ₹16,920; 09/2026: ₹15,360)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 16900,
+            "confidence": 0.95,
+            "source_doc": "income_assessment",
+            "source_hint": "total household monthly income row, bottom right",
+            "raw_text": "₹ 16,900"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Biju Kuttan",
+                "relation": "Self",
+                "age": 45,
+                "occupation": "agricultural labour",
+                "monthly_income": 16900
+              },
+              {
+                "name": "Shiny Kuttan",
+                "relation": "Spouse",
+                "age": 44,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Bindu Kuttan",
+                "relation": "Parent",
+                "age": 71,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Rajan Kuttan",
+                "relation": "Parent-in-law",
+                "age": 66,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Sindhu Kuttan",
+                "relation": "Parent-in-law",
+                "age": 64,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Mary Kuttan",
+                "relation": "Child",
+                "age": 16,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.92,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F002",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D11",
+        "rule_id": "X-ADDR",
+        "severity": "escalate",
+        "message": "The address proof is for a different address from the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "address",
+            "value": "H.No. 155, Ward 9, Village Alathur, District Palakkad, Kerala 678059",
+            "detail": "PIN 678059 vs 686117"
+          },
+          {
+            "source_doc": "address_proof",
+            "field": "address",
+            "value": "H.No. 155, Ward 9, Vill- Pala, Dist- Kottayam, Kerala - 686117",
+            "detail": "PIN 678059 vs 686117"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "The address proof is for a different address from the application form."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹2,02,800",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹2,02,800 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹16,900",
+            "detail": "₹16,900/month × 12 = ₹2,02,800/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹4,560/month (27.0%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹4,560, 27.0% of household income of ₹16,900; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹1,440",
+            "detail": "Synthetic Bank Personal Loan (retail): ₹1,440 monthly = ₹1,440/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹720",
+            "detail": "This loan: ₹720 weekly × 52/12 = ₹3,120/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹16,900",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹71,600",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹71,600; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹11,600",
+            "detail": "Synthetic Bank Personal Loan (retail)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "45 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 45 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1981-03-18",
+            "detail": "age on 2026-10-21: 45"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "1.5%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹16,900/month but passbook inflows average ₹16,640/month (1.5% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹16,900",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹17,740, ₹16,540, ₹16,920, ₹15,360",
+            "detail": "mean ₹16,640/month over 4 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_012PdcRXjE47uBrUJDuKeF4U",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031228749Z_SYN-F002_claude-haiku-5-5.json"
+}

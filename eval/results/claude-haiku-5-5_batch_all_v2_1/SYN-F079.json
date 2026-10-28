@@ -1,0 +1,597 @@
+{
+  "run_id": "20261028T142031348968Z_SYN-F079_claude-haiku-5-5",
+  "file_id": "SYN-F079",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.348968Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24705,
+    "output_tokens": 4037,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002244",
+  "cost_inr": "0.2128",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 893,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0468",
+      "request_id": "msg_011CgUn8SjwM9Pr61bfG8sgz",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0258",
+      "request_id": "msg_011CgUn8PBcmv3GNhp3aKsPo",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 204,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0267",
+      "request_id": "msg_011CgUn8PTVK6HdAsh5XDJTw",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2140,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0748",
+      "request_id": "msg_011CgUn8PvGjXSSmeC5PHED2",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": 2.45
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5037,
+        "output_tokens": 623,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0386",
+      "request_id": "msg_011CgUn8R5yNBeXTbeqqNzn1",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F079",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "Kuldeep Singh",
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name",
+            "raw_text": "Kuldeep Singh"
+          },
+          "dob": {
+            "value": "1984-03-11",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth",
+            "raw_text": "11/03/1984"
+          },
+          "address": {
+            "value": "H.No. 9, Ward II, Village Talwandi Sabo, District Bathinda, Punjab 151288",
+            "confidence": 0.88,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address",
+            "raw_text": "H.No. 9, Ward II, Village Talwandi Sabo, District Bathinda, Punjab 151288"
+          },
+          "loan_amount": {
+            "value": 85000,
+            "confidence": 0.93,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 85,000"
+          },
+          "signature_present": {
+            "value": false,
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box (left box)",
+            "raw_text": "empty"
+          }
+        },
+        "observations": [
+          {
+            "kind": "signature_missing",
+            "field": "signature_present",
+            "description": "The applicant signature / thumb impression box is empty; only the field officer signature box contains a signature.",
+            "confidence": 0.9
+          }
+        ],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Kuldeep Singh",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "name field, below NAME label",
+            "raw_text": "Kuldeep Singh"
+          },
+          "dob": {
+            "value": "1984-03-11",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "date of birth field",
+            "raw_text": "11/03/1984"
+          },
+          "id_number": {
+            "value": "SYN-87341862",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "large number at bottom of card",
+            "raw_text": "SYN-87341862"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Kuldeep Singh",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of details box",
+            "raw_text": "Kuldeep Singh"
+          },
+          "address": {
+            "value": "H.No. 9, Ward 11, Vill- Talwandi Sabo, Dist- Bathinda, Punjab - 151288",
+            "confidence": 0.92,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, second row of details box",
+            "raw_text": "H.No. 9, Ward 11, Vill- Talwandi Sabo, Dist- Bathinda, Punjab - 151288"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Kuldeep Singh",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Kuldeep Singh"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 4200,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-07",
+                "particulars": "CASH WDL",
+                "withdrawal": 490,
+                "deposit": null,
+                "balance": 3710,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-09",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 8460,
+                "balance": 12170,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-13",
+                "particulars": "CASH WDL",
+                "withdrawal": 7190,
+                "deposit": null,
+                "balance": 4980,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-14",
+                "particulars": "CASH WDL",
+                "withdrawal": 4880,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-29",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 12150,
+                "balance": 12250,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-09",
+                "particulars": "UPI/DR",
+                "withdrawal": 6180,
+                "deposit": null,
+                "balance": 6070,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-19",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 5570,
+                "balance": 11640,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-19",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5410,
+                "balance": 17050,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-21",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 3150,
+                "balance": 20200,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-28",
+                "particulars": "ATM WDL",
+                "withdrawal": 12770,
+                "deposit": null,
+                "balance": 7430,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 5980,
+                "balance": 13410,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-10",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 8560,
+                "balance": 21970,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-11",
+                "particulars": "CASH WDL",
+                "withdrawal": 2490,
+                "deposit": null,
+                "balance": 19480,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 4640,
+                "deposit": null,
+                "balance": 14840,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "NEFT/CR MANDI",
+                "withdrawal": null,
+                "deposit": 13380,
+                "balance": 28220,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-27",
+                "particulars": "CASH WDL",
+                "withdrawal": 7240,
+                "deposit": null,
+                "balance": 20980,
+                "confidence": 0.92
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-29",
+                "particulars": "UPI/DR",
+                "withdrawal": 4050,
+                "deposit": null,
+                "balance": 16930,
+                "confidence": 0.92
+              }
+            ],
+            "confidence": 0.92,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              20610,
+              20110,
+              21940
+            ],
+            "confidence": 0.92,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹20,610; 07/2026: ₹20,110; 08/2026: ₹21,940)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 24600,
+            "confidence": 0.93,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, household monthly income box",
+            "raw_text": "₹ 24,600"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "Kuldeep Singh",
+                "relation": "Self",
+                "age": 42,
+                "occupation": "small farming",
+                "monthly_income": 24600
+              },
+              {
+                "name": "Paramjit Kaur",
+                "relation": "Spouse",
+                "age": 36,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "Manjit Kaur",
+                "relation": "Parent-in-law",
+                "age": 67,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F079",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "severity": "return",
+        "message": "The applicant's signature or thumb impression is missing on the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "signature_present",
+            "value": "empty",
+            "detail": "section 4, applicant signature / thumb impression box (left box)"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The applicant's signature or thumb impression is missing on the application form."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹2,95,200",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹2,95,200 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,600",
+            "detail": "₹24,600/month × 12 = ₹2,95,200/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹9,936.67/month (40.4%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹9,936.67, 40.4% of household income of ₹24,600; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].instalment",
+            "value": "₹1,960",
+            "detail": "Synthetic MFI D (microfinance): ₹1,960 fortnightly × 26/12 = ₹4,246.67/month"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹5,690",
+            "detail": "This loan: ₹5,690 monthly = ₹5,690/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,600",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "2 microfinance lenders: Synthetic MFI D, Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 2 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].lender",
+            "value": "Synthetic MFI D",
+            "detail": ""
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹1,37,300",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹1,37,300; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹52,300",
+            "detail": "Synthetic MFI D (microfinance)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹85,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "42 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 42 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1984-03-11",
+            "detail": "age on 2026-09-02: 42"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "15.1%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹24,600/month but passbook inflows average ₹20,886.67/month (15.1% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹24,600",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹20,610, ₹20,110, ₹21,940",
+            "detail": "mean ₹20,886.67/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D9",
+        "rule_id": "X-SIGN",
+        "en": "The applicant has not signed or put a thumb impression on the application form. Please get it signed and resubmit.",
+        "hi": "आवेदन पत्र पर आवेदक के हस्ताक्षर या अंगूठे का निशान नहीं है। कृपया हस्ताक्षर करवाकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01GMn5fEbpyvGH5geMLx6Yih",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031348968Z_SYN-F079_claude-haiku-5-5.json"
+}

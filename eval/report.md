@@ -1,8 +1,8 @@
-# Eval report (v2)
+# Eval report (v2.1)
 
-Generated 2026-10-28T13:42:17+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
+Generated 2026-10-28T14:30:10+00:00 from saved runs; every number here is in `eval/report.json`. Prices as of 2026-10-22, ₹94.79/USD. Rule profile `rbi_mfin`, confidence threshold 0.75.
 
-Runs: `haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `v1_haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `haiku_live` claude-haiku-5-5 12 files (live, extract_v1+c81cdedb); `sonnet_batch` claude-sonnet-5-5 40 files (batch, extract_v1+c81cdedb); `sonnet_live` claude-sonnet-5-5 4 files (live, extract_v1+c81cdedb)
+Runs: `haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `v1_haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `v2_haiku_batch` claude-haiku-5-5 120 files (batch, extract_v1+c81cdedb); `haiku_live` claude-haiku-5-5 12 files (live, extract_v1+c81cdedb); `sonnet_batch` claude-sonnet-5-5 40 files (batch, extract_v1+c81cdedb); `sonnet_live` claude-sonnet-5-5 4 files (live, extract_v1+c81cdedb)
 
 Development files (used to tune the Stage 3 agent, marked †): SYN-F003, SYN-F011, SYN-F012, SYN-F013, SYN-F023. Headline metrics are shown with and without them.
 
@@ -11,24 +11,24 @@ Development files (used to tune the Stage 3 agent, marked †): SYN-F003, SYN-F0
 ### claude-haiku-5-5, all files (120 files)
 
 - Route accuracy: 116/120 = 96.7%
-- Defect recall (all defects): 97/99 = 98.0%
-- Clean files with any defect flag: 1/48 = 2.1%; not routed READY: 2/48 = 4.2%
-- D2v traps falsely flagged D2: 1/17 = 5.9%
-- Return precision: strict 35/35 = 100.0%; lenient 35/35 = 100.0%
-- Escalation rate: 39/120 = 32.5% (low confidence only: 2/120 = 1.7%)
+- Defect recall (all defects): 96/99 = 97.0%
+- Clean files with any defect flag: 2/48 = 4.2%; not routed READY: 3/48 = 6.2%
+- D2v traps falsely flagged D2: 0/17 = 0.0%
+- Return precision: strict 36/36 = 100.0%; lenient 36/36 = 100.0%
+- Escalation rate: 39/120 = 32.5% (low confidence only: 3/120 = 2.5%)
 - Files with an extraction error: 0/120 = 0.0%
-- ₹ per file: mean 0.239, median 0.24, p90 0.269 (batch, discount applied; live-equivalent mean ₹0.478); total ₹28.658 ($0.3023)
+- ₹ per file: mean 0.24, median 0.241, p90 0.268 (batch, discount applied; live-equivalent mean ₹0.48); total ₹28.812 ($0.304)
 
 | Expected ↓ / Agent → | READY | RETURN | ESCALATE |
 |---|---|---|---|
-| READY | 46 | 0 | 2 |
-| RETURN | 0 | 35 | 2 |
+| READY | 45 | 0 | 3 |
+| RETURN | 0 | 36 | 1 |
 | ESCALATE | 0 | 0 | 35 |
 
 | Defect | Recall | Precision |
 |---|---|---|
 | D1 | 9/9 = 100.0% | 9/9 = 100.0% |
-| D2 | 9/9 = 100.0% | 9/10 = 90.0% |
+| D2 | 9/9 = 100.0% | 9/12 = 75.0% |
 | D3 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D4 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D5 | 9/9 = 100.0% | 9/9 = 100.0% |
@@ -36,37 +36,37 @@ Development files (used to tune the Stage 3 agent, marked †): SYN-F003, SYN-F0
 | D7 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D8 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D9 | 9/9 = 100.0% | 9/9 = 100.0% |
-| D10 | 8/9 = 88.9% | 8/9 = 88.9% |
+| D10 | 7/9 = 77.8% | 7/7 = 100.0% |
 | D11 | 8/9 = 88.9% | 8/8 = 100.0% |
 
-Low-confidence-only escalations: 2 files (counts are files; a file can have several triggers)
-- Trigger: application_form.address 2
-- Source of the low confidence: model confidence 2
-- Language/difficulty: hi/hard 2
-- Expected route: READY 1, RETURN 1
-- Flagged value really wrong (vs label): 1/2 = 50.0%
+Low-confidence-only escalations: 3 files (counts are files; a file can have several triggers)
+- Trigger: application_form.address 1, income_assessment.household_monthly_income 1, passbook.monthly_inflows 1
+- Source of the low confidence: model confidence 3
+- Language/difficulty: en/hard 1, hi/hard 1, hi/medium 1
+- Expected route: ESCALATE 2, READY 1
+- Flagged value really wrong (vs label): 1/3 = 33.3%
 
 ### claude-haiku-5-5, excluding dev files (115 files)
 
 - Route accuracy: 111/115 = 96.5%
-- Defect recall (all defects): 94/96 = 97.9%
-- Clean files with any defect flag: 1/46 = 2.2%; not routed READY: 2/46 = 4.3%
-- D2v traps falsely flagged D2: 1/16 = 6.2%
-- Return precision: strict 34/34 = 100.0%; lenient 34/34 = 100.0%
-- Escalation rate: 37/115 = 32.2% (low confidence only: 2/115 = 1.7%)
+- Defect recall (all defects): 93/96 = 96.9%
+- Clean files with any defect flag: 2/46 = 4.3%; not routed READY: 3/46 = 6.5%
+- D2v traps falsely flagged D2: 0/16 = 0.0%
+- Return precision: strict 35/35 = 100.0%; lenient 35/35 = 100.0%
+- Escalation rate: 37/115 = 32.2% (low confidence only: 3/115 = 2.6%)
 - Files with an extraction error: 0/115 = 0.0%
-- ₹ per file: mean 0.239, median 0.24, p90 0.269 (batch, discount applied; live-equivalent mean ₹0.479); total ₹27.516 ($0.2903)
+- ₹ per file: mean 0.24, median 0.241, p90 0.267 (batch, discount applied; live-equivalent mean ₹0.481); total ₹27.651 ($0.2917)
 
 | Expected ↓ / Agent → | READY | RETURN | ESCALATE |
 |---|---|---|---|
-| READY | 44 | 0 | 2 |
-| RETURN | 0 | 34 | 2 |
+| READY | 43 | 0 | 3 |
+| RETURN | 0 | 35 | 1 |
 | ESCALATE | 0 | 0 | 33 |
 
 | Defect | Recall | Precision |
 |---|---|---|
 | D1 | 9/9 = 100.0% | 9/9 = 100.0% |
-| D2 | 9/9 = 100.0% | 9/10 = 90.0% |
+| D2 | 9/9 = 100.0% | 9/12 = 75.0% |
 | D3 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D4 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D5 | 8/8 = 100.0% | 8/8 = 100.0% |
@@ -74,15 +74,15 @@ Low-confidence-only escalations: 2 files (counts are files; a file can have seve
 | D7 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D8 | 9/9 = 100.0% | 9/9 = 100.0% |
 | D9 | 9/9 = 100.0% | 9/9 = 100.0% |
-| D10 | 6/7 = 85.7% | 6/7 = 85.7% |
+| D10 | 5/7 = 71.4% | 5/5 = 100.0% |
 | D11 | 8/9 = 88.9% | 8/8 = 100.0% |
 
-Low-confidence-only escalations: 2 files (counts are files; a file can have several triggers)
-- Trigger: application_form.address 2
-- Source of the low confidence: model confidence 2
-- Language/difficulty: hi/hard 2
-- Expected route: READY 1, RETURN 1
-- Flagged value really wrong (vs label): 1/2 = 50.0%
+Low-confidence-only escalations: 3 files (counts are files; a file can have several triggers)
+- Trigger: application_form.address 1, income_assessment.household_monthly_income 1, passbook.monthly_inflows 1
+- Source of the low confidence: model confidence 3
+- Language/difficulty: en/hard 1, hi/hard 1, hi/medium 1
+- Expected route: ESCALATE 2, READY 1
+- Flagged value really wrong (vs label): 1/3 = 33.3%
 
 ### What drives the low-confidence escalations
 
@@ -90,11 +90,74 @@ The summary is under each headline table above; one row per trigger:
 
 | File | Lang / difficulty | Expected | Trigger | Confidence | Source | Value wrong |
 |---|---|---|---|---|---|---|
-| SYN-F100 | hi / hard | RETURN | application_form.address | 0.70 | model confidence | yes |
-| SYN-F117 | hi / hard | READY | application_form.address | 0.70 | model confidence | no |
+| SYN-F019 | en / hard | READY | passbook.monthly_inflows | 0.70 | model confidence | no |
+| SYN-F026 | hi / medium | ESCALATE | income_assessment.household_monthly_income | 0.70 | model confidence | no |
+| SYN-F062 | hi / hard | ESCALATE | application_form.address | 0.70 | model confidence | yes |
 
 **Latency** (live run, 12 files, one file at a time): median 13.7s, p90 23.3s, max 24.3s.
 The live run predates deskew. v2 adds a local deskew of median 0.12s per page (max 0.18s, 591 pages); a file's pages are extracted in parallel. No new live run was made.
+
+## v2 → v2.1: deskew the passbook only
+
+v2: `eval/results/claude-haiku-5-5_batch_all_v2` (preprocess deskew_v1). v2.1: `eval/results/claude-haiku-5-5_batch_all_v2_1` (preprocess deskew_passbook_v1). This choice is informed by eval results.
+
+- **Deskew softened handwriting on some forms.** On the 6 pages where a field went right → wrong in v2, re-reads were right 18/18 times as scanned and 8/18 deskewed. Those pages were selected because v2 got them wrong, so this overstates the general effect (see the v1 → v2 field table).
+- **v2.1 limits deskew to the passbook**, where row drift occurs; every other page is sent as scanned.
+- **No re-read was needed for v2.1:** its request for each of those pages is byte-identical to the as-scanned request (6/6 pages, checked offline), so a re-read would only resample the as-scanned arm.
+
+**Routes that changed, v2 → v2.1.** Fixed: SYN-F046 (hi/medium, expected READY), SYN-F100 (hi/hard, expected RETURN), SYN-F111 (hi/easy, expected RETURN). Broken: SYN-F019 (en/hard, expected READY), SYN-F041 (hi/hard, expected READY), SYN-F118 (hi/hard, expected RETURN). 3 of the broken files were wrong in v1 too and right in v2: deskewing their forms had fixed them, and v2.1 sends those forms as scanned again. So deskewing the forms helps some pages and hurts others; the re-read (v1 → v2 section, below) tested only pages it hurt.
+
+Same 120 files. Rates are k/n = %.
+
+| Metric | v2 (all) | v2.1 (all) | v2 (excl. dev) | v2.1 (excl. dev) |
+|---|---|---|---|---|
+| Route accuracy | 116/120 = 96.7% | 116/120 = 96.7% | 111/115 = 96.5% | 111/115 = 96.5% |
+| Escalation rate | 39/120 = 32.5% | 39/120 = 32.5% | 37/115 = 32.2% | 37/115 = 32.2% |
+| Low-confidence-only escalations | 2/120 = 1.7% | 3/120 = 2.5% | 2/115 = 1.7% | 3/115 = 2.6% |
+| Defect recall | 97/99 = 98.0% | 96/99 = 97.0% | 94/96 = 97.9% | 93/96 = 96.9% |
+| Return precision (strict) | 35/35 = 100.0% | 36/36 = 100.0% | 34/34 = 100.0% | 35/35 = 100.0% |
+| Clean files with any defect flag (false flags) | 1/48 = 2.1% | 2/48 = 4.2% | 1/46 = 2.2% | 2/46 = 4.3% |
+| Clean files not routed READY | 2/48 = 4.2% | 3/48 = 6.2% | 2/46 = 4.3% | 3/46 = 6.5% |
+| D2v traps flagged D2 | 1/17 = 5.9% | 0/17 = 0.0% | 1/16 = 6.2% | 0/16 = 0.0% |
+| ₹ per file (batch) | 0.239 | 0.240 | 0.239 | 0.240 |
+
+Defect recall by code (all files):
+
+| Code | v2 | v2.1 |
+|---|---|---|
+| D1 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D2 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D3 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D4 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D5 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D6 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D7 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D8 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D9 | 9/9 = 100.0% | 9/9 = 100.0% |
+| D10 | 8/9 = 88.9% | 7/9 = 77.8% |
+| D11 | 8/9 = 88.9% | 8/9 = 88.9% |
+
+Field accuracy by document type (all files):
+
+| Document | v2 | v2.1 | Right → wrong | Wrong → right | Worse in v2.1 |
+|---|---|---|---|---|---|
+| address_proof | 240/240 = 100.0% | 240/240 = 100.0% | 0 | 0 | no |
+| application_form | 584/595 = 98.2% | 583/595 = 98.0% | 7 | 6 | **yes** |
+| identity | 351/351 = 100.0% | 351/351 = 100.0% | 0 | 0 | no |
+| income_assessment | 231/232 = 99.6% | 232/232 = 100.0% | 0 | 1 | no |
+| passbook | 238/238 = 100.0% | 238/238 = 100.0% | 0 | 0 | no |
+
+Fields that went right → wrong in v2.1:
+
+| File | Lang / difficulty | Field | Deskew applied | v2 | v2.1 | True |
+|---|---|---|---|---|---|---|
+| SYN-F041 | hi / hard | application_form.address | not deskewed | मकान नं. 93, वार्ड 6, ग्राम कुरुमगढ़, जि | मकान नं. 93, वार्ड 6, ग्राम कुस्मगढ़, जि | मकान नं. 93, वार्ड 6, ग्राम कुरुमगढ़, जि |
+| SYN-F041 | hi / hard | application_form.applicant_name | not deskewed | फूलमनी उरांव | फूलमनी उराव | फूलमनी उरांव |
+| SYN-F046 | hi / medium | application_form.address | not deskewed | मकान नं. 163, वार्ड 11, ग्राम चांदपुर, ज | मकान नं. 163, वार्ड II, ग्राम चांदपुर, ज | मकान नं. 163, वार्ड 11, ग्राम चांदपुर, ज |
+| SYN-F062 | hi / hard | application_form.address | not deskewed | मकान नं. 95, वार्ड 2, ग्राम कुर्सी, जिला | मकान नं. 9S, वार्ड 2, ग्राम कुर्सी, जिला | मकान नं. 95, वार्ड 2, ग्राम कुर्सी, जिला |
+| SYN-F068 | en / medium | application_form.address | not deskewed | H.No. 231, Ward 1, Village Kandhar, Dist | H.No. 231, Ward I, Village Kandhar, Dist | H.No. 231, Ward 1, Village Kandhar, Dist |
+| SYN-F117 | hi / hard | application_form.applicant_name | not deskewed | मंगल कुजूर | मंगल कुमूर | मंगल कुजूर |
+| SYN-F118 | hi / hard | application_form.applicant_name | not deskewed | रिंकू कुमारी | रिकू कुमारी | रिंकू कुमारी |
 
 ## v1 → v2: Haiku, 120 files
 
@@ -178,15 +241,15 @@ The skew left after deskewing is measured with the same estimator, so this shows
 
 Each page with a field that went right → wrong is re-read 3 times as scanned and as deskewed (live, same prompt, model and effort), each read scored against the label (`eval/whatif/reread.py`).
 
-| File | Field | as scanned (v1): right | deskewed (v2): right |
-|---|---|---|---|
-| SYN-F033 | application_form.address | 3/3 | 3/3 |
-| SYN-F046 | application_form.applicant_name | 3/3 | 1/3 |
-| SYN-F050 | application_form.address | 3/3 | 1/3 |
-| SYN-F100 | application_form.address | 3/3 | 2/3 |
-| SYN-F111 | income_assessment.members | 3/3 | 1/3 |
-| SYN-F112 | application_form.address | 3/3 | 0/3 |
-| **total** | | **18/18** | **8/18** |
+| File | Field | as scanned (v1): right | deskewed (v2): right | gentle deskew (option ii): right |
+|---|---|---|---|---|
+| SYN-F033 | application_form.address | 3/3 | 3/3 | 3/3 |
+| SYN-F046 | application_form.applicant_name | 3/3 | 1/3 | 2/3 |
+| SYN-F050 | application_form.address | 3/3 | 1/3 | 3/3 |
+| SYN-F100 | application_form.address | 3/3 | 2/3 | 1/3 |
+| SYN-F111 | income_assessment.members | 3/3 | 1/3 | 2/3 |
+| SYN-F112 | application_form.address | 3/3 | 0/3 | 0/3 |
+| **total** | | **18/18** | **8/18** | **11/18** |
 
 **A deskew effect on these pages, not run-to-run variation:** as scanned they were read right 18/18 times, deskewed 8/18. These pages were chosen because v2 got them wrong, so this overstates the harm in general; over every field of the same document types, v1 → v2 was application_form 582/595 → 584/595 (5 lost, 7 gained); income_assessment 232/232 → 231/232 (1 lost, 0 gained). Deskew re-samples the page, and on some handwriting-style fields that costs a character (5→S, 8→4).
 
@@ -198,7 +261,7 @@ Found on this eval's data: in v2, SYN-F033's application form PIN was read as "S
 - Addresses whose PIN is read only after normalisation: 1 (SYN-F033 application_form).
 - Routes changed: 0. Without a PIN the check fell back to comparing place names, which matched anyway; the change keeps a misread PIN from dropping to that weaker check.
 
-## Haiku vs Sonnet on the same 40 files
+## Haiku vs Sonnet on the same 40 files (Haiku deskew_passbook_v1; Sonnet deskew_v1)
 
 The question: once the input is fixed, does Sonnet still add value at its cost?
 
@@ -207,13 +270,13 @@ The question: once the input is fixed, does Sonnet still add value at its cost?
 | Route accuracy | 38/40 = 95.0% | 40/40 = 100.0% |
 | Defect recall | 41/42 = 97.6% | 42/42 = 100.0% |
 | Escalation rate | 16/40 = 40.0% | 14/40 = 35.0% |
-| Low-confidence-only escalations | 1/40 = 2.5% | 0/40 = 0.0% |
-| Low-confidence triggers (files) | application_form.address 1 | none |
-| Clean files not routed READY | 1/16 = 6.2% | 0/16 = 0.0% |
-| Return precision (strict) | 9/9 = 100.0% | 10/10 = 100.0% |
-| ₹ per file (batch, mean) | 0.237 | 3.73 |
+| Low-confidence-only escalations | 2/40 = 5.0% | 0/40 = 0.0% |
+| Low-confidence triggers (files) | application_form.address 1, passbook.monthly_inflows 1 | none |
+| Clean files not routed READY | 2/16 = 12.5% | 0/16 = 0.0% |
+| Return precision (strict) | 10/10 = 100.0% | 10/10 = 100.0% |
+| ₹ per file (batch, mean) | 0.238 | 3.73 |
 
-Sonnet routes 40/40 files right against Haiku's 38/40 (+2 files) and escalates 14 against 16, at 15.7× Haiku's cost per file.
+Different preprocessing, so not a like-for-like model comparison: Sonnet routes 40/40 files right against Haiku's 38/40 (+2 files) and escalates 14 against 16, at 15.7× Haiku's cost per file.
 
 ### Passbook monthly inflows on these files
 
@@ -225,9 +288,9 @@ Counts are passbooks (files missing the passbook are left out). "Failed reconcil
 | easy | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | medium | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | medium | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| hard | claude-haiku-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
+| hard | claude-haiku-5-5 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
 | hard | claude-sonnet-5-5 | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| total | claude-haiku-5-5 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
+| total | claude-haiku-5-5 | 39 | 38 | 1 | 0 | 0 | 0 | 0 |
 | total | claude-sonnet-5-5 | 39 | 39 | 0 | 0 | 0 | 0 | 0 |
 
 ## Haiku vs Sonnet on the 4 live files: indicative only (n=4)
@@ -241,7 +304,7 @@ Haiku routes come from its batch run and its latency from the live run; Sonnet's
 | Low-confidence-only escalations | 0/4 = 0.0% | 0/4 = 0.0% |
 | Low-confidence triggers (files) | none | none |
 | Latency median / max | 12.0s / 15.0s | 9.0s / 13.2s |
-| ₹ per file (live, mean) | 0.458 | 7.152 |
+| ₹ per file (live, mean) | 0.46 | 7.152 |
 
 | File | Expected | Haiku | Sonnet | Haiku latency | Sonnet latency |
 |---|---|---|---|---|---|
@@ -297,6 +360,7 @@ Spliced estimate: v1's other documents with each arm's passbook, re-decided offl
 
 ## Options evaluated, not shipped
 
+- **Gentler re-sampling for deskew (option ii: rotate at 2×, scale back with LANCZOS).** On the 6 regressed pages: right 11/18 against 8/18 with plain deskew and 18/18 as scanned. Softer, but the harm to handwriting remains, so deskew is scoped to the passbook instead.
 - **High-res + deskew.** 79/79 passbooks read right vs 78/79 for deskew only, a one-passbook difference, for 7,568 vs 5,088 input tokens per passbook request, and it assumes lenders capture pages at 2,576 px or more.
 - **(a) Deposits from balance changes.** Route accuracy 93/120 → 93/120 on v1: in 32 of 33 wrong passbook series the amounts and balances already add up wherever readable, so there is nothing to repair; the rows are misaligned.
 - **(d) Realign rows from the particulars.** Route accuracy 93/120 → 105/120 on v1, wrong and passing 0 → 0. Not shipped: it was designed on the same eval data it is scored on, so the gain is optimistic, and it depends on the generator's small fixed set of particulars.
@@ -311,58 +375,58 @@ Confidence calibration: claude-haiku-5-5, 120 files, 1656 fields, overall field 
 | 0.0–0.5 | 0 | 0 | – |
 | 0.5–0.7 | 4 | 4 | 100.0% |
 | 0.7–0.8 | 10 | 7 | 70.0% |
-| 0.8–0.9 | 131 | 122 | 93.1% |
-| 0.9–1.0 | 1511 | 1511 | 100.0% |
+| 0.8–0.9 | 143 | 136 | 95.1% |
+| 0.9–1.0 | 1499 | 1497 | 99.9% |
 
 | Threshold | Fields ≥ t | Accuracy ≥ t | Silent errors | READY files with a silent error | Escalation rate | Route accuracy |
 |---|---|---|---|---|---|---|
-| 0.5 ← recommended | 1656 | 99.3% | 12 | 4 | 31.7% | 97.5% |
-| 0.55 | 1656 | 99.3% | 12 | 4 | 30.8% | 98.3% |
-| 0.6 | 1656 | 99.3% | 12 | 4 | 30.8% | 98.3% |
-| 0.65 | 1652 | 99.3% | 12 | 4 | 30.8% | 98.3% |
-| 0.7 | 1652 | 99.3% | 12 | 4 | 30.8% | 98.3% |
-| 0.75 ← current | 1647 | 99.4% | 10 | 4 | 32.5% | 96.7% |
-| 0.8 | 1642 | 99.5% | 9 | 3 | 34.2% | 95.0% |
-| 0.85 | 1615 | 99.7% | 5 | 1 | 47.5% | 81.7% |
-| 0.9 | 1511 | 100.0% | 0 | 0 | 75.8% | 53.3% |
-| 0.95 | 964 | 100.0% | 0 | 0 | 100.0% | 29.2% |
+| 0.5 ← recommended | 1656 | 99.3% | 12 | 3 | 31.7% | 97.5% |
+| 0.55 | 1656 | 99.3% | 12 | 3 | 31.7% | 97.5% |
+| 0.6 | 1656 | 99.3% | 12 | 3 | 31.7% | 97.5% |
+| 0.65 | 1652 | 99.3% | 12 | 3 | 31.7% | 97.5% |
+| 0.7 | 1652 | 99.3% | 12 | 3 | 31.7% | 97.5% |
+| 0.75 ← current | 1649 | 99.3% | 11 | 3 | 32.5% | 96.7% |
+| 0.8 | 1642 | 99.5% | 9 | 2 | 35.0% | 94.2% |
+| 0.85 | 1607 | 99.6% | 6 | 1 | 46.7% | 82.5% |
+| 0.9 | 1499 | 99.9% | 2 | 0 | 79.2% | 50.0% |
+| 0.95 | 887 | 100.0% | 0 | 0 | 100.0% | 29.2% |
 
 Recommended threshold (lowest with ≥ 98% accuracy at or above): 0.5
-2-fold check: half 1 → 0.5, held-out accuracy 0.9904; half 2 → 0.5, held-out accuracy 0.9952
+2-fold check: half 1 → 0.5, held-out accuracy 0.9916; half 2 → 0.5, held-out accuracy 0.9939
 
-Field accuracy by language/difficulty: en/easy 99.8% (n=425), en/medium 100.0% (n=303), en/hard 99.1% (n=330), hi/easy 99.3% (n=140), hi/medium 98.8% (n=250), hi/hard 98.1% (n=208)
+Field accuracy by language/difficulty: en/easy 100.0% (n=425), en/medium 99.7% (n=303), en/hard 99.4% (n=330), hi/easy 100.0% (n=140), hi/medium 99.6% (n=250), hi/hard 96.2% (n=208)
 
 ### Threshold decision
 
-**Kept at 0.75.** On v2 only 2 files escalate for low confidence alone, and lowering to 0.5 would let 2 wrong addresses through.
+**Kept at 0.75.** On v2.1 only 3 files escalate for low confidence alone, and lowering to 0.5 would let 1 wrong address through.
 
 The cumulative rule (lowest threshold with ≥ 98% accuracy at or above it) picks 0.5; that pick was reviewed and not adopted.
 
-- **Why the cumulative rule misleads here.** It averages every field at or above the threshold, and 1511 of 1656 fields (91.2%) sit at 0.9 or above, where accuracy is 100.0%. That bucket carries the average, while the buckets below it are 100.0% (0.5–0.7, n=4), 70.0% (0.7–0.8, n=10), 93.1% (0.8–0.9, n=131) accurate.
-- **What lowering to 0.5 would let through.** 9 more fields would pass without escalation, 2 of them wrong: application_form.address 2 wrong of 4, application_form.loan_amount 0 wrong of 4, income_assessment.household_monthly_income 0 wrong of 1.
-- **What still passes at 0.75.** 10 wrong fields are confident enough to pass: application_form.address 8, application_form.applicant_name 1, income_assessment.members 1. Examples: SYN-F003 application_form.address read "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, ज" for "मकान नं. 36, वार्ड 2, ग्राम ढाणी कलां, ज" at 0.85; SYN-F046 application_form.applicant_name read "मनोज माधव" for "मनोज यादव" at 0.85; SYN-F079 application_form.address read "H.No. 9, Ward II, Village Talwandi Sabo," for "H.No. 9, Ward 11, Village Talwandi Sabo," at 0.85.
-- **Trade-off, measured by re-routing.** At 0.5: route accuracy 97.5%, escalation 31.7%, 4 READY files with a silent error. At 0.75: route accuracy 96.7%, escalation 32.5%, 4 READY files with a silent error. Lowering buys fewer escalations at the price of 2 more wrong values reaching the rules unflagged.
+- **Why the cumulative rule misleads here.** It averages every field at or above the threshold, and 1499 of 1656 fields (90.5%) sit at 0.9 or above, where accuracy is 99.9%. That bucket carries the average, while the buckets below it are 100.0% (0.5–0.7, n=4), 70.0% (0.7–0.8, n=10), 95.1% (0.8–0.9, n=143) accurate.
+- **What lowering to 0.5 would let through.** 7 more fields would pass without escalation, 1 of them wrong: application_form.address 1 wrong of 1, application_form.loan_amount 0 wrong of 3, income_assessment.household_monthly_income 0 wrong of 2, passbook.monthly_inflows 0 wrong of 1.
+- **What still passes at 0.75.** 11 wrong fields are confident enough to pass: application_form.address 8, application_form.applicant_name 3. Examples: SYN-F041 application_form.applicant_name read "फूलमनी उराव" for "फूलमनी उरांव" at 0.90; SYN-F068 application_form.address read "H.No. 231, Ward I, Village Kandhar, Dist" for "H.No. 231, Ward 1, Village Kandhar, Dist" at 0.90; SYN-F079 application_form.address read "H.No. 9, Ward II, Village Talwandi Sabo," for "H.No. 9, Ward 11, Village Talwandi Sabo," at 0.88.
+- **Trade-off, measured by re-routing.** At 0.5: route accuracy 97.5%, escalation 31.7%, 3 READY files with a silent error. At 0.75: route accuracy 96.7%, escalation 32.5%, 3 READY files with a silent error. Lowering buys fewer escalations at the price of 1 more wrong values reaching the rules unflagged.
 
 ## Failure analysis: haiku
 
-Failure analysis: 4 wrong routes; items {'wrong_route': 4, 'false_flag': 2, 'missed_defect': 2}
+Failure analysis: 4 wrong routes; items {'wrong_route': 4, 'missed_defect': 3, 'false_flag': 3}
 
 | Cause | Items | Wrong routes | Example |
 |---|---|---|---|
-| Extraction miss on a hard scan | 1 | 1 | SYN-F100 wrong_route RETURN→ESCALATE: application_form.address read 'मकान नं. 23S, वार्ड 5, ग्राम हटा, जिला दमोह, मध्य प्रदेश 470197' (conf 0.70), printed 'मकान नं. 235, वार्ड 5, |
-| Extraction miss on a Hindi file | 3 | 1 | SYN-F046 wrong_route READY→ESCALATE: from false_flag D2 |
+| Extraction miss on a hard scan | 7 | 3 | SYN-F041 wrong_route READY→ESCALATE: from false_flag D2 |
+| Extraction miss on a Hindi file | 0 | 0 | – |
 | Extraction miss (other) | 0 | 0 | – |
-| Rule or cross-check edge case | 1 | 0 | SYN-F107 missed_defect D10: fields read correctly; check did not fire |
-| Over-flagging / over-escalation | 3 | 2 | SYN-F111 wrong_route RETURN→ESCALATE: from false_flag D10 |
+| Rule or cross-check edge case | 2 | 0 | SYN-F026 missed_defect D10: fields read correctly; check did not fire |
+| Over-flagging / over-escalation | 1 | 1 | SYN-F019 wrong_route READY→ESCALATE: low confidence on correctly read fields: passbook.monthly_inflows (confidence 0.70 < threshold 0.75) |
 
 | Language / difficulty | Files | Wrong routes | Missed or false defects | Misread fields |
 |---|---|---|---|---|
-| en/easy | 31 | 0 | 0 | 1/425 |
-| en/medium | 22 | 0 | 0 | 0/303 |
-| en/hard | 24 | 0 | 1 | 3/330 |
-| hi/easy | 10 | 1 | 1 | 1/140 |
-| hi/medium | 18 | 1 | 2 | 3/250 |
-| hi/hard | 15 | 2 | 0 | 4/208 |
+| en/easy | 31 | 0 | 0 | 0/425 |
+| en/medium | 22 | 0 | 0 | 1/303 |
+| en/hard | 24 | 1 | 1 | 2/330 |
+| hi/easy | 10 | 0 | 0 | 0/140 |
+| hi/medium | 18 | 0 | 1 | 1/250 |
+| hi/hard | 15 | 3 | 4 | 8/208 |
 
 ### Wrong in both v1 and v2
 
@@ -407,122 +471,122 @@ Failure analysis: 0 wrong routes; items {}
 | File | Lang / difficulty | Expected | Agent | Expected defects | Flags | ₹ |
 |---|---|---|---|---|---|---|
 | SYN-F001 | en / easy | RETURN | RETURN ✓ | D6 | D6 | 0.224 |
-| SYN-F002 | en / easy | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.234 |
-| SYN-F003 † | hi / hard | READY | READY ✓ |  (D2v trap) | none | 0.223 |
-| SYN-F004 | en / hard | RETURN | RETURN ✓ | D9 | D9 | 0.238 |
-| SYN-F005 | en / easy | RETURN | RETURN ✓ | D6 | D6 | 0.248 |
-| SYN-F006 | hi / hard | RETURN | RETURN ✓ | D5 | D5 | 0.241 |
-| SYN-F007 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.274 |
-| SYN-F008 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.275 |
-| SYN-F009 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.243 |
-| SYN-F010 | en / easy | ESCALATE | ESCALATE ✓ | D2, D4 | D2, D4 | 0.251 |
-| SYN-F011 † | hi / medium | ESCALATE | ESCALATE ✓ | D10 | D10 | 0.236 |
-| SYN-F012 † | en / easy | ESCALATE | ESCALATE ✓ | D10 | D10, LOW_CONF | 0.210 |
-| SYN-F013 † | en / easy | READY | READY ✓ | none | none | 0.216 |
-| SYN-F014 | hi / hard | READY | READY ✓ | none | none | 0.273 |
-| SYN-F015 | hi / medium | RETURN | RETURN ✓ | D1, D6 | D1, D6 | 0.216 |
-| SYN-F016 | en / medium | RETURN | RETURN ✓ | D9 | D9 | 0.257 |
-| SYN-F017 | hi / hard | ESCALATE | ESCALATE ✓ | D6, D10 | D10, D6 | 0.254 |
-| SYN-F018 | en / hard | ESCALATE | ESCALATE ✓ | D8, D10 | D10, D8, LOW_CONF | 0.225 |
-| SYN-F019 | en / hard | READY | READY ✓ | none | none | 0.261 |
-| SYN-F020 | en / medium | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.229 |
-| SYN-F021 | en / medium | READY | READY ✓ | none | none | 0.227 |
-| SYN-F022 | en / medium | READY | READY ✓ | none | none | 0.221 |
-| SYN-F023 † | en / hard | RETURN | RETURN ✓ | D5 | D5 | 0.257 |
-| SYN-F024 | en / easy | RETURN | RETURN ✓ | D1 | D1 | 0.195 |
-| SYN-F025 | en / easy | READY | READY ✓ | none | none | 0.221 |
-| SYN-F026 | hi / medium | ESCALATE | ESCALATE ✓ | D10 | D10 | 0.269 |
-| SYN-F027 | en / medium | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.224 |
-| SYN-F028 | en / easy | RETURN | RETURN ✓ | D7 | D7 | 0.218 |
+| SYN-F002 | en / easy | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.233 |
+| SYN-F003 † | hi / hard | READY | READY ✓ |  (D2v trap) | none | 0.231 |
+| SYN-F004 | en / hard | RETURN | RETURN ✓ | D9 | D9 | 0.253 |
+| SYN-F005 | en / easy | RETURN | RETURN ✓ | D6 | D6 | 0.247 |
+| SYN-F006 | hi / hard | RETURN | RETURN ✓ | D5 | D5 | 0.258 |
+| SYN-F007 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.275 |
+| SYN-F008 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.278 |
+| SYN-F009 | en / hard | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.255 |
+| SYN-F010 | en / easy | ESCALATE | ESCALATE ✓ | D2, D4 | D2, D4 | 0.241 |
+| SYN-F011 † | hi / medium | ESCALATE | ESCALATE ✓ | D10 | D10 | 0.233 |
+| SYN-F012 † | en / easy | ESCALATE | ESCALATE ✓ | D10 | D10, LOW_CONF | 0.208 |
+| SYN-F013 † | en / easy | READY | READY ✓ | none | none | 0.222 |
+| SYN-F014 | hi / hard | READY | READY ✓ | none | none | 0.281 |
+| SYN-F015 | hi / medium | RETURN | RETURN ✓ | D1, D6 | D1, D6 | 0.205 |
+| SYN-F016 | en / medium | RETURN | RETURN ✓ | D9 | D9 | 0.264 |
+| SYN-F017 | hi / hard | ESCALATE | ESCALATE ✓ | D6, D10 | D10, D6 | 0.265 |
+| SYN-F018 | en / hard | ESCALATE | ESCALATE ✓ | D8, D10 | D10, D8 | 0.229 |
+| SYN-F019 | en / hard | READY | ESCALATE ✗ | none | LOW_CONF | 0.259 |
+| SYN-F020 | en / medium | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.237 |
+| SYN-F021 | en / medium | READY | READY ✓ | none | none | 0.230 |
+| SYN-F022 | en / medium | READY | READY ✓ | none | none | 0.222 |
+| SYN-F023 † | en / hard | RETURN | RETURN ✓ | D5 | D5 | 0.268 |
+| SYN-F024 | en / easy | RETURN | RETURN ✓ | D1 | D1 | 0.198 |
+| SYN-F025 | en / easy | READY | READY ✓ | none | none | 0.218 |
+| SYN-F026 | hi / medium | ESCALATE | ESCALATE ✓ | D10 | LOW_CONF | 0.263 |
+| SYN-F027 | en / medium | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.223 |
+| SYN-F028 | en / easy | RETURN | RETURN ✓ | D7 | D7 | 0.220 |
 | SYN-F029 | en / medium | ESCALATE | ESCALATE ✓ | D2, D4 | D2, D4 | 0.217 |
 | SYN-F030 | hi / hard | RETURN | RETURN ✓ | D7 | D7 | 0.259 |
-| SYN-F031 | en / easy | ESCALATE | ESCALATE ✓ | D1, D3 | D1, D3 | 0.139 |
-| SYN-F032 | en / medium | READY | READY ✓ |  (D2v trap) | none | 0.224 |
-| SYN-F033 | en / easy | READY | READY ✓ | none | none | 0.257 |
-| SYN-F034 | en / medium | RETURN | RETURN ✓ | D5 | D5 | 0.258 |
+| SYN-F031 | en / easy | ESCALATE | ESCALATE ✓ | D1, D3 | D1, D3 | 0.134 |
+| SYN-F032 | en / medium | READY | READY ✓ |  (D2v trap) | none | 0.231 |
+| SYN-F033 | en / easy | READY | READY ✓ | none | none | 0.255 |
+| SYN-F034 | en / medium | RETURN | RETURN ✓ | D5 | D5 | 0.261 |
 | SYN-F035 | en / medium | READY | READY ✓ | none | none | 0.225 |
-| SYN-F036 | en / medium | READY | READY ✓ |  (D2v trap) | none | 0.251 |
-| SYN-F037 | hi / medium | ESCALATE | ESCALATE ✓ | D8, D9 | D8, D9 | 0.214 |
-| SYN-F038 | en / hard | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.253 |
-| SYN-F039 | en / hard | RETURN | RETURN ✓ | D1 | D1 | 0.197 |
-| SYN-F040 | en / medium | RETURN | RETURN ✓ | D1 | D1 | 0.195 |
-| SYN-F041 | hi / hard | READY | READY ✓ | none | none | 0.281 |
-| SYN-F042 | en / easy | READY | READY ✓ | none | none | 0.248 |
-| SYN-F043 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.265 |
-| SYN-F044 | en / easy | RETURN | RETURN ✓ | D4 | D4 | 0.264 |
-| SYN-F045 | en / hard | RETURN | RETURN ✓ | D6 | D6 | 0.243 |
-| SYN-F046 | hi / medium | READY | ESCALATE ✗ |  (D2v trap) | D2 | 0.246 |
-| SYN-F047 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.261 |
-| SYN-F048 | en / hard | READY | READY ✓ | none | none | 0.220 |
-| SYN-F049 | hi / medium | RETURN | RETURN ✓ | D4, D9 | D4, D9 | 0.232 |
-| SYN-F050 | en / hard | READY | READY ✓ | none | none | 0.269 |
-| SYN-F051 | hi / medium | RETURN | RETURN ✓ | D3, D7 | D3, D7 | 0.246 |
-| SYN-F052 | hi / medium | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.246 |
-| SYN-F053 | en / medium | RETURN | RETURN ✓ | D1, D6 | D1, D6 | 0.242 |
-| SYN-F054 | hi / hard | READY | READY ✓ | none | none | 0.243 |
-| SYN-F055 | hi / easy | READY | READY ✓ | none | none | 0.227 |
-| SYN-F056 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.231 |
-| SYN-F057 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.255 |
-| SYN-F058 | hi / easy | READY | READY ✓ | none | none | 0.231 |
-| SYN-F059 | en / easy | READY | READY ✓ | none | none | 0.247 |
-| SYN-F060 | hi / easy | READY | READY ✓ | none | none | 0.251 |
-| SYN-F061 | en / easy | ESCALATE | ESCALATE ✓ | D8, D9 | D8, D9 | 0.211 |
-| SYN-F062 | hi / hard | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.238 |
-| SYN-F063 | en / easy | RETURN | RETURN ✓ | D3 | D3 | 0.238 |
-| SYN-F064 | en / medium | READY | READY ✓ | none | none | 0.246 |
-| SYN-F065 | en / medium | RETURN | RETURN ✓ | D7 | D7 | 0.240 |
-| SYN-F066 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.250 |
-| SYN-F067 | hi / medium | READY | READY ✓ | none | none | 0.218 |
-| SYN-F068 | en / medium | RETURN | RETURN ✓ | D7 | D7 | 0.240 |
-| SYN-F069 | en / hard | RETURN | RETURN ✓ | D1, D4 | D1, D4 | 0.181 |
-| SYN-F070 | en / easy | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.227 |
-| SYN-F071 | hi / medium | READY | READY ✓ | none | none | 0.202 |
-| SYN-F072 | en / medium | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.237 |
-| SYN-F073 | en / hard | RETURN | RETURN ✓ | D5 | D5 | 0.219 |
-| SYN-F074 | en / medium | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.240 |
-| SYN-F075 | hi / hard | READY | READY ✓ | none | none | 0.275 |
-| SYN-F076 | en / easy | READY | READY ✓ | none | none | 0.227 |
-| SYN-F077 | en / medium | RETURN | RETURN ✓ | D4 | D4 | 0.212 |
-| SYN-F078 | hi / easy | ESCALATE | ESCALATE ✓ | D3, D5 | D3, D5, LOW_CONF | 0.256 |
-| SYN-F079 | en / hard | RETURN | RETURN ✓ | D9 | D9 | 0.219 |
-| SYN-F080 | hi / medium | READY | READY ✓ | none | none | 0.278 |
-| SYN-F081 | en / hard | RETURN | RETURN ✓ | D3, D7 | D3, D7 | 0.265 |
-| SYN-F082 | hi / medium | ESCALATE | ESCALATE ✓ | D10, D11 | D10, LOW_CONF | 0.222 |
-| SYN-F083 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.222 |
-| SYN-F084 | hi / easy | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.254 |
-| SYN-F085 | en / medium | READY | READY ✓ | none | none | 0.236 |
-| SYN-F086 | hi / medium | READY | READY ✓ | none | none | 0.264 |
-| SYN-F087 | hi / hard | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.221 |
-| SYN-F088 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.240 |
-| SYN-F089 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.258 |
-| SYN-F090 | hi / easy | READY | READY ✓ |  (D2v trap) | none | 0.239 |
-| SYN-F091 | en / easy | ESCALATE | ESCALATE ✓ | D1, D11 | D1, D11 | 0.193 |
-| SYN-F092 | en / easy | RETURN | RETURN ✓ | D5 | D5 | 0.252 |
+| SYN-F036 | en / medium | READY | READY ✓ |  (D2v trap) | none | 0.252 |
+| SYN-F037 | hi / medium | ESCALATE | ESCALATE ✓ | D8, D9 | D8, D9 | 0.221 |
+| SYN-F038 | en / hard | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.243 |
+| SYN-F039 | en / hard | RETURN | RETURN ✓ | D1 | D1 | 0.214 |
+| SYN-F040 | en / medium | RETURN | RETURN ✓ | D1 | D1 | 0.190 |
+| SYN-F041 | hi / hard | READY | ESCALATE ✗ | none | D2 | 0.291 |
+| SYN-F042 | en / easy | READY | READY ✓ | none | none | 0.247 |
+| SYN-F043 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.262 |
+| SYN-F044 | en / easy | RETURN | RETURN ✓ | D4 | D4 | 0.266 |
+| SYN-F045 | en / hard | RETURN | RETURN ✓ | D6 | D6 | 0.237 |
+| SYN-F046 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.255 |
+| SYN-F047 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.257 |
+| SYN-F048 | en / hard | READY | READY ✓ | none | none | 0.225 |
+| SYN-F049 | hi / medium | RETURN | RETURN ✓ | D4, D9 | D4, D9 | 0.230 |
+| SYN-F050 | en / hard | READY | READY ✓ | none | none | 0.262 |
+| SYN-F051 | hi / medium | RETURN | RETURN ✓ | D3, D7 | D3, D7 | 0.250 |
+| SYN-F052 | hi / medium | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.244 |
+| SYN-F053 | en / medium | RETURN | RETURN ✓ | D1, D6 | D1, D6 | 0.245 |
+| SYN-F054 | hi / hard | READY | READY ✓ | none | none | 0.254 |
+| SYN-F055 | hi / easy | READY | READY ✓ | none | none | 0.223 |
+| SYN-F056 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.221 |
+| SYN-F057 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.262 |
+| SYN-F058 | hi / easy | READY | READY ✓ | none | none | 0.236 |
+| SYN-F059 | en / easy | READY | READY ✓ | none | none | 0.250 |
+| SYN-F060 | hi / easy | READY | READY ✓ | none | none | 0.241 |
+| SYN-F061 | en / easy | ESCALATE | ESCALATE ✓ | D8, D9 | D8, D9 | 0.217 |
+| SYN-F062 | hi / hard | ESCALATE | ESCALATE ✓ | D11 | LOW_CONF | 0.240 |
+| SYN-F063 | en / easy | RETURN | RETURN ✓ | D3 | D3 | 0.233 |
+| SYN-F064 | en / medium | READY | READY ✓ | none | none | 0.242 |
+| SYN-F065 | en / medium | RETURN | RETURN ✓ | D7 | D7 | 0.243 |
+| SYN-F066 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.249 |
+| SYN-F067 | hi / medium | READY | READY ✓ | none | none | 0.219 |
+| SYN-F068 | en / medium | RETURN | RETURN ✓ | D7 | D7 | 0.241 |
+| SYN-F069 | en / hard | RETURN | RETURN ✓ | D1, D4 | D1, D4 | 0.192 |
+| SYN-F070 | en / easy | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.226 |
+| SYN-F071 | hi / medium | READY | READY ✓ | none | none | 0.213 |
+| SYN-F072 | en / medium | ESCALATE | ESCALATE ✓ | D11 | D11 | 0.238 |
+| SYN-F073 | en / hard | RETURN | RETURN ✓ | D5 | D5 | 0.236 |
+| SYN-F074 | en / medium | ESCALATE | ESCALATE ✓ | D8 | D8 | 0.238 |
+| SYN-F075 | hi / hard | READY | READY ✓ | none | none | 0.271 |
+| SYN-F076 | en / easy | READY | READY ✓ | none | none | 0.230 |
+| SYN-F077 | en / medium | RETURN | RETURN ✓ | D4 | D4 | 0.215 |
+| SYN-F078 | hi / easy | ESCALATE | ESCALATE ✓ | D3, D5 | D3, D5 | 0.258 |
+| SYN-F079 | en / hard | RETURN | RETURN ✓ | D9 | D9 | 0.213 |
+| SYN-F080 | hi / medium | READY | READY ✓ | none | none | 0.285 |
+| SYN-F081 | en / hard | RETURN | RETURN ✓ | D3, D7 | D3, D7 | 0.266 |
+| SYN-F082 | hi / medium | ESCALATE | ESCALATE ✓ | D10, D11 | D10, D11 | 0.227 |
+| SYN-F083 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.219 |
+| SYN-F084 | hi / easy | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.248 |
+| SYN-F085 | en / medium | READY | READY ✓ | none | none | 0.235 |
+| SYN-F086 | hi / medium | READY | READY ✓ | none | none | 0.266 |
+| SYN-F087 | hi / hard | ESCALATE | ESCALATE ✓ | D2, D3 | D2, D3 | 0.229 |
+| SYN-F088 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.247 |
+| SYN-F089 | en / easy | READY | READY ✓ |  (D2v trap) | none | 0.255 |
+| SYN-F090 | hi / easy | READY | READY ✓ |  (D2v trap) | none | 0.231 |
+| SYN-F091 | en / easy | ESCALATE | ESCALATE ✓ | D1, D11 | D1, D11 | 0.191 |
+| SYN-F092 | en / easy | RETURN | RETURN ✓ | D5 | D5 | 0.248 |
 | SYN-F093 | en / easy | READY | READY ✓ | none | none | 0.268 |
 | SYN-F094 | en / easy | RETURN | RETURN ✓ | D5 | D5 | 0.261 |
 | SYN-F095 | hi / hard | READY | READY ✓ | none | none | 0.280 |
 | SYN-F096 | en / easy | RETURN | RETURN ✓ | D7, D9 | D7, D9 | 0.216 |
-| SYN-F097 | en / easy | RETURN | RETURN ✓ | D7 | D7 | 0.265 |
-| SYN-F098 | hi / easy | RETURN | RETURN ✓ | D9 | D9 | 0.237 |
-| SYN-F099 | en / medium | RETURN | RETURN ✓ | D6 | D6 | 0.220 |
-| SYN-F100 | hi / hard | RETURN | ESCALATE ✗ | D4 | D4, LOW_CONF | 0.243 |
-| SYN-F101 | en / easy | READY | READY ✓ | none | none | 0.252 |
-| SYN-F102 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.221 |
-| SYN-F103 | hi / medium | RETURN | RETURN ✓ | D6 | D6 | 0.238 |
+| SYN-F097 | en / easy | RETURN | RETURN ✓ | D7 | D7 | 0.260 |
+| SYN-F098 | hi / easy | RETURN | RETURN ✓ | D9 | D9 | 0.236 |
+| SYN-F099 | en / medium | RETURN | RETURN ✓ | D6 | D6 | 0.227 |
+| SYN-F100 | hi / hard | RETURN | RETURN ✓ | D4 | D4 | 0.260 |
+| SYN-F101 | en / easy | READY | READY ✓ | none | none | 0.244 |
+| SYN-F102 | hi / medium | READY | READY ✓ |  (D2v trap) | none | 0.222 |
+| SYN-F103 | hi / medium | RETURN | RETURN ✓ | D6 | D6 | 0.233 |
 | SYN-F104 | hi / easy | READY | READY ✓ |  (D2v trap) | none | 0.271 |
-| SYN-F105 | hi / easy | READY | READY ✓ |  (D2v trap) | none | 0.271 |
-| SYN-F106 | en / hard | ESCALATE | ESCALATE ✓ | D9, D11 | D11, D9 | 0.229 |
-| SYN-F107 | en / hard | ESCALATE | ESCALATE ✓ | D10, D11 | D11, LOW_CONF | 0.221 |
-| SYN-F108 | hi / hard | RETURN | RETURN ✓ | D1, D7 | D1, D7 | 0.185 |
-| SYN-F109 | en / easy | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.222 |
-| SYN-F110 | en / medium | READY | READY ✓ | none | none | 0.254 |
-| SYN-F111 | hi / easy | RETURN | ESCALATE ✗ | D5, D6 | D10, D5, D6 | 0.235 |
-| SYN-F112 | hi / medium | ESCALATE | ESCALATE ✓ | D3 | D3 | 0.248 |
-| SYN-F113 | en / hard | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.240 |
-| SYN-F114 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.280 |
-| SYN-F115 | en / easy | ESCALATE | ESCALATE ✓ | D8, D10 | D10, D8, LOW_CONF | 0.259 |
-| SYN-F116 | en / hard | READY | READY ✓ | none | none | 0.233 |
-| SYN-F117 | hi / hard | READY | ESCALATE ✗ | none | LOW_CONF | 0.223 |
-| SYN-F118 | hi / hard | RETURN | RETURN ✓ | D4 | D4 | 0.263 |
-| SYN-F119 | en / easy | ESCALATE | ESCALATE ✓ | D4, D10 | D10, D4, LOW_CONF | 0.276 |
-| SYN-F120 | en / medium | ESCALATE | ESCALATE ✓ | D5, D11 | D11, D5 | 0.234 |
+| SYN-F105 | hi / easy | READY | READY ✓ |  (D2v trap) | none | 0.259 |
+| SYN-F106 | en / hard | ESCALATE | ESCALATE ✓ | D9, D11 | D11, D9 | 0.216 |
+| SYN-F107 | en / hard | ESCALATE | ESCALATE ✓ | D10, D11 | D11, LOW_CONF | 0.225 |
+| SYN-F108 | hi / hard | RETURN | RETURN ✓ | D1, D7 | D1, D7 | 0.180 |
+| SYN-F109 | en / easy | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.227 |
+| SYN-F110 | en / medium | READY | READY ✓ | none | none | 0.246 |
+| SYN-F111 | hi / easy | RETURN | RETURN ✓ | D5, D6 | D5, D6 | 0.226 |
+| SYN-F112 | hi / medium | ESCALATE | ESCALATE ✓ | D3 | D3 | 0.245 |
+| SYN-F113 | en / hard | ESCALATE | ESCALATE ✓ | D2 | D2 | 0.242 |
+| SYN-F114 | en / hard | READY | READY ✓ |  (D2v trap) | none | 0.287 |
+| SYN-F115 | en / easy | ESCALATE | ESCALATE ✓ | D8, D10 | D10, D8, LOW_CONF | 0.269 |
+| SYN-F116 | en / hard | READY | READY ✓ | none | none | 0.231 |
+| SYN-F117 | hi / hard | READY | ESCALATE ✗ | none | D2 | 0.232 |
+| SYN-F118 | hi / hard | RETURN | ESCALATE ✗ | D4 | D2, D4 | 0.266 |
+| SYN-F119 | en / easy | ESCALATE | ESCALATE ✓ | D4, D10 | D10, D4, LOW_CONF | 0.271 |
+| SYN-F120 | en / medium | ESCALATE | ESCALATE ✓ | D5, D11 | D11, D5 | 0.246 |

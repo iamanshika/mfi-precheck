@@ -59,7 +59,7 @@ def _docs_limited(run_dir: Path) -> list[str] | None:
 
 
 def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None, sonnet_live: Path | None,
-          version: str, v1_batch: Path | None = None) -> dict:
+          version: str, v1_batch: Path | None = None, v2_batch: Path | None = None) -> dict:
     if docs := _docs_limited(haiku_batch):
         raise SystemExit(f"refusing: {haiku_batch} read only {docs}; its routes are not file-level metrics")
     hb = load_results(haiku_batch)
@@ -86,7 +86,12 @@ def build(haiku_batch: Path, haiku_live: Path | None, sonnet_batch: Path | None,
     if v1_batch:
         v1 = load_results(v1_batch)
         runs["v1_haiku_batch"] = _run_meta(v1_batch, v1)
-        report["v1_vs_v2"] = compare.compare(v1, hb)
+        v2 = hb
+        if v2_batch:  # the headline is a later version: v1 → v2 from the v2 run, then v2 → headline
+            v2 = load_results(v2_batch)
+            runs["v2_haiku_batch"] = _run_meta(v2_batch, v2)
+            report["v2_vs_head"] = compare.compare(v2, hb)
+        report["v1_vs_v2"] = compare.compare(v1, v2)
     hl: list[RunResult] = []
     if haiku_live:
         hl = load_results(haiku_live)
@@ -179,13 +184,15 @@ def render_md(rep: dict) -> str:
                        f"{dc['seconds_per_page']['median']}s per page (max {dc['seconds_per_page']['max']}s, "
                        f"{dc['seconds_per_page']['pages']} pages); a file's pages are extracted in parallel. "
                        "No new live run was made.")
+    if "v2_vs_head" in rep:
+        out += render_v2_head(rep)
     if "v1_vs_v2" in rep:
         out += render_v1_v2(rep)
     if comp := rep.get("comparison"):
         if "haiku" in comp:
             sonnet_pre = rep["runs"].get("sonnet_batch", {}).get("preprocess", [])
             haiku_pre = rep["runs"]["haiku_batch"]["preprocess"]
-            note = (f" (Haiku {', '.join(haiku_pre)}; Sonnet v1, {', '.join(sonnet_pre)})"
+            note = (f" (Haiku {', '.join(haiku_pre)}; Sonnet {', '.join(sonnet_pre)})"
                     if sonnet_pre != haiku_pre else "")
             out += ["", f"## Haiku vs Sonnet on the same {len(comp['files'])} files{note}", "",
                     "The question: once the input is fixed, does Sonnet still add value at its cost?", "",
@@ -256,9 +263,46 @@ def render_md(rep: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def render_v2_head(rep: dict) -> list[str]:
+    c, head = rep["v2_vs_head"], rep["version"]
+    v2, hd = rep["runs"]["v2_haiku_batch"], rep["runs"]["haiku_batch"]
+    rr = rep["offline"].get("reread_regressions") or {}
+    out = ["", f"## v2 → {head}: deskew the passbook only", "",
+           f"v2: `{v2['dir']}` (preprocess {', '.join(v2['preprocess'])}). {head}: `{hd['dir']}` (preprocess "
+           f"{', '.join(hd['preprocess'])}). This choice is informed by eval results.", ""]
+    if rr:
+        n = rr["reads_per_arm"]
+        same = rr.get("v2_1_same_request_as_scanned", {})
+        out += [f"- **Deskew softened handwriting on some forms.** On the {len(rr['pages'])} pages where a field "
+                f"went right → wrong in v2, re-reads were right {rr['right']['as scanned (v1)']}/{n} times as "
+                f"scanned and {rr['right']['deskewed (v2)']}/{n} deskewed. Those pages were selected because v2 got "
+                "them wrong, so this overstates the general effect (see the v1 → v2 field table).",
+                f"- **{head} limits deskew to the passbook**, where row drift occurs; every other page is sent as "
+                "scanned.",
+                f"- **No re-read was needed for {head}:** its request for each of those pages is byte-identical to "
+                f"the as-scanned request ({sum(same.values())}/{len(same)} pages, checked offline), so a re-read "
+                "would only resample the as-scanned arm."]
+    fl = c["route_flips"]
+    v1v2 = rep.get("v1_vs_v2", {}).get("route_flips", {})
+    fixed_by_deskew = {x["file_id"] for x in v1v2.get("wrong_to_right", [])}
+
+    def files(xs):
+        return ", ".join(f"{x['file_id']} ({x['language']}/{x['difficulty']}, expected {x['expected']})" for x in xs)
+    if fl["wrong_to_right"] or fl["right_to_wrong"]:
+        lost = [x for x in fl["right_to_wrong"] if x["file_id"] in fixed_by_deskew]
+        out += ["", f"**Routes that changed, v2 → {head}.** Fixed: {files(fl['wrong_to_right']) or 'none'}. "
+                    f"Broken: {files(fl['right_to_wrong']) or 'none'}."
+                + (f" {len(lost)} of the broken files were wrong in v1 too and right in v2: deskewing their forms "
+                   f"had fixed them, and {head} sends those forms as scanned again. So deskewing the forms helps some "
+                   "pages and hurts others; the re-read (v1 → v2 section, below) tested only pages it hurt."
+                   if lost else "")]
+    out += ["", compare.render(c, "v2", head)]
+    return out
+
+
 def render_v1_v2(rep: dict) -> list[str]:
     c = rep["v1_vs_v2"]
-    v1, v2 = rep["runs"]["v1_haiku_batch"], rep["runs"]["haiku_batch"]
+    v1, v2 = rep["runs"]["v1_haiku_batch"], rep["runs"].get("v2_haiku_batch", rep["runs"]["haiku_batch"])
     out = ["", f"## v1 → v2: Haiku, {c['files']} files", "",
            f"v1: `{v1['dir']}` (preprocess {', '.join(v1['preprocess'])}). "
            f"v2: `{v2['dir']}` (preprocess {', '.join(v2['preprocess'])}). Same prompt, model, effort and rules; "
@@ -347,6 +391,13 @@ def render_options(o: dict) -> list[str]:
                 + ". Rows that drift are not fixed by more pixels, which confirms skew as the root cause. "
                 "v2 ships deskew only."]
     out += ["", "## Options evaluated, not shipped", ""]
+    rr = o.get("reread_regressions") or {}
+    if (g := rr.get("right", {}).get("gentle deskew (option ii)")) is not None:
+        n = rr["reads_per_arm"]
+        out.append(f"- **Gentler re-sampling for deskew (option ii: rotate at 2×, scale back with LANCZOS).** On the "
+                   f"{len(rr['pages'])} regressed pages: right {g}/{n} against {rr['right']['deskewed (v2)']}/{n} "
+                   f"with plain deskew and {rr['right']['as scanned (v1)']}/{n} as scanned. Softer, but the harm to "
+                   "handwriting remains, so deskew is scoped to the passbook instead.")
     if pa := o.get("passbook_arms"):
         tot, t = pa["passbook_reading"], pa["tokens_per_passbook_request"]
         hr, dk = tot["high-res + deskew"]["total"], tot["deskew only"]["total"]
@@ -415,7 +466,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--haiku-live", type=Path)
     parser.add_argument("--sonnet-batch", type=Path)
     parser.add_argument("--sonnet-live", type=Path)
-    parser.add_argument("--v1-batch", type=Path, help="the previous version's Haiku batch run, for v1 vs v2")
+    parser.add_argument("--v1-batch", type=Path, help="the v1 Haiku batch run, for v1 vs v2")
+    parser.add_argument("--v2-batch", type=Path,
+                        help="the v2 Haiku batch run, when the headline is a later version (adds v2 → headline)")
     parser.add_argument("--snapshot", metavar="VERSION", help="copy report.* to report_<VERSION>.* and exit")
     args = parser.parse_args(argv)
     if args.snapshot:
@@ -424,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.haiku_batch:
         parser.error("--haiku-batch is required")
     rep = build(args.haiku_batch, args.haiku_live, args.sonnet_batch, args.sonnet_live, args.version,
-                v1_batch=args.v1_batch)
+                v1_batch=args.v1_batch, v2_batch=args.v2_batch)
     REPORT_JSON.write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     REPORT_MD.write_text(render_md(rep), encoding="utf-8")
     print(f"wrote {REPORT_JSON} and {REPORT_MD}")

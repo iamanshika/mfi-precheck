@@ -1,0 +1,604 @@
+{
+  "run_id": "20261028T142031352545Z_SYN-F082_claude-haiku-5-5",
+  "file_id": "SYN-F082",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.352545Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24593,
+    "output_tokens": 4677,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002399",
+  "cost_inr": "0.2274",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5418,
+        "output_tokens": 1267,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0557",
+      "request_id": "msg_011CgUn8NPzbKiRp6QsZ3reK",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 179,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0258",
+      "request_id": "msg_011CgUn8MApqWJdt5rPDEDGJ",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0263",
+      "request_id": "msg_011CgUn8K4a6WwCV7KmjqBNH",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2096,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0738",
+      "request_id": "msg_011CgUn8TyMM4nuCCWFbzxHV",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.55
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 936,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0458",
+      "request_id": "msg_011CgUn8LE2Lewne9TSNTBpK",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F082",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "रेखा निषाद",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name row",
+            "raw_text": "रेखा निषाद"
+          },
+          "dob": {
+            "value": "1987-02-15",
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth row",
+            "raw_text": "15/02/1987"
+          },
+          "address": {
+            "value": "मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+            "confidence": 0.8,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address row (two lines)",
+            "raw_text": "मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185"
+          },
+          "loan_amount": {
+            "value": 31000,
+            "confidence": 0.8,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 31,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant signature / thumb impression box (left)",
+            "raw_text": "thumb impression"
+          }
+        },
+        "observations": [
+          {
+            "kind": "overwritten_digit",
+            "field": "loan_amount",
+            "description": "The digit '1' in the handwritten amount '31,000' looks heavier and darker than the surrounding digits, which may indicate it was written over another digit.",
+            "confidence": 0.4
+          }
+        ],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Rekha Nishad",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "name field, centre of card",
+            "raw_text": "Rekha Nishad"
+          },
+          "dob": {
+            "value": "1987-02-15",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "date of birth field, centre of card",
+            "raw_text": "15/02/1987"
+          },
+          "id_number": {
+            "value": "SYN-23746505",
+            "confidence": 0.97,
+            "source_doc": "identity",
+            "source_hint": "large number at bottom of card",
+            "raw_text": "SYN-23746505"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Rekha Nishad",
+            "confidence": 0.97,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name field, top of details box",
+            "raw_text": "Rekha Nishad"
+          },
+          "address": {
+            "value": "H.No. 155, Ward 1, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273",
+            "confidence": 0.96,
+            "source_doc": "address_proof",
+            "source_hint": "supply address field, details box",
+            "raw_text": "H.No. 155, Ward 1, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Rekha Nishad",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder field",
+            "raw_text": "Rekha Nishad"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-07-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 1490,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-05",
+                "particulars": "UPI/DR",
+                "withdrawal": 1390,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-15",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 3690,
+                "balance": 3790,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-21",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 6920,
+                "balance": 10710,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-24",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 3070,
+                "balance": 13780,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-06",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2870,
+                "balance": 16650,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-11",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3610,
+                "balance": 20260,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-16",
+                "particulars": "BY CASH DEP",
+                "withdrawal": null,
+                "deposit": 6480,
+                "balance": 26740,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-18",
+                "particulars": "CASH WDL",
+                "withdrawal": 9770,
+                "deposit": null,
+                "balance": 16970,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "UPI/DR",
+                "withdrawal": 4370,
+                "deposit": null,
+                "balance": 12600,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-31",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2490,
+                "balance": 15090,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-07",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 7870,
+                "balance": 22960,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-21",
+                "particulars": "CASH WDL",
+                "withdrawal": 5780,
+                "deposit": null,
+                "balance": 17180,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-25",
+                "particulars": "CASH WDL",
+                "withdrawal": 3300,
+                "deposit": null,
+                "balance": 13880,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-27",
+                "particulars": "ATM WDL",
+                "withdrawal": 5200,
+                "deposit": null,
+                "balance": 8680,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-30",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6800,
+                "balance": 15480,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 14,
+                "deposit": null,
+                "balance": 15466,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              13680,
+              15450,
+              14670
+            ],
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (07/2026: ₹13,680; 08/2026: ₹15,450; 09/2026: ₹14,670)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 17800,
+            "confidence": 0.92,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, Total household monthly income",
+            "raw_text": "₹17,800"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "रेखा निषाद",
+                "relation": "स्वयं",
+                "age": 39,
+                "occupation": "दिहाड़ी मज़दूरी",
+                "monthly_income": 6300
+              },
+              {
+                "name": "अशोक कुमार निषाद",
+                "relation": "जीवनसाथी",
+                "age": 34,
+                "occupation": "किराना दुकान",
+                "monthly_income": 11500
+              },
+              {
+                "name": "दिनेश निषाद",
+                "relation": "भाई-बहन",
+                "age": 42,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "ममता निषाद",
+                "relation": "संतान",
+                "age": 16,
+                "occupation": null,
+                "monthly_income": 0
+              },
+              {
+                "name": "सुरेश निषाद",
+                "relation": "संतान",
+                "age": 4,
+                "occupation": null,
+                "monthly_income": 0
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F082",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D11",
+        "rule_id": "X-ADDR",
+        "severity": "escalate",
+        "message": "The address proof is for a different address from the application form.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "address",
+            "value": "मकान नं. 155, वार्ड 1, ग्राम कुर्सी, जिला बाराबंकी, उत्तर प्रदेश 225185",
+            "detail": "PIN 225185 vs 225273"
+          },
+          {
+            "source_doc": "address_proof",
+            "field": "address",
+            "value": "H.No. 155, Ward 1, Vill- Haripur, Dist- Barabanki, Uttar Pradesh - 225273",
+            "detail": "PIN 225185 vs 225273"
+          }
+        ]
+      },
+      {
+        "code": "D10",
+        "rule_id": "X-LOAN-AMT",
+        "severity": "escalate",
+        "message": "The loan amount on the application form (₹31,000) differs from the lender's system record (₹30,000); check for alteration.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "loan_amount",
+            "value": "₹31,000",
+            "detail": "section 2, loan amount box; model confidence 0.80"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹30,000",
+            "detail": "lender system record"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [],
+    "needs_human_because": [
+      "The address proof is for a different address from the application form.",
+      "The loan amount on the application form (₹31,000) differs from the lender's system record (₹30,000); check for alteration."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": true,
+        "computed": "₹2,13,600",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹2,13,600 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹17,800",
+            "detail": "₹17,800/month × 12 = ₹2,13,600/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹1,971.67/month (11.1%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹1,971.67, 11.1% of household income of ₹17,800; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹910",
+            "detail": "This loan: ₹910 fortnightly × 26/12 = ₹1,971.67/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹17,800",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹30,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹30,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹30,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "39 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 39 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1987-02-15",
+            "detail": "age on 2026-10-07: 39"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "18.0%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹17,800/month but passbook inflows average ₹14,600/month (18.0% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹17,800",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹13,680, ₹15,450, ₹14,670",
+            "detail": "mean ₹14,600/month over 3 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": []
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01GMn5fEbpyvGH5geMLx6Yih",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031352545Z_SYN-F082_claude-haiku-5-5.json"
+}

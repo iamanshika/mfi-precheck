@@ -337,8 +337,9 @@ def render_decision(d: dict, target: float) -> str:
     summary = f"**Kept at {kept}.**"
     if d.get("low_conf_only_files") is not None and nl["to"] is not None:
         wrong = {k: v["n"] - v["correct"] for k, v in nl["by_field"].items() if v["n"] - v["correct"]}
-        what = ("addresses" if wrong and all(k.endswith(".address") for k in wrong)
-                else "values (" + ", ".join(wrong) + ")" if wrong else "values")
+        one = sum(wrong.values()) == 1
+        what = (("address" if one else "addresses") if wrong and all(k.endswith(".address") for k in wrong)
+                else ("value" if one else "values") + (" (" + ", ".join(wrong) + ")" if wrong else ""))
         on = f"On {d['version']}" if d.get("version") else "In this run"
         summary += (f" {on} only {d['low_conf_only_files']} files escalate for low confidence alone, and lowering "
                     f"to {nl['to']} would let {sum(wrong.values())} wrong {what} through.")

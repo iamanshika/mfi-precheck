@@ -9,8 +9,10 @@ free count_tokens endpoint (an API call, but not a billed one).
 
 from __future__ import annotations
 
+import json
 import statistics
 from collections import defaultdict
+from datetime import UTC, datetime
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
@@ -154,6 +156,27 @@ def count_input_tokens(client, model: str, paths: dict[DocType, list[Path]], pro
     return out
 
 
+LEDGER_NAME = "adhoc_spend.jsonl"  # billed calls that leave no RunResult (e.g. eval/whatif/reread.py)
+
+
+def record_spend(source: str, usd: Decimal, requests: int, note: str = "",
+                 results_dir: Path = RESULTS_DIR) -> None:
+    """Append an ad-hoc billed call batch to the ledger, so the budget check counts it."""
+    results_dir.mkdir(parents=True, exist_ok=True)
+    entry = {"at": datetime.now(UTC).isoformat(timespec="seconds"), "source": source, "usd": str(usd),
+             "requests": requests, "note": note}
+    with (results_dir / LEDGER_NAME).open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry) + "\n")
+
+
+def ledger_spend(results_dir: Path = RESULTS_DIR) -> Decimal:
+    path = results_dir / LEDGER_NAME
+    if not path.exists():
+        return Decimal(0)
+    return sum((Decimal(json.loads(line)["usd"]) for line in path.read_text(encoding="utf-8").splitlines()
+                if line.strip()), Decimal(0))
+
+
 def spent_so_far(results_dir: Path = RESULTS_DIR) -> Decimal:
-    """Total cost of every eval run result on disk (the Stage 4 budget so far)."""
-    return sum((r.cost_usd for r in _logged_results([results_dir])), Decimal(0))
+    """Total cost of every eval run result on disk plus the ad-hoc ledger (the Stage 4 budget so far)."""
+    return sum((r.cost_usd for r in _logged_results([results_dir])), Decimal(0)) + ledger_spend(results_dir)

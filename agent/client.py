@@ -78,7 +78,7 @@ def _usage(raw: Any) -> TokenUsage:
 def _content(doc_type: DocType, image_path: Path, prompt: Prompt,
              preprocess: str | None = None) -> tuple[list[dict], float | None]:
     """The user message content, and the deskew angle applied to the image."""
-    data, media_type, angle = prepare(image_path, preprocess)
+    data, media_type, angle = prepare(image_path, preprocess, doc_type)
     return [
         _image_block(data, media_type),
         {

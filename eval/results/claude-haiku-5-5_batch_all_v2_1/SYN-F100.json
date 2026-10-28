@@ -1,0 +1,709 @@
+{
+  "run_id": "20261028T142031408132Z_SYN-F100_claude-haiku-5-5",
+  "file_id": "SYN-F100",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T14:20:31.408132Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 24705,
+    "output_tokens": 6025,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.002742",
+  "cost_inr": "0.2599",
+  "documents": [
+    {
+      "doc_type": "application_form",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5474,
+        "output_tokens": 953,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0485",
+      "request_id": "msg_011CgUnB6XM3ESWayv5Y6WNV",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "identity",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 186,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0260",
+      "request_id": "msg_011CgUnAt2GPASTE5Cf6Dhcw",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "address_proof",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 809,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0410",
+      "request_id": "msg_011CgUnB2W16p6zPtM6WZ8kb",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    },
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 3461,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.1061",
+      "request_id": "msg_011CgUnBASEtesqhNsy48NGz",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.7
+    },
+    {
+      "doc_type": "income_assessment",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 4981,
+        "output_tokens": 616,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0382",
+      "request_id": "msg_011CgUnAhXjbX6AzPX1vtALc",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": null
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F100",
+    "documents": {
+      "application_form": {
+        "doc_type": "application_form",
+        "fields": {
+          "applicant_name": {
+            "value": "सावित्री अहिरवार",
+            "confidence": 0.9,
+            "source_doc": "application_form",
+            "source_hint": "section 1, applicant name row",
+            "raw_text": "सावित्री अहिरवार"
+          },
+          "dob": {
+            "value": "1987-10-23",
+            "confidence": 0.92,
+            "source_doc": "application_form",
+            "source_hint": "section 1, date of birth row",
+            "raw_text": "23/10/1987"
+          },
+          "address": {
+            "value": "मकान नं. 235, वार्ड 5, ग्राम हट्टा, जिला दमोह, मध्य प्रदेश 470197",
+            "confidence": 0.85,
+            "source_doc": "application_form",
+            "source_hint": "section 1, residential address row",
+            "raw_text": "मकान नं. 235, वार्ड 5, ग्राम हट्टा, जिला दमोह, मध्य प्रदेश 470197"
+          },
+          "loan_amount": {
+            "value": 70000,
+            "confidence": 0.92,
+            "source_doc": "application_form",
+            "source_hint": "section 2, loan amount box",
+            "raw_text": "₹ 70,000"
+          },
+          "signature_present": {
+            "value": true,
+            "confidence": 0.95,
+            "source_doc": "application_form",
+            "source_hint": "section 4, applicant thumb impression box (left)",
+            "raw_text": "thumb impression"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "identity": {
+        "doc_type": "identity",
+        "fields": {
+          "name": {
+            "value": "Savitri Ahirwar",
+            "confidence": 0.93,
+            "source_doc": "identity",
+            "source_hint": "card body, NAME field",
+            "raw_text": "Savitri Ahirwar"
+          },
+          "dob": {
+            "value": "1987-10-23",
+            "confidence": 0.95,
+            "source_doc": "identity",
+            "source_hint": "card body, DATE OF BIRTH field",
+            "raw_text": "23/10/1987"
+          },
+          "id_number": {
+            "value": "SYN-63160569",
+            "confidence": 0.94,
+            "source_doc": "identity",
+            "source_hint": "bottom centre of card",
+            "raw_text": "SYN-63160569"
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "address_proof": {
+        "doc_type": "address_proof",
+        "fields": {
+          "name": {
+            "value": "Savitri Ahirwar",
+            "confidence": 0.95,
+            "source_doc": "address_proof",
+            "source_hint": "consumer name, top of details box",
+            "raw_text": "Savitri Ahirwar"
+          },
+          "address": {
+            "value": "H.No. 235, Ward 5, Vill- Hatta, Dist- Damoh, Madhya Pradesh - 470197",
+            "confidence": 0.9,
+            "source_doc": "address_proof",
+            "source_hint": "supply address row, details box",
+            "raw_text": "H.No. 235, Ward 5, Vill- Hatta, Dist- Damoh, Madhya Pradesh - 470197"
+          }
+        },
+        "observations": [
+          {
+            "kind": "other",
+            "field": "page",
+            "description": "The bold amount 641 sits on the Electricity duty row, while the Total payable row has no amount in the Amount column. The Pay by line shows ₹ 641. The bold 641 may be misplaced or pasted into that row.",
+            "confidence": 0.4
+          }
+        ],
+        "error": null
+      },
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Savitri Ahirwar",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Savitri Ahirwar"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-05-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 4290,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-03",
+                "particulars": "UPI/DR",
+                "withdrawal": 4190,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-05",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 3170,
+                "balance": 3270,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-07",
+                "particulars": "ATM WDL",
+                "withdrawal": 3170,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-08",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 17150,
+                "balance": 17250,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-17",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 3750,
+                "balance": 21000,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-23",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 7070,
+                "balance": 28070,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-26",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3310,
+                "balance": 31380,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 7370,
+                "balance": 38750,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "ATM WDL",
+                "withdrawal": 3440,
+                "deposit": null,
+                "balance": 35310,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 7610,
+                "balance": 42920,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "CASH WDL",
+                "withdrawal": 9340,
+                "deposit": null,
+                "balance": 33580,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-13",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 7560,
+                "balance": 41140,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 6440,
+                "balance": 47580,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "CASH WDL",
+                "withdrawal": 5010,
+                "deposit": null,
+                "balance": 42570,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "ATM WDL",
+                "withdrawal": 14470,
+                "deposit": null,
+                "balance": 28100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6110,
+                "balance": 34210,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-01",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 7580,
+                "balance": 41790,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "CASH WDL",
+                "withdrawal": 15800,
+                "deposit": null,
+                "balance": 25990,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-12",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 28790,
+                "balance": 54780,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-29",
+                "particulars": "ATM WDL",
+                "withdrawal": 19950,
+                "deposit": null,
+                "balance": 34830,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 12240,
+                "deposit": null,
+                "balance": 22590,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-19",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 17380,
+                "balance": 39970,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-22",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 16920,
+                "balance": 56890,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-27",
+                "particulars": "CASH WDL",
+                "withdrawal": 17000,
+                "deposit": null,
+                "balance": 39890,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-04",
+                "particulars": "UPI/DR",
+                "withdrawal": 8860,
+                "deposit": null,
+                "balance": 31030,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-06",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 7160,
+                "balance": 38190,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-08",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 17520,
+                "balance": 55710,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-14",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 2620,
+                "balance": 58330,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-18",
+                "particulars": "NEFT/CR WAGES",
+                "withdrawal": null,
+                "deposit": 4800,
+                "balance": 63130,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-23",
+                "particulars": "ATM WDL",
+                "withdrawal": 7170,
+                "deposit": null,
+                "balance": 55960,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-27",
+                "particulars": "CASH WDL",
+                "withdrawal": 10500,
+                "deposit": null,
+                "balance": 45460,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-09-30",
+                "particulars": "UPI/DR",
+                "withdrawal": 2060,
+                "deposit": null,
+                "balance": 43400,
+                "confidence": 0.9
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              34450,
+              35090,
+              36370,
+              34300,
+              32100
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (05/2026: ₹34,450; 06/2026: ₹35,090; 07/2026: ₹36,370; 08/2026: ₹34,300; 09/2026: ₹32,100)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      },
+      "income_assessment": {
+        "doc_type": "income_assessment",
+        "fields": {
+          "household_monthly_income": {
+            "value": 31200,
+            "confidence": 0.93,
+            "source_doc": "income_assessment",
+            "source_hint": "total row, Total household monthly income",
+            "raw_text": "₹ 31,200"
+          },
+          "members": {
+            "value": [
+              {
+                "name": "सावित्री अहिरवार",
+                "relation": "स्वयं",
+                "age": 38,
+                "occupation": "ऑटो रिक्शा चालक",
+                "monthly_income": 13600
+              },
+              {
+                "name": "मुकेश अहिरवार",
+                "relation": "जीवनसाथी",
+                "age": 43,
+                "occupation": "खेतिहर मजदूरी",
+                "monthly_income": 17600
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "income_assessment",
+            "source_hint": "members table",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F100",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D4",
+        "rule_id": "R1",
+        "severity": "return",
+        "message": "Assessed household income is ₹3,74,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹31,200",
+            "detail": "₹31,200/month × 12 = ₹3,74,400/year"
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "Assessed household income is ₹3,74,400 a year; the microfinance limit is ₹3,00,000."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R1",
+        "passed": false,
+        "computed": "₹3,74,400",
+        "threshold": "≤ ₹3,00,000 a year",
+        "message": "Assessed household income is ₹3,74,400 a year; the microfinance limit is ₹3,00,000.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹31,200",
+            "detail": "₹31,200/month × 12 = ₹3,74,400/year"
+          }
+        ]
+      },
+      {
+        "rule_id": "R2",
+        "passed": true,
+        "computed": "₹4,593.33/month (14.7%)",
+        "threshold": "≤ 50.0% of household income",
+        "message": "Monthly repayments including this loan would be ₹4,593.33, 14.7% of household income of ₹31,200; the limit is 50.0%.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "instalment",
+            "value": "₹1,060",
+            "detail": "This loan: ₹1,060 weekly × 52/12 = ₹4,593.33/month"
+          },
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹31,200",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹70,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹70,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹70,000",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "P1",
+        "passed": true,
+        "computed": "38 years",
+        "threshold": "18–60 years",
+        "message": "The borrower is 38 on the application date; lender policy allows 18–60.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "dob",
+            "value": "1987-10-23",
+            "detail": "age on 2026-10-14: 38"
+          }
+        ]
+      },
+      {
+        "rule_id": "P2",
+        "passed": true,
+        "computed": "10.5%",
+        "threshold": "≤ 30.0%",
+        "message": "Declared household income is ₹31,200/month but passbook inflows average ₹34,462/month (10.5% apart); lender policy allows 30.0%.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "household_monthly_income",
+            "value": "₹31,200",
+            "detail": ""
+          },
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "₹34,450, ₹35,090, ₹36,370, ₹34,300, ₹32,100",
+            "detail": "mean ₹34,462/month over 5 months"
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D4",
+        "rule_id": "R1",
+        "en": "The household's assessed income is ₹3,74,400 a year, above the ₹3,00,000 limit for a microfinance loan. Please recheck the income assessment with the borrower.",
+        "hi": "परिवार की आकलित सालाना आय ₹3,74,400 है, जो माइक्रोफाइनेंस ऋण की सीमा ₹3,00,000 से अधिक है। कृपया उधारकर्ता के साथ आय का आकलन दोबारा जाँचें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_017wVnowHtJoGRnkQEgGL43r",
+  "preprocess": "deskew_passbook_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T142031408132Z_SYN-F100_claude-haiku-5-5.json"
+}

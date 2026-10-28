@@ -540,12 +540,18 @@
     "run": "claude-haiku-5-5_batch_all_v2"
   },
   "reread_regressions": {
+    "arms": [
+      "as scanned (v1)",
+      "deskewed (v2)",
+      "gentle deskew (option ii)"
+    ],
     "pages": [
       {
         "as scanned (v1)": 3,
         "deskewed (v2)": 3,
         "field": "application_form.address",
         "file_id": "SYN-F033",
+        "gentle deskew (option ii)": 3,
         "reads_per_arm": 3
       },
       {
@@ -553,6 +559,7 @@
         "deskewed (v2)": 1,
         "field": "application_form.applicant_name",
         "file_id": "SYN-F046",
+        "gentle deskew (option ii)": 2,
         "reads_per_arm": 3
       },
       {
@@ -560,6 +567,7 @@
         "deskewed (v2)": 1,
         "field": "application_form.address",
         "file_id": "SYN-F050",
+        "gentle deskew (option ii)": 3,
         "reads_per_arm": 3
       },
       {
@@ -567,6 +575,7 @@
         "deskewed (v2)": 2,
         "field": "application_form.address",
         "file_id": "SYN-F100",
+        "gentle deskew (option ii)": 1,
         "reads_per_arm": 3
       },
       {
@@ -574,6 +583,7 @@
         "deskewed (v2)": 1,
         "field": "income_assessment.members",
         "file_id": "SYN-F111",
+        "gentle deskew (option ii)": 2,
         "reads_per_arm": 3
       },
       {
@@ -581,15 +591,25 @@
         "deskewed (v2)": 0,
         "field": "application_form.address",
         "file_id": "SYN-F112",
+        "gentle deskew (option ii)": 0,
         "reads_per_arm": 3
       }
     ],
     "reads_per_arm": 18,
     "right": {
       "as scanned (v1)": 18,
-      "deskewed (v2)": 8
+      "deskewed (v2)": 8,
+      "gentle deskew (option ii)": 11
     },
-    "usd": "0.034753200",
+    "usd": "0.052671300",
+    "v2_1_same_request_as_scanned": {
+      "SYN-F033 application_form": true,
+      "SYN-F046 application_form": true,
+      "SYN-F050 application_form": true,
+      "SYN-F100 application_form": true,
+      "SYN-F111 income_assessment": true,
+      "SYN-F112 application_form": true
+    },
     "verdict": "**A deskew effect on these pages, not run-to-run variation:** as scanned they were read right 18/18 times, deskewed 8/18. These pages were chosen because v2 got them wrong, so this overstates the harm in general; over every field of the same document types, v1 \u2192 v2 was application_form 582/595 \u2192 584/595 (5 lost, 7 gained); income_assessment 232/232 \u2192 231/232 (1 lost, 0 gained). Deskew re-samples the page, and on some handwriting-style fields that costs a character (5\u2192S, 8\u21924)."
   }
 }

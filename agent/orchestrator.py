@@ -22,7 +22,7 @@ from pydantic import BaseModel
 
 from agent import crosscheck, reasons
 from agent.client import DocCall, Prompt, extract_document, load_prompt
-from agent.preprocess import PREPROCESS_VERSION
+from agent.preprocess import DEFAULT_PREPROCESS
 from agent.cost import TokenUsage, load_pricing, request_cost_usd, to_inr
 from agent.extract_models import to_document_extraction
 from agent.schemas import (
@@ -42,7 +42,6 @@ DATA_DIR = ROOT / "data" / "files"
 RUNS_DIR = ROOT / "runs"
 DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_EFFORT = "medium"
-DEFAULT_PREPROCESS = PREPROCESS_VERSION  # v2: deskew every page before extraction
 
 
 class DocRun(BaseModel):
