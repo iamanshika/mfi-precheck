@@ -22,6 +22,7 @@ from pydantic import BaseModel
 
 from agent import crosscheck, reasons
 from agent.client import DocCall, Prompt, extract_document, load_prompt
+from agent.preprocess import PREPROCESS_VERSION
 from agent.cost import TokenUsage, load_pricing, request_cost_usd, to_inr
 from agent.extract_models import to_document_extraction
 from agent.schemas import (
@@ -41,6 +42,7 @@ DATA_DIR = ROOT / "data" / "files"
 RUNS_DIR = ROOT / "runs"
 DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_EFFORT = "medium"
+DEFAULT_PREPROCESS = PREPROCESS_VERSION  # v2: deskew every page before extraction
 
 
 class DocRun(BaseModel):
@@ -51,6 +53,7 @@ class DocRun(BaseModel):
     request_id: str | None
     stop_reason: str | None
     error: str | None
+    deskew_deg: float | None = None  # None: not preprocessed (v1 results)
 
 
 class RunResult(BaseModel):
@@ -70,6 +73,7 @@ class RunResult(BaseModel):
     decision: Decision
     batch: bool = False  # Message Batches run: batch_discount applied to cost
     batch_id: str | None = None
+    preprocess: str | None = None  # None for v1 results, which sent the scans as they are
     log_path: str | None = None
 
 
@@ -137,6 +141,7 @@ async def run_file_async(
     client: anthropic.AsyncAnthropic | None = None,
     data_dir: Path = DATA_DIR,
     runs_dir: Path | None = RUNS_DIR,
+    preprocess: str | None = DEFAULT_PREPROCESS,
 ) -> RunResult:
     cfg = load_policy_config(profile=profile)
     prompt = prompt or load_prompt()
@@ -149,7 +154,7 @@ async def run_file_async(
     client = client or anthropic.AsyncAnthropic()
     try:
         calls = await asyncio.gather(*(
-            extract_document(client, model, doc, path, prompt, effort)
+            extract_document(client, model, doc, path, prompt, effort, preprocess)
             for doc, path in file.document_paths.items()
         ))
     finally:
@@ -158,7 +163,7 @@ async def run_file_async(
 
     return assemble(file, list(calls), model=model, effort=effort, prompt=prompt, cfg=cfg,
                     pricing=pricing, started=started, latency_s=time.perf_counter() - t0,
-                    runs_dir=runs_dir)
+                    runs_dir=runs_dir, preprocess=preprocess)
 
 
 def assemble(
@@ -175,6 +180,7 @@ def assemble(
     batch: bool = False,
     batch_id: str | None = None,
     runs_dir: Path | None = RUNS_DIR,
+    preprocess: str | None = None,
 ) -> RunResult:
     """Steps 3-6 for one file, from its extraction calls (live or batch)."""
     extraction = Extraction(
@@ -192,7 +198,7 @@ def assemble(
         usd += cost
         docs.append(DocRun(doc_type=c.doc_type, latency_s=round(c.latency_s, 3), usage=c.usage,
                            cost_inr=round(to_inr(cost, pricing), 4), request_id=c.request_id,
-                           stop_reason=c.stop_reason, error=c.error))
+                           stop_reason=c.stop_reason, error=c.error, deskew_deg=c.deskew_deg))
 
     result = RunResult(
         run_id=f"{started:%Y%m%dT%H%M%S%fZ}_{file.file_id}_{model}",
@@ -211,6 +217,7 @@ def assemble(
         decision=decision,
         batch=batch,
         batch_id=batch_id,
+        preprocess=preprocess,
     )
     if runs_dir is not None:
         runs_dir.mkdir(parents=True, exist_ok=True)

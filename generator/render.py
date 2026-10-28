@@ -25,7 +25,8 @@ from generator.spec import FileSpec
 
 HERE = Path(__file__).parent
 FONT_DIR = (HERE / "fonts").resolve()
-MAX_LONG_EDGE = 1568  # Claude vision downsamples anything larger
+MAX_LONG_EDGE = 1568  # the standard Claude vision tier's long edge; the dataset is rendered at this
+HIRES_LONG_EDGE = 2576  # the high-resolution tier (Haiku 5.5 and Sonnet 5.5 among others); used by build --hires
 
 PAGE_SIZE: dict[DocType, tuple[int, int]] = {
     DocType.APPLICATION_FORM: (794, 1123),
@@ -217,12 +218,12 @@ def render_html(spec: FileSpec, doc: DocType, rng: np.random.Generator) -> str:
     return ENV.get_template(f"{doc.value}.html").render(**context(spec, doc, rng))
 
 
-def scale_for(doc: DocType) -> float:
+def scale_for(doc: DocType, long_edge: int = MAX_LONG_EDGE) -> float:
     w, h = PAGE_SIZE[doc]
-    return MAX_LONG_EDGE / max(w, h)
+    return long_edge / max(w, h)
 
 
-def render_pngs(jobs: Iterable[tuple[str, DocType, Path]]) -> None:
+def render_pngs(jobs: Iterable[tuple[str, DocType, Path]], long_edge: int = MAX_LONG_EDGE) -> None:
     """Render (html, doc, out_path) jobs with one Chromium instance."""
     from playwright.sync_api import sync_playwright
 
@@ -230,7 +231,7 @@ def render_pngs(jobs: Iterable[tuple[str, DocType, Path]]) -> None:
         browser = p.chromium.launch()
         contexts: dict[float, Any] = {}
         for i, (html, doc, out) in enumerate(jobs):
-            scale = scale_for(doc)
+            scale = scale_for(doc, long_edge)
             if scale not in contexts:
                 contexts[scale] = browser.new_context(device_scale_factor=scale, viewport={"width": 900, "height": 1200})
             page = contexts[scale].new_page()

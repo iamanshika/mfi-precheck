@@ -21,6 +21,7 @@ from pydantic import TypeAdapter, ValidationError
 
 from agent.cost import TokenUsage
 from agent.extract_models import OUTPUT_MODELS
+from agent.preprocess import prepare
 from agent.schemas import DocType
 
 PROMPTS_DIR = Path(__file__).with_name("prompts")
@@ -57,12 +58,12 @@ class DocCall:
     request_id: str | None = None
     stop_reason: str | None = None
     error: str | None = None
+    deskew_deg: float | None = None  # rotation corrected before sending; None when not preprocessed
 
 
-def _image_block(path: Path) -> dict:
-    data = base64.standard_b64encode(path.read_bytes()).decode("ascii")
-    media_type = "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
-    return {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": data}}
+def _image_block(data: bytes, media_type: str) -> dict:
+    return {"type": "image", "source": {"type": "base64", "media_type": media_type,
+                                        "data": base64.standard_b64encode(data).decode("ascii")}}
 
 
 def _usage(raw: Any) -> TokenUsage:
@@ -74,14 +75,17 @@ def _usage(raw: Any) -> TokenUsage:
     )
 
 
-def _content(doc_type: DocType, image_path: Path, prompt: Prompt) -> list[dict]:
+def _content(doc_type: DocType, image_path: Path, prompt: Prompt,
+             preprocess: str | None = None) -> tuple[list[dict], float | None]:
+    """The user message content, and the deskew angle applied to the image."""
+    data, media_type, angle = prepare(image_path, preprocess)
     return [
-        _image_block(image_path),
+        _image_block(data, media_type),
         {
             "type": "text",
             "text": f"This page is a `{doc_type.value}`. Extract these fields.\n\n{prompt.sections[doc_type]}",
         },
-    ]
+    ], angle
 
 
 def output_schema(doc_type: DocType) -> dict:
@@ -90,15 +94,23 @@ def output_schema(doc_type: DocType) -> dict:
             "schema": transform_schema(TypeAdapter(OUTPUT_MODELS[doc_type]).json_schema())}
 
 
-def build_batch_params(model: str, doc_type: DocType, image_path: Path, prompt: Prompt, effort: str) -> dict:
-    """The same request extract_document() makes, as Message Batches params."""
+def batch_request(model: str, doc_type: DocType, image_path: Path, prompt: Prompt, effort: str,
+                  preprocess: str | None = None) -> tuple[dict, float | None]:
+    """The same request extract_document() makes, as Message Batches params,
+    and the deskew angle applied (a batch result can't carry it back)."""
+    content, angle = _content(doc_type, image_path, prompt, preprocess)
     return {
         "model": model,
         "max_tokens": MAX_TOKENS,
         "system": prompt.system,
-        "messages": [{"role": "user", "content": _content(doc_type, image_path, prompt)}],
+        "messages": [{"role": "user", "content": content}],
         "output_config": {"format": output_schema(doc_type), "effort": effort},
-    }
+    }, angle
+
+
+def build_batch_params(model: str, doc_type: DocType, image_path: Path, prompt: Prompt, effort: str,
+                       preprocess: str | None = None) -> dict:
+    return batch_request(model, doc_type, image_path, prompt, effort, preprocess)[0]
 
 
 def parse_batch_message(doc_type: DocType, message: Any) -> DocCall:
@@ -124,11 +136,13 @@ async def extract_document(
     image_path: Path,
     prompt: Prompt,
     effort: str,
+    preprocess: str | None = None,
 ) -> DocCall:
     """Never raises for API or parsing failures: they come back as DocCall.error,
-    and the orchestrator treats that document's fields as unread (ESCALATE)."""
-    content = _content(doc_type, image_path, prompt)
+    and the orchestrator treats that document's fields as unread (ESCALATE).
+    Latency includes the preprocessing, since a real file waits for it too."""
     start = time.perf_counter()
+    content, angle = _content(doc_type, image_path, prompt, preprocess)
     try:
         response = await client.messages.parse(
             model=model,
@@ -140,10 +154,10 @@ async def extract_document(
         )
     except anthropic.APIError as e:  # after the SDK's own retries
         return DocCall(doc_type, None, latency_s=time.perf_counter() - start,
-                       error=f"{type(e).__name__}: {e}")
+                       error=f"{type(e).__name__}: {e}", deskew_deg=angle)
     except ValueError as e:  # response did not validate against the output model
         return DocCall(doc_type, None, latency_s=time.perf_counter() - start,
-                       error=f"invalid structured output: {e}")
+                       error=f"invalid structured output: {e}", deskew_deg=angle)
 
     call = DocCall(
         doc_type,
@@ -152,6 +166,7 @@ async def extract_document(
         latency_s=time.perf_counter() - start,
         request_id=getattr(response, "_request_id", None),
         stop_reason=response.stop_reason,
+        deskew_deg=angle,
     )
     if response.stop_reason != "end_turn" or call.output is None:
         call.output = None

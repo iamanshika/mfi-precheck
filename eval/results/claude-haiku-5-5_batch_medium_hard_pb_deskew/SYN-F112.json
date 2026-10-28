@@ -1,0 +1,488 @@
+{
+  "run_id": "20261028T113251917846Z_SYN-F112_claude-haiku-5-5",
+  "file_id": "SYN-F112",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T11:32:51.917846Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 5089,
+    "output_tokens": 3352,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.001092",
+  "cost_inr": "0.1036",
+  "documents": [
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 3352,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.1036",
+      "request_id": "msg_011CgUZQunocanXRCHmk1oeq",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -1.0
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F112",
+    "documents": {
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Basanti Tirkey",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Basanti Tirkey"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-04-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 4620,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-03",
+                "particulars": "CASH WDL",
+                "withdrawal": 1830,
+                "deposit": null,
+                "balance": 2790,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-14",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 5400,
+                "balance": 8190,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-15",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 4810,
+                "balance": 13000,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 7780,
+                "deposit": null,
+                "balance": 5220,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 19,
+                "deposit": null,
+                "balance": 5201,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-04",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 2300,
+                "balance": 7501,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-06",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1750,
+                "balance": 9251,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-09",
+                "particulars": "ATM WDL",
+                "withdrawal": 5170,
+                "deposit": null,
+                "balance": 4081,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-12",
+                "particulars": "NEFT/CR",
+                "withdrawal": null,
+                "deposit": 2670,
+                "balance": 6751,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-12",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2170,
+                "balance": 8921,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-27",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 3100,
+                "balance": 12021,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-30",
+                "particulars": "CASH WDL",
+                "withdrawal": 5300,
+                "deposit": null,
+                "balance": 6721,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 22,
+                "deposit": null,
+                "balance": 6699,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "CASH WDL",
+                "withdrawal": 2000,
+                "deposit": null,
+                "balance": 4699,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-08",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 9340,
+                "balance": 14039,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-12",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1670,
+                "balance": 15709,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-18",
+                "particulars": "ATM WDL",
+                "withdrawal": 3200,
+                "deposit": null,
+                "balance": 12509,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-28",
+                "particulars": "CASH WDL",
+                "withdrawal": 4670,
+                "deposit": null,
+                "balance": 7839,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-09",
+                "particulars": "CASH WDL",
+                "withdrawal": 1340,
+                "deposit": null,
+                "balance": 6499,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-18",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5380,
+                "balance": 11879,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-19",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 980,
+                "balance": 12859,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-24",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2690,
+                "balance": 15549,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-25",
+                "particulars": "UPI/DR",
+                "withdrawal": 2640,
+                "deposit": null,
+                "balance": 12909,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-28",
+                "particulars": "UPI/DR",
+                "withdrawal": 5160,
+                "deposit": null,
+                "balance": 7749,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-30",
+                "particulars": "DAIRY COOP SOC CR",
+                "withdrawal": null,
+                "deposit": 1900,
+                "balance": 9649,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-01",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6600,
+                "balance": 16249,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-11",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5530,
+                "balance": 21779,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-15",
+                "particulars": "CASH WDL",
+                "withdrawal": 1080,
+                "deposit": null,
+                "balance": 20699,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "ATM WDL",
+                "withdrawal": 4600,
+                "deposit": null,
+                "balance": 16099,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-23",
+                "particulars": "UPI/DR",
+                "withdrawal": 4770,
+                "deposit": null,
+                "balance": 11329,
+                "confidence": 0.95
+              }
+            ],
+            "confidence": 0.93,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              10210,
+              11990,
+              11010,
+              10950,
+              12130
+            ],
+            "confidence": 0.93,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (04/2026: ₹10,210; 05/2026: ₹11,990; 06/2026: ₹11,010; 07/2026: ₹10,950; 08/2026: ₹12,130)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F112",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The application form is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The identity is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The address proof is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "address_proof",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The income assessment is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The application form is missing from the file.",
+      "The identity is missing from the file.",
+      "The address proof is missing from the file.",
+      "The income assessment is missing from the file."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹75,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹75,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹75,000",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The application form is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में ऋण आवेदन पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The identity is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पहचान पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The address proof is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पते का प्रमाण नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The income assessment is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में परिवार की आय का आकलन नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_0149ubuCZ6hNTxhZPmdbXJDz",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T113251917846Z_SYN-F112_claude-haiku-5-5.json"
+}

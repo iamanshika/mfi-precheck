@@ -37,7 +37,8 @@ def page_json(file_id: str, doc: DocType) -> str:
 
 # --- the batch request is the live request -------------------------------------------
 
-def test_batch_params_are_exactly_what_the_live_call_sends():
+@pytest.mark.parametrize("pre", [None, "deskew_v1"])
+def test_batch_params_are_exactly_what_the_live_call_sends(pre):
     sent = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:
@@ -48,9 +49,10 @@ def test_batch_params_are_exactly_what_the_live_call_sends():
         transport=httpx2.MockTransport(handler)))
     prompt = load_prompt()
     path = oracle.FILES_DIR / "SYN-F013" / "passbook.png"
-    call = asyncio.run(extract_document(client, MODEL, DocType.PASSBOOK, path, prompt, "medium"))
+    call = asyncio.run(extract_document(client, MODEL, DocType.PASSBOOK, path, prompt, "medium", pre))
     assert call.error is None and call.output is not None
-    batch = json.loads(json.dumps(build_batch_params(MODEL, DocType.PASSBOOK, path, prompt, "medium")))
+    assert (call.deskew_deg is None) == (pre is None)
+    batch = json.loads(json.dumps(build_batch_params(MODEL, DocType.PASSBOOK, path, prompt, "medium", pre)))
     assert sent[0] == batch
 
 
@@ -171,13 +173,30 @@ def test_run_dir_refuses_to_mix_settings(tmp_path):
 
 
 def test_chunks_respect_the_batch_size_limit(monkeypatch):
-    paths = {custom_id("SYN-F013", d): oracle.FILES_DIR / "SYN-F013" / f"{d.value}.png" for d in DocType}
-    one = max(p.stat().st_size for p in paths.values()) * 4 // 3 + run_eval.REQUEST_OVERHEAD_BYTES
+    prompt = load_prompt()
+    requests = [{"custom_id": custom_id("SYN-F013", d),
+                 "params": build_batch_params(MODEL, d, oracle.FILES_DIR / "SYN-F013" / f"{d.value}.png", prompt,
+                                              "medium", "deskew_v1")} for d in DocType]
+    one = max(run_eval._request_size(r["params"]) for r in requests)
     monkeypatch.setattr(run_eval, "MAX_BATCH_BYTES", 2 * one)
-    chunks = run_eval._chunks(paths)
+    chunks = list(run_eval._chunks(requests))
     assert sum(len(c) for c in chunks) == 5 and all(1 <= len(c) <= 2 for c in chunks)
     monkeypatch.setattr(run_eval, "MAX_BATCH_BYTES", 10**12)
-    assert len(run_eval._chunks(paths)) == 1
+    assert len(list(run_eval._chunks(requests))) == 1
+
+
+def test_a_docs_limited_batch_reads_only_those_documents_and_records_deskew(tmp_path):
+    files = ["SYN-F013", "SYN-F040"]
+    run, state = start(tmp_path, files)
+    fake = FakeBatches({})
+    results = run_eval.run_batch(client(fake), run, state, model=MODEL, prompt=load_prompt(), file_ids=files,
+                                 runs_dir=None, poll_s=0, docs=[DocType.PASSBOOK])
+    sent = [r["custom_id"] for b in fake.store.values() for r in b["requests"]]
+    assert sorted(sent) == [custom_id(f, DocType.PASSBOOK) for f in files]
+    for r in results:
+        assert list(r.extraction.documents) == [DocType.PASSBOOK] and r.preprocess == "deskew_v1"
+        assert r.documents[0].deskew_deg is not None
+    assert set(state["deskew_deg"]) == set(sent)
 
 
 def test_live_run_retries_a_file_then_saves_it(tmp_path, monkeypatch):
@@ -251,6 +270,17 @@ def test_estimate_flag_prints_and_spends_nothing(no_api, capsys):
     assert run_eval.main([*ARGS, "--estimate"]) == 0
     out = capsys.readouterr().out
     assert "Estimate: claude-haiku-5-5, 1 files / 5 requests, batch" in out and "spend so far $0.50" in out
+
+
+def test_estimate_for_some_documents_prices_only_those(no_api, capsys):
+    assert run_eval.main([*ARGS, "--docs", "passbook", "--estimate"]) == 0
+    out = capsys.readouterr().out
+    assert "1 files / 1 requests" in out and "documents passbook only" in out and "preprocess deskew_v1" in out
+
+
+def test_docs_is_refused_for_live_runs(no_api):
+    with pytest.raises(SystemExit):
+        run_eval.main(["--model", MODEL, "--mode", "live", "--files", "SYN-F013", "--docs", "passbook", "--estimate"])
 
 
 def test_spend_needs_a_typed_yes(no_api, monkeypatch, capsys):

@@ -1,0 +1,403 @@
+{
+  "run_id": "20261028T113251916406Z_SYN-F107_claude-haiku-5-5",
+  "file_id": "SYN-F107",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T11:32:51.916406Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 5089,
+    "output_tokens": 2355,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.000843",
+  "cost_inr": "0.0799",
+  "documents": [
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 5089,
+        "output_tokens": 2355,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.0799",
+      "request_id": "msg_011CgUZQi5bx2UWcmvEmFPnC",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.6
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F107",
+    "documents": {
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Sabina Bibi",
+            "confidence": 0.97,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Sabina Bibi"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-06-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 3870,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-05",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 230,
+                "balance": 4100,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3010,
+                "balance": 7110,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-06",
+                "particulars": "UPI/DR",
+                "withdrawal": 2470,
+                "deposit": null,
+                "balance": 4640,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-20",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3000,
+                "balance": 7640,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-20",
+                "particulars": "UPI/DR",
+                "withdrawal": 2020,
+                "deposit": null,
+                "balance": 5620,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 720,
+                "balance": 6340,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "CASH WDL",
+                "withdrawal": 280,
+                "deposit": null,
+                "balance": 6060,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-27",
+                "particulars": "UPI/DR",
+                "withdrawal": 950,
+                "deposit": null,
+                "balance": 5110,
+                "confidence": 0.95
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-30",
+                "particulars": "SMS CHGS",
+                "withdrawal": 14,
+                "deposit": null,
+                "balance": 5096,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-14",
+                "particulars": "UPI/DR",
+                "withdrawal": 4990,
+                "deposit": null,
+                "balance": 106,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4250,
+                "balance": 4356,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-16",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 3370,
+                "balance": 7726,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-18",
+                "particulars": "UPI/DR",
+                "withdrawal": 680,
+                "deposit": null,
+                "balance": 7046,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-04",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2310,
+                "balance": 9356,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-06",
+                "particulars": "UPI/DR",
+                "withdrawal": 1160,
+                "deposit": null,
+                "balance": 8196,
+                "confidence": 0.7
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 970,
+                "deposit": null,
+                "balance": 7226,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-13",
+                "particulars": "UPI/DR",
+                "withdrawal": 1720,
+                "deposit": null,
+                "balance": 5506,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-16",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4560,
+                "balance": 10066,
+                "confidence": 0.93
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "ATM WDL",
+                "withdrawal": 2130,
+                "deposit": null,
+                "balance": 7936,
+                "confidence": 0.93
+              }
+            ],
+            "confidence": 0.7,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              6960,
+              7620,
+              6870
+            ],
+            "confidence": 0.7,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (06/2026: ₹6,960; 07/2026: ₹7,620; 08/2026: ₹6,870)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F107",
+    "route": "ESCALATE",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "LOW_CONF",
+        "rule_id": "CONF",
+        "severity": "escalate",
+        "message": "monthly_inflows on the passbook was read with low confidence; a reviewer should check it.",
+        "evidence": [
+          {
+            "source_doc": "passbook",
+            "field": "monthly_inflows",
+            "value": "[6960, 7620, 6870]",
+            "detail": "confidence 0.70 < threshold 0.75"
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The application form is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The identity is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The address proof is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "address_proof",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The income assessment is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The application form is missing from the file.",
+      "The identity is missing from the file.",
+      "The address proof is missing from the file.",
+      "The income assessment is missing from the file."
+    ],
+    "needs_human_because": [
+      "monthly_inflows on the passbook was read with low confidence; a reviewer should check it."
+    ],
+    "rule_results": [
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "1 microfinance lenders: Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 1 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹60,000",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹60,000; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹60,000",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The application form is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में ऋण आवेदन पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The identity is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पहचान पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The address proof is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पते का प्रमाण नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The income assessment is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में परिवार की आय का आकलन नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_0149ubuCZ6hNTxhZPmdbXJDz",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T113251916406Z_SYN-F107_claude-haiku-5-5.json"
+}

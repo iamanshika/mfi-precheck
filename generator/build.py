@@ -3,9 +3,17 @@
     uv run python -m generator.build --preview   # 3 contrasting files
     uv run python -m generator.build --all       # all 120
     uv run python -m generator.build --files SYN-F043,SYN-F107
+    uv run python -m generator.build --all --hires data/files_hires --hires-docs passbook
 
 The full plan is always built first from the seed, so a preview file is
 identical to the same file in the full run.
+
+--hires DIR renders the same files at the high-resolution vision tier's long
+edge (2,576 px) into DIR (labels in DIR/labels), leaving data/ untouched. Each
+page gets the same random degradation as its default-resolution scan (see
+degrade's base_size), so only the capture resolution differs. --hires-docs
+limits it to some document types; labels, bureau.json and file.json are always
+written and must be byte-identical to data/ (checked by python -m generator.hires_check DIR).
 """
 
 from __future__ import annotations
@@ -25,7 +33,7 @@ from generator.degrade import degrade
 from generator.inject import GeneratedFile, make_file
 from generator.plan import PlannedFile, make_plan
 from generator.profiles import calibration, print_table
-from generator.render import render_html, render_pngs
+from generator.render import HIRES_LONG_EDGE, MAX_LONG_EDGE, render_html, render_pngs
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES_DIR = ROOT / "data" / "files"
@@ -63,15 +71,16 @@ def pick_preview(files: list[GeneratedFile]) -> list[GeneratedFile]:
     ]
 
 
-def write_file(f: GeneratedFile, seed: int, tmp: Path) -> list[tuple[str, DocType, Path]]:
+def write_file(f: GeneratedFile, seed: int, tmp: Path, files_dir: Path = FILES_DIR,
+               labels_dir: Path = LABELS_DIR) -> list[tuple[str, DocType, Path]]:
     """Write label and structured inputs; return the render jobs for the scans."""
     spec = f.spec
-    out = FILES_DIR / spec.file_id
+    out = files_dir / spec.file_id
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    LABELS_DIR.mkdir(parents=True, exist_ok=True)
-    (LABELS_DIR / f"{spec.file_id}.json").write_text(
+    labels_dir.mkdir(parents=True, exist_ok=True)
+    (labels_dir / f"{spec.file_id}.json").write_text(
         json.dumps(f.label, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "bureau.json").write_text(spec.bureau.model_dump_json(indent=2) + "\n", encoding="utf-8")
     (out / "file.json").write_text(json.dumps({
@@ -84,17 +93,27 @@ def write_file(f: GeneratedFile, seed: int, tmp: Path) -> list[tuple[str, DocTyp
             for doc in DocType if doc in spec.included]
 
 
-def render_files(files: list[GeneratedFile], seed: int) -> None:
+def render_files(files: list[GeneratedFile], seed: int, files_dir: Path = FILES_DIR, labels_dir: Path = LABELS_DIR,
+                 long_edge: int = MAX_LONG_EDGE, docs: set[DocType] | None = None) -> None:
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        jobs = [job for f in files for job in write_file(f, seed, tmp)]
-        render_pngs(jobs)
+        jobs = [job for f in files for job in write_file(f, seed, tmp, files_dir, labels_dir)
+                if docs is None or job[1] in docs]
+        render_pngs(jobs, long_edge)
+        base_size: dict[Path, tuple[int, int]] = {}
+        if long_edge != MAX_LONG_EDGE:  # the default-resolution render, for its size only
+            base_jobs = [(html, doc, tmp / "base" / p.relative_to(tmp)) for html, doc, p in jobs]
+            render_pngs(base_jobs)
+            for (_, _, p), (_, _, b) in zip(jobs, base_jobs, strict=True):
+                with Image.open(b) as img:
+                    base_size[p] = img.size
         by_id = {f.spec.file_id: f for f in files}
         for _, doc, clean_path in jobs:
             f = by_id[clean_path.parent.name]
             rng = np.random.default_rng([seed, f.spec.index, 2, list(DocType).index(doc)])
-            scan = degrade(Image.open(clean_path), f.spec.difficulty, rng)
-            scan.save(FILES_DIR / f.spec.file_id / f"{doc.value}.png", optimize=True)
+            scan = degrade(Image.open(clean_path), f.spec.difficulty, rng, max_long_edge=long_edge,
+                           base_size=base_size.get(clean_path))
+            scan.save(files_dir / f.spec.file_id / f"{doc.value}.png", optimize=True)
 
 
 def summary(files: list[GeneratedFile]) -> None:
@@ -141,7 +160,16 @@ def main() -> None:
     mode.add_argument("--files", help="comma-separated file IDs to render, e.g. SYN-F043,SYN-F107")
     mode.add_argument("--labels-only", action="store_true", help="plan and label, no rendering")
     ap.add_argument("--seed", type=int, default=calibration()["seed"])
+    ap.add_argument("--hires", type=Path, metavar="DIR",
+                    help=f"render at {HIRES_LONG_EDGE} px into DIR (labels in DIR/labels); data/ is untouched")
+    ap.add_argument("--hires-docs", help="with --hires: only these document types, comma-separated (default all)")
     args = ap.parse_args()
+    if args.hires_docs and not args.hires:
+        ap.error("--hires-docs needs --hires")
+    if args.hires and args.hires.resolve() in (FILES_DIR, LABELS_DIR, FILES_DIR.parent):
+        ap.error("--hires must be a separate directory")
+    if args.hires and args.labels_only:
+        ap.error("--hires renders scans; drop --labels-only")
 
     files = build_dataset(args.seed)
     if args.files:
@@ -153,7 +181,11 @@ def main() -> None:
         chosen = [by_id[x] for x in wanted]
     else:
         chosen = pick_preview(files) if args.preview else files
-    if not args.labels_only:
+    if args.hires:
+        docs = {DocType(d) for d in args.hires_docs.split(",")} if args.hires_docs else None
+        render_files(chosen, args.seed, files_dir=args.hires, labels_dir=args.hires / "labels",
+                     long_edge=HIRES_LONG_EDGE, docs=docs)
+    elif not args.labels_only:
         render_files(chosen, args.seed)
     for f in chosen:
         print(f"{f.spec.file_id}  {f.label['difficulty']:<6}  {f.label['language']}  "

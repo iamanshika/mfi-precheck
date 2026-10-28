@@ -34,6 +34,8 @@ web/.vercel/
 # Generated scans are large; they regenerate deterministically from the seed
 # (uv run python -m generator.build --all). Curated demo files are re-included below.
 data/files/*/*.png
+# High-resolution renderings for the v2 resolution test (generator.build --hires DIR)
+data/files_hires/
 
 # Curated demo files (one per defect type, both languages, all difficulty levels):
 # clean, D2v trap, D1, D2, D3 x2, D4, D5 normalisation-only, D6, D7, D8, D9, D10, D11, D10+D11

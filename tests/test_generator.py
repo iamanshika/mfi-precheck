@@ -351,3 +351,28 @@ def test_degrade_is_deterministic_and_bounded(level):
     b = degrade(img, level, np.random.default_rng(3))
     assert max(a.size) <= 1568
     assert np.array_equal(np.asarray(a), np.asarray(b))
+
+
+def _lined_page(size):
+    img = Image.new("RGB", size, "white")
+    a = np.asarray(img).copy()
+    for y in range(size[1] // 10, size[1] - size[1] // 10, max(size[1] // 40, 4)):
+        a[y:y + max(size[1] // 400, 2), size[0] // 10: size[0] * 9 // 10] = 0
+    return Image.fromarray(a)
+
+
+def test_degrade_with_its_own_size_as_base_is_unchanged():
+    img = _lined_page((760, 1080))
+    a = degrade(img, "hard", np.random.default_rng(9))
+    b = degrade(img, "hard", np.random.default_rng(9), base_size=img.size)
+    assert np.array_equal(np.asarray(a), np.asarray(b))
+
+
+def test_a_hires_render_gets_the_same_skew_as_its_base_render():
+    from agent.preprocess import estimate_skew
+    base, hires = _lined_page((1100, 1560)), _lined_page((1816, 2576))
+    for seed in range(3):
+        lo = degrade(base, "hard", np.random.default_rng(seed))
+        hi = degrade(hires, "hard", np.random.default_rng(seed), max_long_edge=2576, base_size=base.size)
+        assert max(hi.size) <= 2576 and max(hi.size) > 1568
+        assert abs(estimate_skew(lo) - estimate_skew(hi)) <= 0.1

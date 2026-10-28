@@ -46,6 +46,19 @@
   model's passbook monthly inflows by difficulty: read right, failed reconciliation, wrong but
   low confidence, wrong and unflagged. It also counts wrong series that come out right when the
   dates are moved one row against the amounts.
+- **v2 preprocessing: deskew** (`agent/preprocess.py`, `deskew_v1`). Pages are levelled before
+  extraction using a projection-profile skew estimate, which sees only the image. This is the agent's
+  default from v2 on (`RunResult.preprocess`, `DocRun.deskew_deg`; v1 results load with `None`).
+  `run_eval` adds `--preprocess`, `--docs` (batch only) and `--data-dir`. Batches are built lazily and
+  sized as sent. With `--data-dir`, the estimate counts input tokens with `count_tokens`.
+- **Resolution test.** `generator.build --hires DIR [--hires-docs ...]` renders the same files at 2,576 px,
+  Haiku 5.5's high-resolution tier (checked with count_tokens: 4,791 tokens at 2,576 px vs 2,308 at 1,568).
+  Each page gets the same random degradation as its default scan (`degrade(base_size=...)`, with
+  pixel distances scaled; the default output is unchanged). `generator.hires_check` confirms that
+  labels, `bureau.json` and `file.json` are byte-identical and that the skew matches.
+- **Passbook-only arms on `medium_hard`** (79 passbooks, Haiku batch, $0.30): deskew only, high-res only,
+  and high-res + deskew. `eval/whatif/splice.py` compares them with v1 and records the comparison
+  in `eval/whatif/options.json`.
 - `agent.client.build_batch_params` / `parse_batch_message` and
   `agent.orchestrator.assemble`: batch requests are the same requests as live ones
   (checked in a test), and go through the same decision and cost code. `RunResult`

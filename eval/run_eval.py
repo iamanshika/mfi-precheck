@@ -3,6 +3,14 @@
     python -m eval.run_eval --model claude-haiku-5-5 --mode batch --files all --estimate
     python -m eval.run_eval --model claude-haiku-5-5 --mode batch --files all
     python -m eval.run_eval --model claude-haiku-5-5 --mode live --files latency12
+    python -m eval.run_eval --model claude-haiku-5-5 --mode batch --files medium_hard --docs passbook
+
+Pages are deskewed before extraction (--preprocess deskew_v1, the agent's v2
+default); --preprocess none sends the scans as they are, as v1 did. --docs
+limits a batch run to some document types: its per-file routes are then not
+file-level metrics (the other documents were never read), and report.py
+refuses such a run as a headline input. --data-dir reads the scans from another
+rendering of the same files (e.g. data/files_hires).
 
 Batch mode (Message Batches API, batch_discount applied) is for metrics; live
 mode is for latency. Results go to eval/results/<run_name>/<file_id>.json (and
@@ -25,6 +33,7 @@ import time
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
+from collections.abc import Iterable, Iterator
 from typing import Any
 
 import anthropic
@@ -34,22 +43,24 @@ from dotenv import load_dotenv
 from agent.client import (
     DocCall,
     Prompt,
-    build_batch_params,
+    batch_request,
     load_prompt,
     parse_batch_message,
 )
 from agent.cost import load_pricing
 from agent.orchestrator import (
     DATA_DIR,
+    DEFAULT_PREPROCESS,
     RUNS_DIR,
     RunResult,
     assemble,
     load_file,
     run_file_async,
 )
+from agent.preprocess import PREPROCESSORS
 from agent.schemas import DocType
 from eval import RESULTS_DIR, subsets
-from eval.estimate import estimate, spent_so_far, token_profile
+from eval.estimate import COUNT_SAMPLE, count_input_tokens, estimate, spent_so_far, token_profile
 from rules.config import load_policy_config
 
 EFFORT = "medium"  # pinned for both models so the comparison is like for like
@@ -121,19 +132,25 @@ class RunDir:
 REQUEST_OVERHEAD_BYTES = 50_000  # prompt text and schema, on top of the image
 
 
-def _chunks(paths: dict[str, Path]) -> list[list[str]]:
-    """Group custom_ids so no batch carries more than MAX_BATCH_BYTES. Sized from
-    the files on disk (base64 is 4/3 of the bytes), so requests are only built
-    for the batch being submitted, never all at once."""
-    chunks, current, size = [], [], 0
-    for cid, path in paths.items():
-        n = path.stat().st_size * 4 // 3 + REQUEST_OVERHEAD_BYTES
+def _request_size(params: dict) -> int:
+    image = params["messages"][0]["content"][0]["source"]["data"]  # base64, as sent
+    return len(image) + REQUEST_OVERHEAD_BYTES
+
+
+def _chunks(requests: Iterable[dict]) -> Iterator[list[dict]]:
+    """Group requests so no batch carries more than MAX_BATCH_BYTES. Lazy: a
+    request is built (and its page deskewed) only when its batch is being
+    filled, and is sized as it will be sent; requests are never all held at once."""
+    current, size = [], 0
+    for req in requests:
+        n = _request_size(req["params"])
         if current and size + n > MAX_BATCH_BYTES:
-            chunks.append(current)
+            yield current
             current, size = [], 0
-        current.append(cid)
+        current.append(req)
         size += n
-    return chunks + ([current] if current else [])
+    if current:
+        yield current
 
 
 def _collect(client: anthropic.Anthropic, run: RunDir, state: dict, batch: dict, poll_s: float) -> None:
@@ -166,9 +183,22 @@ def run_batch(
     runs_dir: Path | None = RUNS_DIR,
     profile: str | None = None,
     poll_s: float = POLL_SECONDS,
+    preprocess: str | None = DEFAULT_PREPROCESS,
+    docs: list[DocType] | None = None,
 ) -> list[RunResult]:
     files = {fid: load_file(fid, data_dir) for fid in file_ids if not run.done(fid)}
+    if docs is not None:
+        for f in files.values():
+            f.document_paths = {d: p for d, p in f.document_paths.items() if d in docs}
+        files = {fid: f for fid, f in files.items() if f.document_paths}
     wanted = {custom_id(fid, doc): path for fid, f in files.items() for doc, path in f.document_paths.items()}
+    angles = state.setdefault("deskew_deg", {})  # a batch result can't carry the angle back
+
+    def requests(cids: list[str]) -> Iterator[dict]:
+        for cid in cids:
+            params, angle = batch_request(model, split_custom_id(cid)[1], wanted[cid], prompt, EFFORT, preprocess)
+            angles[cid] = angle
+            yield {"custom_id": cid, "params": params}
 
     while True:
         for batch in state["batches"]:  # resume: poll what was already submitted
@@ -178,12 +208,10 @@ def run_batch(
         rounds = max((b["round"] for b in state["batches"]), default=-1) + 1
         if not missing or rounds >= MAX_ROUNDS:
             break
-        for chunk in _chunks({cid: wanted[cid] for cid in missing}):
-            requests = [{"custom_id": cid,
-                         "params": build_batch_params(model, split_custom_id(cid)[1], wanted[cid], prompt, EFFORT)}
-                        for cid in chunk]
-            created = client.messages.batches.create(requests=requests)
-            state["batches"].append({"id": created.id, "round": rounds, "collected": False, "custom_ids": chunk,
+        for chunk in _chunks(requests(missing)):
+            created = client.messages.batches.create(requests=chunk)
+            state["batches"].append({"id": created.id, "round": rounds, "collected": False,
+                                     "custom_ids": [r["custom_id"] for r in chunk],
                                      "created_at": datetime.now(UTC).isoformat()})
             run.save(state)  # saved before polling, so an interrupt can't lead to a resubmit
             print(f"  submitted batch {created.id} (round {rounds}, {len(chunk)} requests)", flush=True)
@@ -200,14 +228,16 @@ def run_batch(
         for doc in file.document_paths:
             cid = custom_id(fid, doc)
             if run.has_raw(cid):
-                calls.append(parse_batch_message(doc, run.read_raw(cid)))
+                call = parse_batch_message(doc, run.read_raw(cid))
             else:
-                calls.append(DocCall(doc, None, error=state["errors"].get(cid, "no batch result")))
+                call = DocCall(doc, None, error=state["errors"].get(cid, "no batch result"))
+            call.deskew_deg = angles.get(cid)
+            calls.append(call)
         first = min((first_batch[c] for d in file.document_paths if (c := custom_id(fid, d)) in first_batch),
                     key=[b["id"] for b in state["batches"]].index, default=None)
         result = assemble(file, calls, model=model, effort=EFFORT, prompt=prompt, cfg=cfg, pricing=pricing,
                           started=datetime.now(UTC), latency_s=0.0, batch=True, batch_id=first,
-                          runs_dir=runs_dir)
+                          runs_dir=runs_dir, preprocess=preprocess)
         run.write_result(result)
         results.append(result)
     return results
@@ -226,6 +256,7 @@ async def run_live(
     data_dir: Path = DATA_DIR,
     runs_dir: Path | None = RUNS_DIR,
     profile: str | None = None,
+    preprocess: str | None = DEFAULT_PREPROCESS,
 ) -> list[RunResult]:
     own = client is None
     client = client or anthropic.AsyncAnthropic(max_retries=4)
@@ -237,7 +268,8 @@ async def run_live(
             for attempt in range(1, LIVE_FILE_ATTEMPTS + 1):
                 try:
                     r = await run_file_async(fid, model, profile=profile, effort=EFFORT, prompt=prompt,
-                                             client=client, data_dir=data_dir, runs_dir=runs_dir)
+                                             client=client, data_dir=data_dir, runs_dir=runs_dir,
+                                             preprocess=preprocess)
                 except Exception as e:  # noqa: BLE001 - retried, then reported, never silently dropped
                     print(f"  {fid}: attempt {attempt} failed: {type(e).__name__}: {e}", file=sys.stderr)
                     continue
@@ -257,13 +289,33 @@ async def run_live(
 
 # --- CLI ----------------------------------------------------------------------------
 
-def _estimate(model: str, file_ids: list[str], batch: bool):
+def _repo_relative(path: Path) -> str:
+    root = DATA_DIR.parent.parent
+    p = Path(path).resolve()
+    return str(p.relative_to(root)) if p.is_relative_to(root) else str(p)
+
+
+def _estimate(model: str, file_ids: list[str], batch: bool, docs: list[DocType] | None = None,
+              data_dir: Path = DATA_DIR, preprocess: str | None = None):
     profile = token_profile(model)
     if profile.files == 0:
         profile = token_profile(FALLBACK_PROFILE_MODEL)
     if profile.files == 0:
         raise SystemExit(f"no run logs for {model} or {FALLBACK_PROFILE_MODEL} to estimate from")
-    return estimate(model, file_ids, batch=batch, profile=profile)
+    input_tokens = None
+    if Path(data_dir) != DATA_DIR:  # other images than the logged runs read: count, don't assume
+        load_dotenv()
+        paths: dict[DocType, list[Path]] = {}
+        for fid in file_ids:
+            for doc, p in load_file(fid, data_dir).document_paths.items():
+                if docs is None or doc in docs:
+                    paths.setdefault(doc, []).append(p)
+        input_tokens = count_input_tokens(anthropic.Anthropic(), model, paths, load_prompt(), preprocess)
+    est = estimate(model, file_ids, batch=batch, profile=profile, docs=docs, input_tokens=input_tokens)
+    if input_tokens:
+        est.basis += (f"; input counted on {COUNT_SAMPLE} images per document type from {data_dir}; "
+                      f"output tokens assumed unchanged by the image resolution")
+    return est
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -275,21 +327,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", default=None, help="rule profile (default: config default)")
     parser.add_argument("--concurrency", type=int, default=1,
                         help="live mode: files in parallel (default 1, so latency isn't inflated)")
+    parser.add_argument("--preprocess", choices=[*PREPROCESSORS, "none"], default=DEFAULT_PREPROCESS,
+                        help=f"image preprocessing before extraction (default {DEFAULT_PREPROCESS}; none = as v1)")
+    parser.add_argument("--docs", help="batch mode: only these document types, comma-separated (e.g. passbook)")
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR,
+                        help="where the scans are read from (default data/files); the estimate counts tokens "
+                             "on these images when it isn't the default")
     parser.add_argument("--estimate", action="store_true", help="print the cost estimate and exit")
     parser.add_argument("--yes", action="store_true", help="skip the typed confirmation")
     parser.add_argument("--max-usd", type=Decimal, default=Decimal(10), help="refuse if this run's high estimate is above")
     parser.add_argument("--budget-usd", type=Decimal, default=Decimal(10),
                         help="refuse if eval spend so far plus this run's high estimate is above")
     args = parser.parse_args(argv)
+    preprocess = None if args.preprocess == "none" else args.preprocess
+    docs = [DocType(d) for d in args.docs.split(",")] if args.docs else None
+    if docs and args.mode != "batch":
+        parser.error("--docs is for batch runs only")
 
     file_ids = args.files.split(",") if args.files.startswith("SYN-") else subsets.get(args.files)
     run_name = args.run_name or f"{args.model}_{args.mode}_{args.files if not args.files.startswith('SYN-') else 'custom'}"
     run = RunDir(RESULTS_DIR / run_name)
     todo = [f for f in file_ids if not run.done(f)]
 
-    est = _estimate(args.model, todo, batch=args.mode == "batch")
+    est = _estimate(args.model, todo, batch=args.mode == "batch", docs=docs, data_dir=args.data_dir,
+                    preprocess=preprocess)
     spent = spent_so_far()
-    print(f"Run {run_name}: {len(todo)} of {len(file_ids)} files still to do")
+    print(f"Run {run_name}: {len(todo)} of {len(file_ids)} files still to do; preprocess {args.preprocess}"
+          + (f"; documents {', '.join(d.value for d in docs)} only" if docs else "")
+          + (f"; scans from {args.data_dir}" if args.data_dir != DATA_DIR else ""))
     print(f"Estimate: {est.line()}")
     print(f"  basis: {est.basis}")
     print(f"  FX ₹{est.usd_inr} per USD; eval spend so far ${spent:.2f} (from saved results; "
@@ -310,13 +375,17 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv()
     prompt = load_prompt()
     state = run.init(model=args.model, mode=args.mode, effort=EFFORT, prompt_version=prompt.version,
-                     profile=args.profile, file_ids=file_ids)
+                     profile=args.profile, file_ids=file_ids, preprocess=preprocess,
+                     docs=[d.value for d in docs] if docs else None,
+                     data_dir=_repo_relative(args.data_dir))
     if args.mode == "batch":
         results = run_batch(anthropic.Anthropic(max_retries=4), run, state, model=args.model, prompt=prompt,
-                            file_ids=todo, profile=args.profile)
+                            file_ids=todo, profile=args.profile, preprocess=preprocess, docs=docs,
+                            data_dir=args.data_dir)
     else:
         results = asyncio.run(run_live(run, model=args.model, prompt=prompt, file_ids=todo,
-                                       concurrency=args.concurrency, profile=args.profile))
+                                       concurrency=args.concurrency, profile=args.profile,
+                                       preprocess=preprocess, data_dir=args.data_dir))
     cost = sum((r.cost_usd for r in results), Decimal(0))
     left = [f for f in file_ids if not run.done(f)]
     print(f"Done: {len(results)} files this time, ${cost:.4f} (₹{cost * est.usd_inr:.2f}); "

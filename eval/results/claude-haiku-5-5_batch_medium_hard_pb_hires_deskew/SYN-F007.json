@@ -1,0 +1,645 @@
+{
+  "run_id": "20261028T113452301143Z_SYN-F007_claude-haiku-5-5",
+  "file_id": "SYN-F007",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "prompt_version": "extract_v1+c81cdedb",
+  "profile": "rbi_mfin",
+  "started_at": "2026-10-28T11:34:52.301143Z",
+  "latency_s": 0.0,
+  "usage": {
+    "input_tokens": 7572,
+    "output_tokens": 4730,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd": "0.001561",
+  "cost_inr": "0.1480",
+  "documents": [
+    {
+      "doc_type": "passbook",
+      "latency_s": 0.0,
+      "usage": {
+        "input_tokens": 7572,
+        "output_tokens": 4730,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "cost_inr": "0.1480",
+      "request_id": "msg_011CgUZQhCGuSZL6FUihrBmJ",
+      "stop_reason": "end_turn",
+      "error": null,
+      "deskew_deg": -2.35
+    }
+  ],
+  "extraction": {
+    "file_id": "SYN-F007",
+    "documents": {
+      "passbook": {
+        "doc_type": "passbook",
+        "fields": {
+          "account_holder": {
+            "value": "Rahima Mollah",
+            "confidence": 0.95,
+            "source_doc": "passbook",
+            "source_hint": "header, account holder line",
+            "raw_text": "Rahima Mollah"
+          },
+          "transactions": {
+            "value": [
+              {
+                "kind": "opening_balance",
+                "date": "2026-03-01",
+                "particulars": "B/F OPENING BALANCE",
+                "withdrawal": null,
+                "deposit": null,
+                "balance": 1160,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-01",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6780,
+                "balance": 7940,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-14",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5820,
+                "balance": 13760,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-19",
+                "particulars": "ATM WDL",
+                "withdrawal": 4150,
+                "deposit": null,
+                "balance": 9610,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-23",
+                "particulars": "UPI/DR",
+                "withdrawal": 3190,
+                "deposit": null,
+                "balance": 6420,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-23",
+                "particulars": "UPI/DR",
+                "withdrawal": 6320,
+                "deposit": null,
+                "balance": 100,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-27",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 3470,
+                "balance": 3570,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-03-29",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3180,
+                "balance": 6750,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3110,
+                "balance": 9860,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-05",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4500,
+                "balance": 14360,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-06",
+                "particulars": "ATM WDL",
+                "withdrawal": 8990,
+                "deposit": null,
+                "balance": 5370,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-09",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2960,
+                "balance": 8330,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-17",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6730,
+                "balance": 15060,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-20",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3170,
+                "balance": 18230,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-04-21",
+                "particulars": "CASH WDL",
+                "withdrawal": 10520,
+                "deposit": null,
+                "balance": 7710,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-03",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 6280,
+                "balance": 13990,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-08",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 1550,
+                "balance": 15540,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-13",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 1210,
+                "balance": 16750,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-17",
+                "particulars": "CASH WDL",
+                "withdrawal": 7290,
+                "deposit": null,
+                "balance": 9460,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-21",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2660,
+                "balance": 12120,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-23",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 9770,
+                "balance": 21890,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-26",
+                "particulars": "UPI/DR",
+                "withdrawal": 4760,
+                "deposit": null,
+                "balance": 17130,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-05-28",
+                "particulars": "UPI/DR",
+                "withdrawal": 6820,
+                "deposit": null,
+                "balance": 10310,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-04",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 6320,
+                "balance": 16630,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-05",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2350,
+                "balance": 18980,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-12",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2630,
+                "balance": 21610,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-12",
+                "particulars": "UPI/DR",
+                "withdrawal": 6660,
+                "deposit": null,
+                "balance": 14950,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-14",
+                "particulars": "CASH WDL",
+                "withdrawal": 2390,
+                "deposit": null,
+                "balance": 12560,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-15",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 4190,
+                "balance": 16750,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 4150,
+                "deposit": null,
+                "balance": 12600,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-25",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 2300,
+                "balance": 14900,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-06-25",
+                "particulars": "CASH WDL",
+                "withdrawal": 2600,
+                "deposit": null,
+                "balance": 12300,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-03",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3640,
+                "balance": 15940,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-05",
+                "particulars": "CASH WDL",
+                "withdrawal": 2080,
+                "deposit": null,
+                "balance": 13860,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-06",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 2570,
+                "balance": 16430,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 11400,
+                "balance": 27830,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-08",
+                "particulars": "CASH WDL",
+                "withdrawal": 4290,
+                "deposit": null,
+                "balance": 23540,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-12",
+                "particulars": "UPI/DR",
+                "withdrawal": 5370,
+                "deposit": null,
+                "balance": 18170,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-17",
+                "particulars": "UPI/DR",
+                "withdrawal": 2980,
+                "deposit": null,
+                "balance": 15190,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-07-31",
+                "particulars": "SMS CHGS",
+                "withdrawal": 10,
+                "deposit": null,
+                "balance": 15180,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-03",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 4900,
+                "balance": 20080,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-05",
+                "particulars": "UPI/CR",
+                "withdrawal": null,
+                "deposit": 5260,
+                "balance": 25340,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-20",
+                "particulars": "UPI/DR",
+                "withdrawal": 7390,
+                "deposit": null,
+                "balance": 17950,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-21",
+                "particulars": "UPI/DR",
+                "withdrawal": 3830,
+                "deposit": null,
+                "balance": 14120,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-23",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 5210,
+                "balance": 19330,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-24",
+                "particulars": "CASH WDL",
+                "withdrawal": 6360,
+                "deposit": null,
+                "balance": 12970,
+                "confidence": 0.9
+              },
+              {
+                "kind": "entry",
+                "date": "2026-08-30",
+                "particulars": "BY CASH",
+                "withdrawal": null,
+                "deposit": 3720,
+                "balance": 16690,
+                "confidence": 0.9
+              }
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "transaction table",
+            "raw_text": ""
+          },
+          "monthly_inflows": {
+            "value": [
+              19250,
+              20470,
+              21470,
+              17790,
+              17610,
+              19090
+            ],
+            "confidence": 0.9,
+            "source_doc": "passbook",
+            "source_hint": "deposits summed per calendar month (03/2026: ₹19,250; 04/2026: ₹20,470; 05/2026: ₹21,470; 06/2026: ₹17,790; 07/2026: ₹17,610; 08/2026: ₹19,090)",
+            "raw_text": ""
+          }
+        },
+        "observations": [],
+        "error": null
+      }
+    },
+    "model": "claude-haiku-5-5",
+    "prompt_version": "extract_v1+c81cdedb"
+  },
+  "decision": {
+    "file_id": "SYN-F007",
+    "route": "RETURN_WITH_REASONS",
+    "profile": "rbi_mfin",
+    "flags": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The application form is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "application_form",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The identity is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "identity",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The address proof is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "address_proof",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "severity": "return",
+        "message": "The income assessment is missing from the file.",
+        "evidence": [
+          {
+            "source_doc": "income_assessment",
+            "field": "document",
+            "value": "missing",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "reasons_for_field_officer": [
+      "The application form is missing from the file.",
+      "The identity is missing from the file.",
+      "The address proof is missing from the file.",
+      "The income assessment is missing from the file."
+    ],
+    "needs_human_because": [],
+    "rule_results": [
+      {
+        "rule_id": "R3",
+        "passed": true,
+        "computed": "2 microfinance lenders: Synthetic MFI K, Precheck Demo Lender",
+        "threshold": "≤ 3",
+        "message": "The borrower would have 2 microfinance lenders including this one; the limit is 3.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].lender",
+            "value": "Synthetic MFI K",
+            "detail": ""
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "lender",
+            "value": "Precheck Demo Lender",
+            "detail": ""
+          }
+        ]
+      },
+      {
+        "rule_id": "R4",
+        "passed": true,
+        "computed": "₹86,260",
+        "threshold": "≤ ₹2,00,000",
+        "message": "Microfinance and unsecured debt including this loan would be ₹86,260; the limit is ₹2,00,000.",
+        "evidence": [
+          {
+            "source_doc": "bureau.json",
+            "field": "loans[0].outstanding",
+            "value": "₹11,260",
+            "detail": "Synthetic MFI K (microfinance)"
+          },
+          {
+            "source_doc": "proposed_loan",
+            "field": "amount",
+            "value": "₹75,000",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "officer_notes": [
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The application form is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में ऋण आवेदन पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The identity is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पहचान पत्र नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The address proof is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में पते का प्रमाण नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      },
+      {
+        "code": "D1",
+        "rule_id": "X-DOCS",
+        "en": "The income assessment is missing from the file. Please collect it from the borrower and resubmit.",
+        "hi": "फ़ाइल में परिवार की आय का आकलन नहीं है। कृपया उधारकर्ता से लेकर फ़ाइल दोबारा जमा करें।"
+      }
+    ]
+  },
+  "batch": true,
+  "batch_id": "msgbatch_01LUGtQVgQDUWHGN6KBbpU8K",
+  "preprocess": "deskew_v1",
+  "log_path": "/Users/anshikagupta/code/mfi-precheck/runs/20261028T113452301143Z_SYN-F007_claude-haiku-5-5.json"
+}

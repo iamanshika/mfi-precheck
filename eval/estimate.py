@@ -104,15 +104,19 @@ def estimate(
     profile: TokenProfile,
     input_tokens: dict[DocType, float] | None = None,
     pricing: dict | None = None,
+    docs: list[DocType] | None = None,
 ) -> Estimate:
     """Priced per request with the model's own prices, using `profile`'s token
-    counts (which may come from another model's logs; see `basis`)."""
+    counts (which may come from another model's logs; see `basis`). `docs`
+    limits the estimate to those document types."""
     pricing = pricing or load_pricing()
     low = high = Decimal(0)
     requests = 0
     for fid in file_ids:
         for doc_name in label(fid)["documents_present"]:
             doc = DocType(doc_name)
+            if docs is not None and doc not in docs:
+                continue
             n_in = round(input_tokens[doc] if input_tokens else profile.input_mean(doc))
             requests += 1
             low += request_cost_usd(TokenUsage(input_tokens=n_in, output_tokens=round(profile.output_mean(doc))),
@@ -126,6 +130,28 @@ def estimate(
         basis += f". ASSUMPTION: no {model} logs yet, so {model} is assumed to use {profile.model}'s token counts"
     return Estimate(model=model, files=len(file_ids), requests=requests, batch=batch, low_usd=low,
                     high_usd=high, usd_inr=to_inr(Decimal(1), pricing), basis=basis)
+
+
+COUNT_SAMPLE = 3  # images counted per document type
+
+
+def count_input_tokens(client, model: str, paths: dict[DocType, list[Path]], prompt,
+                       preprocess: str | None) -> dict[DocType, float]:
+    """Mean input tokens per document type, from count_tokens on the exact
+    requests (prompt, schema and preprocessed image) for a few of `paths`.
+    Free; used when the images differ from the logged runs (e.g. high-res)."""
+    from agent.client import batch_request
+
+    out = {}
+    for doc, ps in paths.items():
+        counts = []
+        for p in ps[:COUNT_SAMPLE]:
+            params, _ = batch_request(model, doc, p, prompt, "medium", preprocess)
+            counts.append(client.messages.count_tokens(
+                model=model, system=params["system"], messages=params["messages"],
+                output_config={"format": params["output_config"]["format"]}).input_tokens)
+        out[doc] = statistics.fmean(counts)
+    return out
 
 
 def spent_so_far(results_dir: Path = RESULTS_DIR) -> Decimal:

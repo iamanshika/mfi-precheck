@@ -7,6 +7,7 @@ eval/subsets.json so every run and report uses the same files.
 - sonnet_latency4: from latency12: one English file per difficulty plus one Hindi file
 - subset40:        Sonnet comparison set; every defect D1-D11 at least 3 times,
                    at least 4 D2v traps, difficulty and language spread; no dev files
+- medium_hard:     every medium and hard file: the v2 passbook preprocessing arms
 
 python -m eval.subsets   (re)writes eval/subsets.json and prints the composition.
 """
@@ -98,7 +99,13 @@ def build() -> dict[str, list[str]]:
         "latency12": latency,
         "sonnet_latency4": sonnet_latency4(latency, rng),
         "subset40": subset40(rng),
+        "medium_hard": medium_hard(),
     }
+
+
+def medium_hard() -> list[str]:
+    """Every medium and hard file (dev files included, as in the v1 passbook table). No RNG."""
+    return [f for f in all_file_ids() if label(f)["difficulty"] in ("medium", "hard")]
 
 
 def load() -> dict[str, list[str]]:

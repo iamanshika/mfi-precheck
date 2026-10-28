@@ -139,5 +139,276 @@
         "before": 0
       }
     }
+  },
+  "passbook_arms": {
+    "files": [
+      "SYN-F003",
+      "SYN-F004",
+      "SYN-F006",
+      "SYN-F007",
+      "SYN-F008",
+      "SYN-F009",
+      "SYN-F011",
+      "SYN-F014",
+      "SYN-F015",
+      "SYN-F016",
+      "SYN-F017",
+      "SYN-F018",
+      "SYN-F019",
+      "SYN-F020",
+      "SYN-F021",
+      "SYN-F022",
+      "SYN-F023",
+      "SYN-F026",
+      "SYN-F027",
+      "SYN-F029",
+      "SYN-F030",
+      "SYN-F032",
+      "SYN-F034",
+      "SYN-F035",
+      "SYN-F036",
+      "SYN-F037",
+      "SYN-F038",
+      "SYN-F039",
+      "SYN-F040",
+      "SYN-F041",
+      "SYN-F045",
+      "SYN-F046",
+      "SYN-F047",
+      "SYN-F048",
+      "SYN-F049",
+      "SYN-F050",
+      "SYN-F051",
+      "SYN-F052",
+      "SYN-F053",
+      "SYN-F054",
+      "SYN-F056",
+      "SYN-F062",
+      "SYN-F064",
+      "SYN-F065",
+      "SYN-F066",
+      "SYN-F067",
+      "SYN-F068",
+      "SYN-F069",
+      "SYN-F071",
+      "SYN-F072",
+      "SYN-F073",
+      "SYN-F074",
+      "SYN-F075",
+      "SYN-F077",
+      "SYN-F079",
+      "SYN-F080",
+      "SYN-F081",
+      "SYN-F082",
+      "SYN-F083",
+      "SYN-F085",
+      "SYN-F086",
+      "SYN-F087",
+      "SYN-F088",
+      "SYN-F095",
+      "SYN-F099",
+      "SYN-F100",
+      "SYN-F102",
+      "SYN-F103",
+      "SYN-F106",
+      "SYN-F107",
+      "SYN-F108",
+      "SYN-F110",
+      "SYN-F112",
+      "SYN-F113",
+      "SYN-F114",
+      "SYN-F116",
+      "SYN-F117",
+      "SYN-F118",
+      "SYN-F120"
+    ],
+    "inr_per_passbook_request": {
+      "deskew only": 0.101,
+      "high-res + deskew": 0.111,
+      "high-res only": 0.149,
+      "v1 Haiku": 0.137
+    },
+    "passbook_reading": {
+      "deskew only": {
+        "by_difficulty": {
+          "hard": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 39,
+            "right": 38,
+            "right, held back by low confidence": 1,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          },
+          "medium": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 40,
+            "right": 40,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "total": {
+          "date_shift_explains": 0,
+          "failed_reconciliation": 0,
+          "not extracted": 0,
+          "passbooks": 79,
+          "right": 78,
+          "right, held back by low confidence": 1,
+          "wrong, failed reconciliation": 0,
+          "wrong, low model confidence": 0,
+          "wrong, passed unflagged": 0
+        }
+      },
+      "high-res + deskew": {
+        "by_difficulty": {
+          "hard": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 39,
+            "right": 39,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          },
+          "medium": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 0,
+            "not extracted": 0,
+            "passbooks": 40,
+            "right": 40,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 0,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "total": {
+          "date_shift_explains": 0,
+          "failed_reconciliation": 0,
+          "not extracted": 0,
+          "passbooks": 79,
+          "right": 79,
+          "right, held back by low confidence": 0,
+          "wrong, failed reconciliation": 0,
+          "wrong, low model confidence": 0,
+          "wrong, passed unflagged": 0
+        }
+      },
+      "high-res only": {
+        "by_difficulty": {
+          "hard": {
+            "date_shift_explains": 25,
+            "failed_reconciliation": 23,
+            "not extracted": 0,
+            "passbooks": 39,
+            "right": 5,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 23,
+            "wrong, low model confidence": 7,
+            "wrong, passed unflagged": 0
+          },
+          "medium": {
+            "date_shift_explains": 0,
+            "failed_reconciliation": 2,
+            "not extracted": 0,
+            "passbooks": 40,
+            "right": 38,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 2,
+            "wrong, low model confidence": 0,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "total": {
+          "date_shift_explains": 25,
+          "failed_reconciliation": 25,
+          "not extracted": 0,
+          "passbooks": 79,
+          "right": 43,
+          "right, held back by low confidence": 4,
+          "wrong, failed reconciliation": 25,
+          "wrong, low model confidence": 7,
+          "wrong, passed unflagged": 0
+        }
+      },
+      "v1 Haiku": {
+        "by_difficulty": {
+          "hard": {
+            "date_shift_explains": 23,
+            "failed_reconciliation": 22,
+            "not extracted": 0,
+            "passbooks": 39,
+            "right": 7,
+            "right, held back by low confidence": 4,
+            "wrong, failed reconciliation": 22,
+            "wrong, low model confidence": 6,
+            "wrong, passed unflagged": 0
+          },
+          "medium": {
+            "date_shift_explains": 4,
+            "failed_reconciliation": 4,
+            "not extracted": 0,
+            "passbooks": 40,
+            "right": 35,
+            "right, held back by low confidence": 0,
+            "wrong, failed reconciliation": 4,
+            "wrong, low model confidence": 1,
+            "wrong, passed unflagged": 0
+          }
+        },
+        "total": {
+          "date_shift_explains": 27,
+          "failed_reconciliation": 26,
+          "not extracted": 0,
+          "passbooks": 79,
+          "right": 42,
+          "right, held back by low confidence": 4,
+          "wrong, failed reconciliation": 26,
+          "wrong, low model confidence": 7,
+          "wrong, passed unflagged": 0
+        }
+      }
+    },
+    "runs": {
+      "deskew only": "claude-haiku-5-5_batch_medium_hard_pb_deskew",
+      "high-res + deskew": "claude-haiku-5-5_batch_medium_hard_pb_hires_deskew",
+      "high-res only": "claude-haiku-5-5_batch_medium_hard_pb_hires",
+      "v1 Haiku": "claude-haiku-5-5_batch_all"
+    },
+    "spliced_routes": {
+      "deskew only": {
+        "escalated": 26,
+        "files": 79,
+        "inr_per_file": 0.242,
+        "route_correct": 76
+      },
+      "high-res + deskew": {
+        "escalated": 26,
+        "files": 79,
+        "inr_per_file": 0.252,
+        "route_correct": 76
+      },
+      "high-res only": {
+        "escalated": 49,
+        "files": 79,
+        "inr_per_file": 0.291,
+        "route_correct": 53
+      },
+      "v1 Haiku": {
+        "escalated": 50,
+        "files": 79,
+        "inr_per_file": 0.279,
+        "route_correct": 52
+      }
+    }
   }
 }
