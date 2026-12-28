@@ -1,0 +1,36 @@
+.figure { margin: 0; }
+.figure svg, .mini svg { width: 100%; height: auto; display: block; overflow: visible; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+.tick { fill: var(--muted); font-size: 11px; font-family: var(--font-b); font-variant-numeric: tabular-nums; }
+.axisLabel { fill: var(--muted); font-size: 11px; font-family: var(--font-b); }
+.label { fill: var(--ink); font-size: 12px; font-weight: 600; font-family: var(--font-b); font-variant-numeric: tabular-nums; }
+.sublabel { fill: var(--muted); font-size: 11px; font-family: var(--font-b); font-variant-numeric: tabular-nums; }
+.markInk { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.markMuted { fill: var(--muted); stroke: var(--paper); stroke-width: 2; }
+
+.multiples { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.mini { margin: 0; border-top: 1px solid var(--rule); padding-top: 10px; --tone: var(--ink); }
+.mini figcaption { font-size: 0.88rem; font-weight: 600; }
+.mini figcaption span { font-weight: 400; font-size: 0.8rem; }
+.tone_ready { --tone: var(--ready); }
+.tone_return { --tone: var(--return); }
+.tone_escalate { --tone: var(--escalate); }
+.line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot { fill: var(--tone); stroke: var(--paper); stroke-width: 2; }
+
+.bars { display: grid; gap: 8px; margin: 12px 0; max-width: 640px; }
+.bar { display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 1fr) 52px; gap: 12px; align-items: center; font-size: 0.92rem; }
+.barTrack { height: 12px; background: var(--tint); position: relative; }
+.barTrack > span { position: absolute; inset: 0 auto 0 0; background: var(--muted); border-radius: 0 2px 2px 0; }
+.barOn .barTrack > span { background: var(--ready); }
+.barOn .barLabel { font-weight: 600; }
+.barValue { text-align: right; }
+
+.confusion td.cell { font-weight: 600; text-align: center; padding-left: 0; }
+.confusion th { white-space: nowrap; }
+.diag_READY { background: var(--ready-wash); color: var(--ready-text); }
+.diag_RETURN { background: var(--return-wash); color: var(--return-text); }
+.diag_ESCALATE { background: var(--escalate-wash); color: var(--escalate-text); }
+.offDiag { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.zero { color: var(--muted); font-weight: 400 !important; }

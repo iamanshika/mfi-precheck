@@ -1,0 +1,67 @@
+.hero { padding: 48px 0 64px; overflow: hidden; }
+@media (min-width: 960px) { .hero { padding: 88px 0 96px; } }
+
+.grid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; } }
+
+.copy h1 { max-width: 18ch; margin-bottom: 20px; }
+.what { font-size: 1.12rem; max-width: 44ch; }
+.results { font-size: 1.12rem; max-width: 44ch; border-left: 3px solid var(--ink); padding-left: 14px; margin: 24px 0 28px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.actions a:not(:global(.btn)) { font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.synthetic { margin-top: 20px; }
+
+/* the desk: pages fanned like papers, decision note on top */
+.desk { margin: 0; position: relative; padding-bottom: 8px; }
+.pile { position: relative; height: 330px; margin-left: 14px; }
+@media (min-width: 960px) { .pile { margin-left: 0; } }
+@media (min-width: 480px) { .pile { height: 400px; } }
+@media (min-width: 960px) { .pile { height: 430px; } }
+
+.page {
+  position: absolute; top: 0; left: 0;
+  width: 42%; max-width: 240px; height: auto; aspect-ratio: 1118 / 1568; object-fit: cover;
+  border: 1px solid var(--rule-strong); background: var(--sheet);
+  box-shadow: 0 1px 0 var(--rule-strong);
+  transform-origin: 50% 90%;
+  /* --i: 0 (back) … 4 (front) */
+  left: calc(var(--i) * 11%);
+  top: calc(var(--i) * 6px);
+  transform: rotate(calc(-7deg + var(--i) * 3.2deg));
+}
+
+.note {
+  position: absolute; right: 0; bottom: -12px;
+  width: min(380px, 78%);
+  background: var(--sheet); border: 1px solid var(--rule-strong); border-left: 4px solid var(--escalate);
+  padding: 14px 16px 12px; transform: rotate(-1.2deg);
+  animation: land 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 700ms both;
+}
+@media (max-width: 479px) {
+  .note { position: relative; width: auto; margin: -110px 0 0 12px; transform: rotate(-0.8deg); }
+}
+.noteHead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.stamp { font-size: 1.02rem; transform: rotate(-3deg); }
+.flags { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.flags li { display: grid; gap: 1px; min-width: 0; }
+.flagTitle { font-weight: 600; font-size: 0.98rem; }
+.code { font-weight: 400; font-size: 0.72rem; color: var(--muted); margin-left: 4px; }
+.line { font-size: 0.88rem; }
+/* what differs: a label, then the two sides as cells (value over where it came from) */
+.diff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 14px; font-size: 0.88rem; }
+.diff > :global(.muted) { grid-column: 1 / -1; font-size: 0.8rem; }
+.side { min-width: 0; display: grid; justify-items: start; }
+.where { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.diff mark { background: var(--escalate-wash); color: var(--ink); font-weight: 600; font-size: 1rem; padding: 0 3px; border-bottom: 2px solid var(--escalate); }
+
+@keyframes land {
+  0% { opacity: 0; transform: rotate(-4deg) scale(1.14); }
+  70% { opacity: 1; transform: rotate(-0.8deg) scale(0.99); }
+  100% { opacity: 1; transform: rotate(-1.2deg) scale(1); }
+}
+@media (max-width: 479px) {
+  @keyframes land {
+    0% { opacity: 0; transform: rotate(-3deg) scale(1.1); }
+    100% { opacity: 1; transform: rotate(-0.8deg) scale(1); }
+  }
+}

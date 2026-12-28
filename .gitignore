@@ -27,6 +27,11 @@ runs/*
 node_modules/
 web/.next/
 web/.vercel/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+# Vendored copy of agent/, rules/, config/ and sample scans for the live function
+# (regenerate with: uv run python web/scripts/prepare_assets.py)
+web/api/_vendor/
 
 # OS
 .DS_Store
