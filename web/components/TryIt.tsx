@@ -139,8 +139,12 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
         <h2>Check a sample file</h2>
         <p className="lede">
           Pick a synthetic borrower file. <strong>Replay</strong> shows the saved {model} run from the evaluation.{" "}
-          <strong>Run live</strong> sends the same file to the agent now. You can only run these bundled files; nothing
-          can be uploaded.
+          {liveAvailable && (
+            <>
+              <strong>Run live</strong> sends the same file to the agent now.{" "}
+            </>
+          )}
+          You can only run these bundled files; nothing can be uploaded.
         </p>
 
         <div className={styles.layout}>
@@ -308,7 +312,9 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
                         </div>
                       )}
                       <p className={styles.flagMsg}>{f.message}</p>
-                      {f.evidence.length > 0 && (
+                      {diff && f.ruleId === "X-ADDR" ? (
+                        <p className="tiny muted">Both full addresses are under &ldquo;What the agent read&rdquo; below.</p>
+                      ) : f.evidence.length > 0 && (
                         <ul className={styles.evidence}>
                           {f.evidence.map((e, j) => (
                             <li key={j}>

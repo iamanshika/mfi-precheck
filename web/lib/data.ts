@@ -354,7 +354,13 @@ export function loadPageData() {
     headModel: need(runs, "haiku_batch", "models", "0") as string,
     all: headline(need(haiku, "headline", "all")),
     exclDev: headline(need(haiku, "headline", "excl_dev")),
-    latency: { n: num(latency, "n"), median: num(latency, "median_s"), p90: num(latency, "p90_s") },
+    latency: {
+      n: num(latency, "n"),
+      median: num(latency, "median_s"),
+      p90: num(latency, "p90_s"),
+      // the live timing predates deskew, so the page states deskew's own time next to it
+      deskewPerPage: num(report, "offline", "deskew_check", "seconds_per_page", "median"),
+    },
     baseline: readBaseline(),
     comparison: {
       files: num(comparison, "haiku", "files"),

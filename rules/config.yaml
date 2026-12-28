@@ -1,13 +1,15 @@
 # Policy thresholds and rule profiles. The code in rules/policy.py reads every
 # number from here; nothing is hardcoded.
 #
-# Re-verify every regulatory source against the current RBI and MFIN texts
-# before publishing, and cite them in the README.
+# Regulatory sources checked 2026-12-29 against the RBI page and the MFIN
+# compendium of 10 Dec 2026 (both linked in the README). RBI moved the 2022
+# Microfinance Loans Directions into entity-wise Directions on 28 Nov 2025; the
+# NBFC text is cited here. Banks have their own version: check it before use.
 
 default_profile: rbi_mfin
 
-# PLACEHOLDER. Calibrated from eval data in Stage 4 (target: 98% field accuracy
-# above the threshold); the choice is documented in eval/report.md.
+# Kept at 0.75 after the Stage 4 calibration review (target: 98% field accuracy
+# above the threshold); the reasons are in eval/report.md, "Threshold decision".
 confidence_threshold: 0.75
 
 # Fields that must be extracted at or above confidence_threshold. A required
@@ -26,8 +28,8 @@ rules:
     label: Annual household income within the microfinance cap
     kind: regulation
     source: >-
-      RBI Master Direction - Regulatory Framework for Microfinance Loans, 2022
-      (updated 17 Jul 2025), para 3.1
+      RBI (NBFC - Credit Facilities) Directions, 2025 (updated 15 Jul 2026), para 51;
+      formerly the 2022 Microfinance Loans Directions, para 3.1
     params:
       max_annual_income: 300000
 
@@ -35,22 +37,22 @@ rules:
     label: Monthly repayment obligations within 50% of monthly household income
     kind: regulation
     source: >-
-      RBI Master Direction - Regulatory Framework for Microfinance Loans, 2022
-      (updated 17 Jul 2025), para 5.1
+      RBI (NBFC - Credit Facilities) Directions, 2025 (updated 15 Jul 2026), paras 55-56;
+      formerly the 2022 Microfinance Loans Directions, para 5.1
     params:
       max_repayment_ratio: 0.50
 
   R3:
     label: Microfinance lenders, including this one, at most 3
     kind: regulation
-    source: MFIN guardrails, effective 1 Apr 2025
+    source: MFIN Guardrails 2.0, lender cap, effective 1 Apr 2025
     params:
       max_lenders: 3
 
   R4:
     label: Microfinance plus unsecured retail indebtedness, including this loan, within cap
     kind: regulation
-    source: MFIN guardrails, effective 1 Apr 2025
+    source: MFIN Guardrails 2.0, indebtedness cap, effective 1 Jan 2025
     params:
       max_indebtedness: 200000
 

@@ -1,5 +1,5 @@
 import type { PageData } from "@/lib/data";
-import { AUTHOR, GITHUB, LINKEDIN } from "@/lib/site";
+import { AUTHOR, GITHUB, LINKEDIN, MEMO, MFIN_SOURCE, RBI_SOURCE } from "@/lib/site";
 
 export function Footer({ data }: { data: PageData }) {
   return (
@@ -12,16 +12,19 @@ export function Footer({ data }: { data: PageData }) {
           and face match, which this agent does not replace.
         </p>
         <p>
-          <strong>Regulation.</strong> RBI Master Direction, Regulatory Framework for Microfinance Loans, 2022 (updated
-          July 17, 2025): income cap and repayment-to-income limit. MFIN guardrails (effective April 1, 2025): lender
-          count and indebtedness caps. Age and passbook-divergence checks are illustrative lender policy, not regulation.
+          <strong>Regulation.</strong> Income cap and repayment-to-income limit:{" "}
+          <a href={RBI_SOURCE}>RBI NBFC Credit Facilities Directions, 2025</a>, paras 51 and 55–56, which replaced the
+          2022 Microfinance Loans Directions for NBFCs. Lender count and indebtedness caps:{" "}
+          <a href={MFIN_SOURCE}>MFIN Guardrails 2.0</a>, an industry code for members. Age and passbook-divergence checks
+          are illustrative lender policy, not regulation.
         </p>
         <p className="muted">
           Report {data.version}, generated {data.generatedAt.slice(0, 10)}. Prices as of {data.pricing.asOf}, ₹
           {data.pricing.usdInr}/USD.
         </p>
         <p>
-          Built by {AUTHOR} · <a href={LINKEDIN}>LinkedIn</a> · <a href={GITHUB}>GitHub</a>
+          Built by {AUTHOR} · <a href={LINKEDIN}>LinkedIn</a> · <a href={GITHUB}>GitHub</a> ·{" "}
+          <a href={MEMO}>Deployment memo</a>
         </p>
       </div>
     </footer>

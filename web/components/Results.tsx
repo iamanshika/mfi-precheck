@@ -194,6 +194,10 @@ export function Results({ data }: { data: PageData }) {
                   Development files ({data.devFiles.join(", ")}) were used to tune the agent. Prices as of {data.pricing.asOf}{" "}
                   at ₹{data.pricing.usdInr}/USD; without the batch discount a file costs {inr(all.inrLiveEquivalent)}.
                 </p>
+                <p className="tiny muted">
+                  Time per file was measured live on v1, before pages were straightened. Straightening adds a median{" "}
+                  {latency.deskewPerPage.toFixed(2)} s a page, measured separately; {data.version} itself was not re-timed.
+                </p>
               </div>
               <div>
                 <h4 className={styles.sub}>Where each file went</h4>
