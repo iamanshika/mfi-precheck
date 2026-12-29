@@ -19,4 +19,11 @@ cd web
 npx vercel pull --yes --environment="$ENVIRONMENT"
 npx vercel build $PROD
 npm run -s check-numbers
+
+# Never upload env files or private notes, not even inside a server bundle.
+if find .vercel/output -name ".env*" -o -name "BUILD_PLAN*" | grep -q . ||
+  grep -rlE '"[^"]*(\.env|BUILD_PLAN)[^"]*":' .vercel/output/functions --include=.vc-config.json; then
+  echo "Refusing to deploy: private file in the build output. Move web/.env.local away and rebuild." >&2
+  exit 1
+fi
 npx vercel deploy --prebuilt $PROD

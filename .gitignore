@@ -32,6 +32,10 @@ web/tsconfig.tsbuildinfo
 # Vendored copy of agent/, rules/, config/ and sample scans for the live function
 # (regenerate with: uv run python web/scripts/prepare_assets.py)
 web/api/_vendor/
+# Written by `vercel build` from requirements.txt
+web/api/pyproject.toml
+web/api/uv.lock
+web/api/.python-version
 
 # OS
 .DS_Store

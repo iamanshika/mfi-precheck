@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
   "functions": {
     "api/precheck.py": {
       "maxDuration": 60,
       "memory": 1024,
-      "excludeFiles": "{node_modules/**,.next/**,public/**,scripts/**}"
+      "excludeFiles": "{.env*,.vercel/**,node_modules/**,.next/**,public/**,scripts/**}"
     }
   }
 }

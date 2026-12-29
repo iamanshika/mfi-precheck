@@ -8,7 +8,7 @@ An AI agent that checks a microfinance borrower file before a loan officer sees 
 
 It never approves or rejects a loan. A person always decides.
 
-**Live demo:** _link to be added at deployment_ · **Deployment memo:** [docs/memo.md](docs/memo.md)
+**Live demo:** [mfi-precheck.vercel.app](https://mfi-precheck.vercel.app) · **Deployment memo:** [docs/memo.md](docs/memo.md)
 
 ## Results
 
