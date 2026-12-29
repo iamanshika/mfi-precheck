@@ -56,6 +56,9 @@ export interface Baseline {
   medianSeconds: number;
   routeAccuracy: Rate;
   defectRecall: Rate;
+  falseFlags: number;
+  /** the agent's saved run on the same files */
+  agent: { routeAccuracy: Rate; defectRecall: Rate; falseFlags: number };
 }
 
 function median(xs: number[]): number {
@@ -64,7 +67,7 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
-function readBaseline(): Baseline | null {
+function readBaseline(report: Json): Baseline | null {
   if (!fs.existsSync(/*turbopackIgnore: true*/ BASELINE_PATH)) return null;
   const lines = fs.readFileSync(/*turbopackIgnore: true*/ BASELINE_PATH, "utf-8").split(/\r?\n/).filter((l) => l.trim());
   if (lines.length < 2) return null; // header only: Stage 5 not done, so nothing is shown
@@ -80,24 +83,37 @@ function readBaseline(): Baseline | null {
     const cells = line.match(/("([^"]*)"|[^,]*)(,|$)/g)!.map((c) => c.replace(/,$/, "").replace(/^"|"$/g, "").trim());
     return { fileId: cells[iFile], seconds: Number(cells[iSec]), route: cells[iRoute], defects: cells[iDef] ?? "" };
   });
-  let routeOk = 0;
-  let caught = 0;
+  const perFile = new Map<string, Json>((need(report, "haiku", "per_file") as Json[]).map((p) => [p.file_id, p]));
+  const human = { routeOk: 0, caught: 0, falseFlags: 0 };
+  const agent = { routeOk: 0, caught: 0, falseFlags: 0 };
   let expected = 0;
   for (const row of rows) {
     if (!Number.isFinite(row.seconds)) throw new Error(`human_baseline.csv: bad seconds for ${row.fileId}`);
     const label = readJson(path.join(LABELS_DIR, `${row.fileId}.json`));
-    if (shortRoute(row.route.toUpperCase()) === shortRoute(label.expected_route)) routeOk++;
-    const found = new Set(row.defects.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean));
+    const pf = perFile.get(row.fileId);
+    if (!pf) throw new Error(`human_baseline.csv: ${row.fileId} is not in report.haiku.per_file`);
     const truth = new Set<string>((label.defects as Json[]).map((d) => d.code));
     expected += truth.size;
-    for (const code of truth) if (found.has(code)) caught++;
+    const score = (who: typeof human, route: string, codes: string[]) => {
+      if (shortRoute(route) === shortRoute(label.expected_route)) who.routeOk++;
+      // LOW_CONF is an escalation reason, not a defect
+      for (const code of new Set(codes.filter((c) => /^D\d+$/.test(c)))) truth.has(code) ? who.caught++ : who.falseFlags++;
+    };
+    score(human, row.route.toUpperCase(), row.defects.toUpperCase().split(/[^A-Z0-9]+/));
+    score(agent, pf.agent, pf.flags);
   }
   const r = (k: number, n: number): Rate => ({ k, n, pct: n ? Math.round((1000 * k) / n) / 10 : null });
   return {
     files: rows.length,
     medianSeconds: median(rows.map((r) => r.seconds)),
-    routeAccuracy: r(routeOk, rows.length),
-    defectRecall: r(caught, expected),
+    routeAccuracy: r(human.routeOk, rows.length),
+    defectRecall: r(human.caught, expected),
+    falseFlags: human.falseFlags,
+    agent: {
+      routeAccuracy: r(agent.routeOk, rows.length),
+      defectRecall: r(agent.caught, expected),
+      falseFlags: agent.falseFlags,
+    },
   };
 }
 
@@ -170,6 +186,12 @@ export interface VersionMetric {
 export interface Sample {
   fileId: string;
   label: string;
+  /** which picker filter the file is under */
+  group: string;
+  /** the applicant's (synthetic) name */
+  name: string;
+  /** whether the live function carries this file's scans */
+  live: boolean;
   hero: boolean;
   difficulty: string;
   language: string;
@@ -190,7 +212,8 @@ function loadSamples(report: Json): Sample[] {
   const perFile = new Map<string, Json>((need(report, "haiku", "per_file") as Json[]).map((p) => [p.file_id, p]));
   const items = need(report, "failures", "haiku", "items") as Json[];
   const causes = need(report, "failures", "haiku", "by_cause") as Json;
-  return (samplesList as { file_id: string; label: string; hero?: boolean }[]).map(({ file_id, label: display, hero }) => {
+  type Entry = { file_id: string; label: string; group: string; hero?: boolean; live?: boolean };
+  return (samplesList as Entry[]).map(({ file_id, label: display, group, hero, live }) => {
     const label = readJson(path.join(LABELS_DIR, `${file_id}.json`));
     const pf = perFile.get(file_id);
     if (!pf) throw new Error(`${file_id} is not in report.haiku.per_file`);
@@ -205,6 +228,10 @@ function loadSamples(report: Json): Sample[] {
     return {
       fileId: file_id,
       label: display,
+      group,
+      // the ID card is in Latin script; fall back to the form when the ID is missing
+      name: label.true_fields.identity?.name ?? need(label, "true_fields", "application_form", "applicant_name"),
+      live: live !== false,
       hero: Boolean(hero),
       difficulty: label.difficulty,
       language: label.language,
@@ -361,7 +388,7 @@ export function loadPageData() {
       // the live timing predates deskew, so the page states deskew's own time next to it
       deskewPerPage: num(report, "offline", "deskew_check", "seconds_per_page", "median"),
     },
-    baseline: readBaseline(),
+    baseline: readBaseline(report),
     comparison: {
       files: num(comparison, "haiku", "files"),
       haiku: modelPoint(comparison, "haiku", need(runs, "haiku_batch", "models", "0"), need(runs, "haiku_batch", "preprocess", "0")),

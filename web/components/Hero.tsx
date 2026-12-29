@@ -1,5 +1,5 @@
 import type { PageData, Sample } from "@/lib/data";
-import { ROUTE_LABEL, seconds } from "@/lib/format";
+import { ROUTE_LABEL } from "@/lib/format";
 import { DOC_LABEL, FLAG_TITLE, difference, flagLine } from "@/lib/run";
 
 import styles from "./Hero.module.css";
@@ -10,7 +10,7 @@ const PILE = ["income_assessment", "passbook", "address_proof", "identity", "app
 const oneIn = (pct: number | null) => (pct ? Math.round(100 / pct) : null);
 
 export function Hero({ data }: { data: PageData }) {
-  const { all, story, baseline, latency } = data;
+  const { all, story, baseline } = data;
   const hero = data.samples.find((s) => s.hero);
   if (!hero) throw new Error("samples.json needs one file with hero: true");
   const now = oneIn(all.escalation.pct);
@@ -31,15 +31,16 @@ export function Hero({ data }: { data: PageData }) {
             {baseline && (
               <>
                 {" "}
-                Checking by hand took {seconds(baseline.medianSeconds)} a file; the agent takes {seconds(latency.median)}.
+                On {baseline.files} files I also checked by hand, I routed {baseline.routeAccuracy.k} correctly and the agent{" "}
+                {baseline.agent.routeAccuracy.k}.
               </>
             )}
           </p>
           <div className={styles.actions}>
             <a className="btn btn-primary" href="#try">
-              Check a sample file
+              Choose a loan application
             </a>
-            <a href="#results">How it was tested</a>
+            <a href="#results">See the results</a>
           </div>
           <p className={`tiny muted ${styles.synthetic}`}>All files are synthetic. No real people or ID numbers.</p>
         </div>
@@ -108,7 +109,7 @@ function HeroFile({ sample }: { sample: Sample }) {
           })}
         </ul>
         <a className="tiny" href="#try" data-open-hero>
-          Open this file in full ↓
+          Open this file in full →
         </a>
       </figcaption>
     </figure>

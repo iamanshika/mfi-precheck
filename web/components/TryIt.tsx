@@ -6,6 +6,8 @@ import type { Sample } from "@/lib/data";
 import { ROUTE_LABEL } from "@/lib/format";
 import { DOC_LABEL, FLAG_TITLE, difference, fieldLabel, headline, rupees, toView, type RunView } from "@/lib/run";
 
+import { Picker } from "./Picker";
+import { TabList } from "./Tabs";
 import styles from "./TryIt.module.css";
 
 type Mode = "replay" | "live";
@@ -16,8 +18,10 @@ const LANG = { en: "English", hi: "Hindi" } as Record<string, string>;
 
 export function TryIt({ samples, threshold, model }: { samples: Sample[]; threshold: number; model: string }) {
   const [index, setIndex] = useState(0);
+  // the gallery first; picking a file swaps it for that file's decision
+  const [open, setOpen] = useState(false);
+  const [detail, setDetail] = useState("flags");
   const [mode, setMode] = useState<Mode>("replay");
-  // starts fully shown: the hero stamp is the page's only motion on load; the reveal streams on a pick
   const [status, setStatus] = useState<Status>("done");
   const [view, setView] = useState<RunView>(samples[0].replay);
   const [step, setStep] = useState(0);
@@ -30,7 +34,7 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
 
   const sample = samples[index];
   const docCount = view.docs.length;
-  const totalSteps = docCount + 3; // read each document, then the answer, the flags, the rules
+  const totalSteps = docCount + 1; // read each document, then the answer
 
   useEffect(() => {
     fetch("/api/precheck", { cache: "no-store" })
@@ -94,16 +98,37 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const pick = useCallback(
+    (i: number) => {
+      setOpen(true);
+      setDetail("flags");
+      replay(i);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    },
+    [replay],
+  );
+  const backToGallery = () => {
+    abort.current?.abort();
+    setOpen(false);
+    // return to the card the visitor came from
+    requestAnimationFrame(() => {
+      const card = document.querySelector<HTMLElement>(`button[data-file="${samples[index].fileId}"]`);
+      card?.focus();
+    });
+  };
+
   // the hero's "open this file" link lands here with the hero file selected
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (!(e.target as HTMLElement).closest("a[data-open-hero]")) return;
       const h = samples.findIndex((s) => s.hero);
-      if (h >= 0) replay(h);
+      if (h >= 0) pick(h);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [samples, replay]);
+  }, [samples, pick]);
 
   // lightbox: Esc closes, focus returns to the thumbnail, the page behind doesn't scroll
   const openZoom = (doc: string, el: HTMLElement) => {
@@ -133,53 +158,40 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
   const meta = (s: Sample) => `${LANG[s.language] ?? s.language} · ${s.difficulty}`;
   const fieldCount = view.docs.reduce((n, d) => n + d.fields.length, 0);
 
+  if (!open)
+    return (
+      <section className={styles.section}>
+        <div className="wrap">
+          <h2>Choose a loan application</h2>
+          <p className="lede">
+            Pick a file and see how the agent checks it. Each one shows the saved {model} run from the evaluation. All the
+            borrowers are synthetic, and nothing can be uploaded.
+          </p>
+          <Picker samples={samples} onPick={pick} />
+        </div>
+      </section>
+    );
+
   return (
-    <section id="try">
+    <section className={styles.section}>
       <div className="wrap">
-        <h2>Check a sample file</h2>
-        <p className="lede">
-          Pick a synthetic borrower file. <strong>Replay</strong> shows the saved {model} run from the evaluation.{" "}
-          {liveAvailable && (
-            <>
-              <strong>Run live</strong> sends the same file to the agent now.{" "}
-            </>
-          )}
-          You can only run these bundled files; nothing can be uploaded.
-        </p>
-
-        <div className={styles.layout}>
-          {/* file list (desktop) / select (phone) */}
-          <nav className={styles.files} aria-label="Sample files">
-            <label className={styles.selectWrap}>
-              <span className="sr-only">Sample file</span>
-              <select value={index} onChange={(e) => replay(Number(e.target.value))} className={styles.select}>
-                {samples.map((s, i) => (
-                  <option key={s.fileId} value={i}>
-                    {s.label} ({meta(s)})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <ul className={styles.list} role="listbox" aria-label="Sample files">
-              {samples.map((s, i) => (
-                <li key={s.fileId}>
-                  <button role="option" aria-selected={i === index} className={styles.item} onClick={() => replay(i)}>
-                    <span className={styles.itemLabel}>{s.label}</span>
-                    <span className={styles.itemMeta}>
-                      {s.fileId} · {meta(s)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className={styles.decision} aria-live="polite">
+        <div className={styles.nav}>
+          <button type="button" className={styles.back} onClick={backToGallery}>
+            ← All applications
+          </button>
+          <button type="button" className={styles.back} onClick={() => pick((index + 1) % samples.length)}>
+            Next application →
+          </button>
+        </div>
+        <div>
+          <div className={styles.decision}>
             <div className={styles.head}>
               <div>
-                <h3 className={styles.fileTitle}>{sample.label}</h3>
+                <h2 ref={heading} tabIndex={-1} className={styles.fileTitle}>
+                  {sample.name}, {rupees(sample.proposed.amount)} loan
+                </h2>
                 <div className="small muted">
-                  {sample.fileId} · {meta(sample)} scan ·{" "}
+                  {sample.label} · {sample.fileId} · {meta(sample)} scan ·{" "}
                   {mode === "replay" ? "replay of the saved run" : status === "loading" ? "running live…" : "live run"}
                 </div>
               </div>
@@ -187,7 +199,7 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
                 <button className="btn" onClick={() => replay(index)} disabled={status === "loading"}>
                   Replay
                 </button>
-                {liveAvailable && (
+                {liveAvailable && sample.live && (
                   <button className="btn btn-primary" onClick={runLive} disabled={status === "loading"}>
                     Run live
                   </button>
@@ -197,7 +209,7 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
             {notice && <p className={styles.notice}>{notice}</p>}
 
             {/* 1. the answer: route, why, and what goes to whom */}
-            <div className={styles.answer}>
+            <div className={styles.answer} aria-live="polite">
               {status === "loading" ? (
                 <ol className={styles.progress}>
                   {view.docs.map((d) => (
@@ -283,10 +295,22 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
                 ))}
             </div>
 
-            {/* 3. flags with evidence */}
-            {shown(docCount + 1) && (
-              <div className={styles.block}>
-                <h4 className={styles.stepTitle}>Flags and evidence</h4>
+            {/* 3. the detail, one tab at a time */}
+            {answered && (
+              <TabList
+                className={styles.detailTabs}
+                label="Details of the decision"
+                active={detail}
+                onSelect={setDetail}
+                tabs={[
+                  { id: "flags", label: `Flags (${view.flags.length})` },
+                  { id: "rules", label: "Rules" },
+                  { id: "read", label: "What the agent read" },
+                ]}
+              />
+            )}
+            {answered && detail === "flags" && (
+              <div className={styles.block} id="panel-flags" role="tabpanel" aria-labelledby="tab-flags">
                 {view.flags.length === 0 && <p className="small muted">No flags raised.</p>}
                 {view.flags.map((f, i) => {
                   const diff = difference(f);
@@ -313,7 +337,7 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
                       )}
                       <p className={styles.flagMsg}>{f.message}</p>
                       {diff && f.ruleId === "X-ADDR" ? (
-                        <p className="tiny muted">Both full addresses are under &ldquo;What the agent read&rdquo; below.</p>
+                        <p className="tiny muted">Both full addresses are under &ldquo;What the agent read&rdquo;.</p>
                       ) : f.evidence.length > 0 && (
                         <ul className={styles.evidence}>
                           {f.evidence.map((e, j) => (
@@ -331,9 +355,9 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
             )}
 
             {/* 4. rules */}
-            {shown(docCount + 2) && (
-              <div className={styles.block}>
-                <h4 className={styles.stepTitle}>Rules, computed in code</h4>
+            {answered && detail === "rules" && (
+              <div className={styles.block} id="panel-rules" role="tabpanel" aria-labelledby="tab-rules">
+                <p className="small muted">Computed in code from the values the agent read and the credit bureau record.</p>
                 <table className={styles.rules}>
                   <tbody>
                     {view.rules.map((r) => (
@@ -354,15 +378,10 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
               </div>
             )}
 
-            {/* 5. what the agent read, collapsed */}
-            {status !== "loading" && (
-              <details className={styles.read}>
-                <summary>
-                  What the agent read{" "}
-                  <span className="muted small">
-                    ({fieldCount} fields from the scans, plus the credit bureau record)
-                  </span>
-                </summary>
+            {/* 5. what the agent read */}
+            {answered && detail === "read" && (
+              <div className={`${styles.block} ${styles.read}`} id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+                <p className="small muted">{fieldCount} fields from the scans, plus the credit bureau record.</p>
                 <p className={styles.confHelp}>
                   <span className={styles.confBar} aria-hidden>
                     <span style={{ width: "88%" }} />
@@ -440,7 +459,7 @@ export function TryIt({ samples, threshold, model }: { samples: Sample[]; thresh
                     </div>
                   ))}
                 </div>
-              </details>
+              </div>
             )}
 
             {!liveAvailable && <p className="tiny muted">Live mode is off right now, so replays show the saved evaluation runs.</p>}

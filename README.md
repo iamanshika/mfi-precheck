@@ -8,6 +8,8 @@ An AI agent that checks a microfinance borrower file before a loan officer sees 
 
 It never approves or rejects a loan. A person always decides.
 
+This project came to life because of a real problem I faced at work, at my microfinance company: loan files have to be checked by hand before anyone can decide on them. Everything in this repository is synthetic, with no real borrower or company data.
+
 **Live demo:** [mfi-precheck.vercel.app](https://mfi-precheck.vercel.app) · **Deployment memo:** [docs/memo.md](docs/memo.md)
 
 ## Results
@@ -25,9 +27,20 @@ Tested on 120 synthetic files (48 clean, 72 with defects injected on purpose), u
 
 - **No defective file was marked ready.** All four wrong routes were unnecessary escalations.
 - **Time per file:** median 13.7 s, 90th percentile 23.3 s, measured live on 12 files with v1. The current version adds a median 0.12 s per straightened page and has not been re-timed.
-- **There is no human baseline yet,** so these results don't show time saved against manual checking.
+- **Tuning files:** five of the 120 were used to tune the agent. Without them, routing accuracy is 111/115 (96.5%).
 
-Five of the 120 files were used to tune the agent. Without them, routing accuracy is 111/115 (96.5%).
+### Against checking by hand
+
+I checked 10 of the files by hand, picked at random by scan difficulty, without seeing the labels.
+
+| Same 10 files | Me, by hand | Agent |
+|---|---|---|
+| Files routed correctly | 7/10 | 10/10 |
+| Defects caught | 7/9 | 9/9 |
+| False flags | 3 | 0 |
+| Median time per file | 241.5 s | 13.7 s, timed on 12 other files |
+
+This is indicative only. It is a small sample, checked once, and I am not a trained loan officer. It also isn't time saved, because an officer still reviews every file. All three of my wrong routes came from comparing passbook deposits with declared income. The raw answers are in [eval/human_baseline.csv](eval/human_baseline.csv).
 
 ### What moved the number
 

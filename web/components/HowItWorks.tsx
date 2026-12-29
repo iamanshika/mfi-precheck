@@ -16,7 +16,7 @@ export function HowItWorks({ data }: { data: PageData }) {
   ];
 
   return (
-    <section id="how">
+    <section>
       <div className="wrap">
         <h2>How it works</h2>
         <p className="lede">The model only reads. Everything that decides a route is plain code you can audit.</p>

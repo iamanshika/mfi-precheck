@@ -95,7 +95,7 @@ code { font-size: 0.88em; background: var(--tint); padding: 0.05em 0.3em; border
 
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-section { padding: 64px 0; border-top: 1px solid var(--rule); }
+section { padding: 40px 0 56px; }
 .lede { font-size: 1.08rem; }
 .muted { color: var(--muted); }
 .small { font-size: 0.88rem; }

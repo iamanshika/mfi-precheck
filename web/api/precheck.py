@@ -23,7 +23,9 @@ HERE = Path(__file__).resolve().parent
 VENDOR = HERE / "_vendor"
 sys.path.insert(0, str(VENDOR))
 
-SAMPLES = {s["file_id"] for s in json.loads((HERE.parent / "samples.json").read_text(encoding="utf-8"))}
+# "live": false marks replay-only files, whose scans are not bundled with the function
+SAMPLES = {s["file_id"] for s in json.loads((HERE.parent / "samples.json").read_text(encoding="utf-8"))
+           if s.get("live", True)}
 MODEL = "claude-haiku-5-5"
 PER_IP_LIMIT = 3
 PER_IP_WINDOW_S = 600

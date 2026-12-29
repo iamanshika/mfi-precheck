@@ -28,8 +28,10 @@ SIZES = {"thumb": 320, "view": 1400}
 PACKAGES = ["agent", "rules", "config"]
 
 
-def sample_ids() -> list[str]:
-    return [s["file_id"] for s in json.loads((WEB / "samples.json").read_text(encoding="utf-8"))]
+def sample_ids(live_only: bool = False) -> list[str]:
+    """live_only leaves out replay-only files ("live": false), which keeps the function under Vercel's size limit."""
+    samples = json.loads((WEB / "samples.json").read_text(encoding="utf-8"))
+    return [s["file_id"] for s in samples if not live_only or s.get("live", True)]
 
 
 def write_images(file_id: str) -> int:
@@ -63,9 +65,9 @@ def vendor(ids: list[str]) -> None:
 
 
 def main() -> None:
-    ids = sample_ids()
-    for file_id in ids:
+    for file_id in sample_ids():
         print(f"{file_id}: {write_images(file_id)} pages")
+    ids = sample_ids(live_only=True)
     vendor(ids)
     size = sum(p.stat().st_size for p in VENDOR.rglob("*") if p.is_file())
     print(f"vendored {', '.join(PACKAGES)} + {len(ids)} files into {VENDOR.relative_to(ROOT)} ({size / 1e6:.0f} MB)")

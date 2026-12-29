@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Demo and human baseline
+- **Human baseline** (`eval/human_baseline.csv`): 10 files checked by hand, 7 routed correctly, 7 of 9 defects caught,
+  median 241.5 s. The page compares it with the agent on the same 10 files. Three file IDs were typed without the
+  "F" and corrected; the answers are as recorded.
+- **Demo redesign:** tabs instead of one long page, and a filterable gallery of 20 loan applications (was 13). The
+  7 new files are replay-only (`"live": false` in `web/samples.json`), so the live function stays under Vercel's size limit.
+- **Regulation sources** now cite the RBI NBFC Credit Facilities Directions, 2025 and MFIN Guardrails 2.0. The
+  indebtedness cap date is corrected to 1 Jan 2025. No thresholds changed.
+
 ### Changed
 - **PIN codes: look-alike letters read as digits** (`agent/crosscheck.py`, `pin_code`). Inside a 6-character,
   PIN-shaped token with at least 4 real digits, S→5, O→0, I/l→1 and B→8 before PINs are compared for D11.
