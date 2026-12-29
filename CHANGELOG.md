@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Demo and human baseline
+- **Origin:** the page and README say a similar system is in use at the author's company. The memo and README say
+  that this version is untested on real files.
 - **Human baseline** (`eval/human_baseline.csv`): 10 files checked by hand, 7 routed correctly, 7 of 9 defects caught,
   median 241.5 s. The page compares it with the agent on the same 10 files. Three file IDs were typed without the
   "F" and corrected; the answers are as recorded.

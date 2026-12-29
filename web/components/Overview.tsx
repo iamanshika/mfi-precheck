@@ -62,7 +62,8 @@ export function Overview({ data }: { data: PageData }) {
               have to be checked by hand before anyone can decide on them.
             </p>
             <p>
-              Everything you see here is synthetic. It contains no borrower or company data. <a href="#about">More about the project</a>
+              A similar system is in use at my company. This public version uses only synthetic data, and every result
+              shown here comes from that data. <a href="#about">More about the project</a>
             </p>
           </div>
         </div>

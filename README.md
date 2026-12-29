@@ -8,7 +8,7 @@ An AI agent that checks a microfinance borrower file before a loan officer sees 
 
 It never approves or rejects a loan. A person always decides.
 
-This project came to life because of a real problem I faced at work, at my microfinance company: loan files have to be checked by hand before anyone can decide on them. Everything in this repository is synthetic, with no real borrower or company data.
+This project came to life because of a real problem I faced at work, at my microfinance company: loan files have to be checked by hand before anyone can decide on them. A similar system is in use at my company. This public version uses only synthetic data, and every result shown here comes from that data.
 
 **Live demo:** [mfi-precheck.vercel.app](https://mfi-precheck.vercel.app) · **Deployment memo:** [docs/memo.md](docs/memo.md)
 
@@ -110,14 +110,14 @@ cd web && npm install && npm run dev
 
 ## Limitations
 
-- **All data is synthetic.** The files come from one generator with fixed layouts, not from a lender. Real phone photos also have curled pages, perspective and uneven focus, which straightening doesn't fix.
+- **All data is synthetic.** This version has not been tested on real files. The files come from one generator with fixed layouts, not from a lender. Real phone photos also have curled pages, perspective and uneven focus, which straightening doesn't fix.
 - **Hard Hindi scans are the weakest area.** Three of the four wrong routes are in this group of 15 files.
 - **Some misreads get through.** Three files marked ready contain a misread field that the model was confident about.
 - **Three defects were not flagged by their own check.** All three files were still escalated for another reason, two of them only because a field was read with low confidence.
 - **Alteration checks are a prompt for a person to look,** not fraud detection.
 - **Languages:** only English and Hindi. Tamil, Bengali and Odia matter more for much of the sector.
 - **Not every rule is covered.** For example, MFIN's bar on lending to borrowers more than 60 days overdue is not checked.
-- **Not production-ready.** A lender would need data-hosting approval, integration with its loan system, and identity checks through Aadhaar eKYC and face match. The [memo](docs/memo.md) covers these.
+- **This version is not production-ready.** A lender would need data-hosting approval, integration with its loan system, and identity checks through Aadhaar eKYC and face match. The [memo](docs/memo.md) covers these.
 
 ## Regulation sources
 

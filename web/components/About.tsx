@@ -23,8 +23,8 @@ export function About({ data }: { data: PageData }) {
           be checked by hand before anyone can decide on them.
         </p>
         <p>
-          The borrowers and documents on this site are synthetic, and the results were measured on them. The site contains no
-          real borrower or company data.
+          A similar system is in use at my company. This public version uses only synthetic data, and every result shown here
+          comes from that data.
         </p>
         <p>
           Built by {AUTHOR}. <a href={LINKEDIN}>LinkedIn</a> · <a href={GITHUB}>Code on GitHub</a> ·{" "}

@@ -6,7 +6,7 @@
 
 ## Recommendation
 
-Run the pre-check agent alongside your officers for two weeks, with no effect on live decisions. It has worked well on synthetic files. It has not yet been tested on real ones, and the pilot is how we find out.
+Run the pre-check agent alongside your officers for two weeks, with no effect on live decisions. This version has worked well on synthetic files. It has not been tested on real ones, and the pilot is how we find out.
 
 ## Why start here
 
